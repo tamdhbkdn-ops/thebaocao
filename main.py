@@ -406,12 +406,33 @@ async def global_exception_handler(request: Request, exc: Exception):
 
 
 
+NEX_ICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6157E8"/>
+      <stop offset="100%" stop-color="#4B41C8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M0 320 Q256 210 512 175 L512 512 L0 512 Z" fill="#463CB8" opacity="0.45"/>
+  <path d="M158 368 V188 C158 164 186 152 204 168 L308 264 V232 C308 214 322 200 340 200 C358 200 372 214 372 232 V346 C372 370 344 382 326 366 L222 270 V368 C222 386 208 400 190 400 C172 400 158 386 158 368 Z" fill="#FFFFFF"/>
+  <circle cx="338" cy="140" r="40" fill="#F5B027"/>
+</svg>"""
+
+
 @app.get("/nexedu-icon.png")
 @app.get("/favicon.ico")
 async def serve_brand_icon():
-    return FileResponse(
-        BASE_DIR / "nexedu-icon-512.png",
-        media_type="image/png",
+    icon_file = BASE_DIR / "nexedu-icon-512.png"
+    if icon_file.exists() and icon_file.stat().st_size > 0:
+        return FileResponse(
+            icon_file,
+            media_type="image/png",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    return Response(
+        content=NEX_ICON_SVG,
+        media_type="image/svg+xml",
         headers={"Cache-Control": "public, max-age=86400"},
     )
 
