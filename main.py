@@ -197,7 +197,7 @@ app = FastAPI(
 class BrandConfig(BaseModel):
     center_name: str
     logo_url: str
-    primary_color: str = "#0F766E"
+    primary_color: str = "#5B52E5"
 
 
 class ClassInfo(BaseModel):
@@ -467,7 +467,7 @@ async def get_showcase_card_png(key: str):
 async def create_report_job(
     request: Request,
     center_name: str = Form(...),
-    primary_color: str = Form("#0F766E"),
+    primary_color: str = Form("#5B52E5"),
     domain: str = Form("tutoring"),
     sub_field: str = Form(""),
     sub_language: str = Form(""),

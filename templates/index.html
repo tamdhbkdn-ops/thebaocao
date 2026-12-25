@@ -8,7 +8,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TheBaoCao — Tạo Thẻ Báo Cáo Học Viên Chuẩn Zalo trong 60 Giây" />
   <meta property="og:description" content="Dùng thử miễn phí 3 học viên đầu không cần tài khoản. Hỗ trợ đầy đủ 10 nhóm lĩnh vực (102 bộ môn) thuộc hệ sinh thái Nex Edu." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B52E5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,10 +16,10 @@
   <style>
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: #f8fafc;
+      background-color: #F6F5FF;
       background-image:
-        radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.06) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 45%);
+        radial-gradient(at 0% 0%, rgba(91, 82, 229, 0.10) 0px, transparent 52%),
+        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 48%);
     }
     @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
     .skeleton-shimmer { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite linear; }
@@ -37,19 +37,19 @@
       width: 100%; background: transparent; border-radius: 6px; padding: 6px 7px; font-size: 12px; line-height: 1.35; color: #0f172a; border: 1px solid transparent; transition: all 0.15s ease;
     }
     .tbl-input:hover { background: #f8fafc; border-color: #e2e8f0; }
-    .tbl-input:focus { outline: none; background: #ffffff; border-color: #0f766e; box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14); }
+    .tbl-input:focus { outline: none; background: #ffffff; border-color: #5B52E5; box-shadow: 0 0 0 2px rgba(91, 82, 229, 0.16); }
     .tbl-input-err { background: #fff1f2 !important; border-color: #f43f5e !important; color: #be123c !important; }
   </style>
 </head>
-<body class="text-slate-900 min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="text-slate-900 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
   <nav class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white font-extrabold flex items-center justify-center text-lg shadow-sm shadow-teal-700/20 group-hover:scale-105 transition">T</div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#5B52E5] to-indigo-700 text-white font-extrabold flex items-center justify-center text-lg shadow-sm shadow-indigo-600/25 group-hover:scale-105 transition">T</div>
         <div class="flex flex-col">
           <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">TheBaoCao</span>
-          <span class="text-[10px] font-bold text-teal-700 tracking-wide uppercase mt-0.5 hidden sm:inline">Thẻ Báo Cáo Chuẩn Zalo</span>
+          <span class="text-[10px] font-bold text-[#5B52E5] tracking-wide uppercase mt-0.5 hidden sm:inline">Thẻ Báo Cáo Chuẩn Zalo</span>
         </div>
       </a>
 
@@ -59,7 +59,7 @@
           <span>Miễn phí 3 bé đầu · Mở khóa lẻ 99.000đ/lớp</span>
         </div>
         <button type="button" onclick="openShowcaseModal()"
-          class="text-xs font-bold px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white shadow-xs transition flex items-center gap-1.5">
+          class="text-xs font-bold px-3.5 py-2 rounded-xl bg-[#5B52E5] hover:bg-indigo-700 text-white shadow-xs transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
           <span>Xem mẫu thẻ báo cáo</span>
         </button>
@@ -71,13 +71,13 @@
 
     <header class="mb-7 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
-          <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-indigo-800 text-xs font-bold">
+          <svg class="w-3.5 h-3.5 text-[#5B52E5]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
           <span>Từ bảng điểm thô → Bộ thẻ báo cáo chuẩn Zalo HD + Lời nhắn phụ huynh trong 60 giây</span>
         </div>
 
         <button type="button" onclick="openShowcaseModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 border border-teal-300 text-teal-800 text-xs font-bold shadow-2xs transition">
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-indigo-50 border border-indigo-300 text-indigo-800 text-xs font-bold shadow-2xs transition">
           <span>🖼️ Xem ngay 6 mẫu thẻ theo ngành</span>
           <span>→</span>
         </button>
@@ -89,13 +89,13 @@
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-0.5">
         <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-          Dùng thử <strong class="text-teal-700 font-bold">miễn phí 3 học viên đầu tiên</strong> không cần tài khoản · Mở khóa trọn lớp <strong class="text-slate-800">99.000đ/lớp</strong>. Hỗ trợ đủ <strong class="text-slate-800">10 nhóm lĩnh vực (102 bộ môn)</strong> từ Gia sư, Trung tâm đến Trường học.
+          Dùng thử <strong class="text-[#5B52E5] font-bold">miễn phí 3 học viên đầu tiên</strong> không cần tài khoản · Mở khóa trọn lớp <strong class="text-slate-800">99.000đ/lớp</strong>. Hỗ trợ đủ <strong class="text-slate-800">10 nhóm lĩnh vực (102 bộ môn)</strong> từ Gia sư, Trung tâm đến Trường học.
         </p>
 
         <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-600 shrink-0">
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Copy ảnh dán thẳng Zalo</span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Tin nhắn cá nhân hóa</span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Tải 1 file .ZIP cả lớp</span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-[#5B52E5]">✓</span> Copy ảnh dán thẳng Zalo</span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-[#5B52E5]">✓</span> Tin nhắn cá nhân hóa</span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-[#5B52E5]">✓</span> Tải 1 file .ZIP cả lớp</span>
         </div>
       </div>
     </header>
@@ -107,24 +107,24 @@
         <div class="space-y-4">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">1</span>
+              <span class="w-6 h-6 rounded-lg bg-[#5B52E5] text-white text-xs font-extrabold flex items-center justify-center">1</span>
               <h2 class="font-bold text-base text-slate-900">Thông tin trung tâm &amp; lớp</h2>
             </div>
             <span class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">10 nhóm · 102 bộ môn</span>
           </div>
 
           <!-- 2 DROPDOWN LIÊN HOÀN: 10 NHÓM LĨNH VỰC NEX EDU -> 102 CHUYÊN NGÀNH -->
-          <div class="space-y-3 bg-teal-50/45 border border-teal-200/70 rounded-xl p-3.5">
+          <div class="space-y-3 bg-indigo-50/45 border border-indigo-200/70 rounded-xl p-3.5">
             <div>
-              <label for="domain_group" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">Nhóm lĩnh vực đào tạo</label>
+              <label for="domain_group" class="block text-xs font-bold uppercase tracking-wider text-indigo-950 mb-1.5">Nhóm lĩnh vực đào tạo</label>
               <select id="domain_group" name="domain" onchange="handleDomainGroupChange()"
-                class="w-full rounded-xl border border-teal-300/90 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
+                class="w-full rounded-xl border border-indigo-300/90 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5]">
               </select>
             </div>
             <div>
-              <label for="sub_field" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">Chuyên ngành / Bộ môn cụ thể</label>
+              <label for="sub_field" class="block text-xs font-bold uppercase tracking-wider text-indigo-950 mb-1.5">Chuyên ngành / Bộ môn cụ thể</label>
               <select id="sub_field" name="sub_field" onchange="handleSubFieldChange()"
-                class="w-full rounded-xl border border-teal-300/90 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
+                class="w-full rounded-xl border border-indigo-300/90 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5]">
               </select>
             </div>
           </div>
@@ -132,7 +132,7 @@
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tên trung tâm / Lớp học / Gia sư</label>
             <input type="text" id="center_name" name="center_name" placeholder="VD: TRUNG TÂM STEM ROBOTICS ĐÀ NẴNG" required
-              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5] transition" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -140,9 +140,9 @@
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Logo trung tâm <span class="text-slate-400 font-normal text-xs">(tùy chọn)</span></label>
               <input type="file" id="logo_file" name="logo_file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleLogoSelect(this)" />
               <div id="logoDropBox" onclick="document.getElementById('logo_file').click()"
-                class="h-11 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-teal-50/40 hover:border-teal-500 px-3 flex items-center justify-between gap-2 cursor-pointer transition group">
-                <div id="logoPlaceholder" class="flex items-center gap-2 text-xs text-slate-500 group-hover:text-teal-700 truncate">
-                  <svg class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                class="h-11 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 hover:bg-indigo-50/40 hover:border-[#5B52E5] px-3 flex items-center justify-between gap-2 cursor-pointer transition group">
+                <div id="logoPlaceholder" class="flex items-center gap-2 text-xs text-slate-500 group-hover:text-[#5B52E5] truncate">
+                  <svg class="w-4 h-4 shrink-0 text-slate-400 group-hover:text-[#5B52E5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                   <span class="font-medium truncate">Tải ảnh PNG/JPG</span>
                 </div>
                 <div id="logoPreviewWrap" class="hidden items-center gap-2 w-full min-w-0">
@@ -156,14 +156,14 @@
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block text-sm font-semibold text-slate-700">Màu chủ đạo</label>
-                <span id="colorHexLabel" class="text-[11px] font-mono text-slate-400">#0F766E</span>
+                <span id="colorHexLabel" class="text-[11px] font-mono text-slate-400">#5B52E5</span>
               </div>
               <div class="h-11 flex items-center gap-2">
-                <input type="color" id="primary_color" name="primary_color" value="#0F766E" class="sr-only" oninput="syncColorUI(this.value)" />
+                <input type="color" id="primary_color" name="primary_color" value="#5B52E5" class="sr-only" oninput="syncColorUI(this.value)" />
                 <div id="colorSwatches" class="flex items-center gap-1.5">
-                  <button type="button" data-hex="#0F766E" onclick="setColor('#0F766E')" title="Xanh Ngọc" class="color-swatch w-7 h-7 rounded-full bg-[#0F766E] transition flex items-center justify-center shadow-xs"></button>
+                  <button type="button" data-hex="#5B52E5" onclick="setColor('#5B52E5')" title="Tím Nex Edu" class="color-swatch w-7 h-7 rounded-full bg-[#5B52E5] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" data-hex="#1D4ED8" onclick="setColor('#1D4ED8')" title="Xanh Dương" class="color-swatch w-7 h-7 rounded-full bg-[#1D4ED8] transition flex items-center justify-center shadow-xs"></button>
-                  <button type="button" data-hex="#4338CA" onclick="setColor('#4338CA')" title="Chàm" class="color-swatch w-7 h-7 rounded-full bg-[#4338CA] transition flex items-center justify-center shadow-xs"></button>
+                  <button type="button" data-hex="#0F766E" onclick="setColor('#0F766E')" title="Xanh Ngọc" class="color-swatch w-7 h-7 rounded-full bg-[#0F766E] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" data-hex="#BE123C" onclick="setColor('#BE123C')" title="Đỏ Ruby" class="color-swatch w-7 h-7 rounded-full bg-[#BE123C] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" data-hex="#B45309" onclick="setColor('#B45309')" title="Hổ Phách" class="color-swatch w-7 h-7 rounded-full bg-[#B45309] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" id="customColorBtn" onclick="document.getElementById('primary_color').click()" title="Chọn màu khác" class="w-7 h-7 rounded-full border-2 border-dashed border-slate-300 bg-white hover:border-slate-500 text-slate-500 text-xs font-bold flex items-center justify-center transition">+</button>
@@ -176,12 +176,12 @@
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tên lớp / Môn học</label>
               <input type="text" id="class_name" name="class_name" placeholder="VD: Robotics Sáng Tạo K2" required
-                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5] transition" />
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Giáo viên / HLV</label>
               <input type="text" id="teacher_name" name="teacher_name" placeholder="VD: Cô Minh Thư" required
-                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5] transition" />
             </div>
           </div>
 
@@ -197,7 +197,7 @@
               </div>
             </div>
             <input type="text" id="period" name="period" required
-              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5] transition" />
           </div>
         </div>
 
@@ -209,7 +209,7 @@
             </div>
             <div class="relative inline-flex items-center mt-0.5 shrink-0">
               <input type="checkbox" id="renewalToggle" class="sr-only peer" onchange="toggleRenewalFields()" />
-              <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-xs after:transition-all peer-checked:bg-teal-600"></div>
+              <div class="w-10 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-xs after:transition-all peer-checked:bg-[#5B52E5]"></div>
             </div>
           </label>
 
@@ -217,12 +217,12 @@
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Tên khóa tiếp theo</label>
               <input type="text" id="next_course_name" name="next_course_name" placeholder="VD: Khóa Nâng Cao L2"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5]" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Ưu đãi đóng sớm</label>
               <input type="text" id="early_bird_note" name="early_bird_note" placeholder="VD: Ưu đãi 10% học phí khi đăng ký trước 05/01/2027"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5]" />
             </div>
           </div>
         </div>
@@ -232,7 +232,7 @@
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col h-full">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 mb-4 shrink-0">
           <div class="flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">2</span>
+            <span class="w-6 h-6 rounded-lg bg-[#5B52E5] text-white text-xs font-extrabold flex items-center justify-center">2</span>
             <h2 class="font-bold text-base text-slate-900">Nhập danh sách lớp <span class="text-slate-400 font-normal text-sm">(tối đa 35 học viên)</span></h2>
           </div>
           <button type="button" onclick="fillSampleData()"
@@ -250,25 +250,25 @@
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="addEmptyRow()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">+ Thêm học viên</button>
-              <button type="button" onclick="toggleQuickPasteDrawer()" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold transition">📋 Dán nhanh từ Sheets/Excel</button>
+              <button type="button" onclick="toggleQuickPasteDrawer()" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/80 font-bold transition">📋 Dán nhanh từ Sheets/Excel</button>
               <button type="button" id="undoTableBtn" onclick="undoTableChange()" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold transition">↩ Hoàn tác</button>
             </div>
             <div class="flex items-center gap-3">
               <button type="button" onclick="clearStudentTable()" class="text-slate-400 hover:text-rose-600 font-semibold transition">Xóa bảng</button>
               <span class="text-slate-200">|</span>
-              <a id="inlineSampleExcelLink" href="/api/sample-excel?domain=tutoring" class="font-bold text-teal-700 hover:underline">↓ File Excel mẫu</a>
+              <a id="inlineSampleExcelLink" href="/api/sample-excel?domain=tutoring" class="font-bold text-[#5B52E5] hover:underline">↓ File Excel mẫu</a>
             </div>
           </div>
 
-          <div id="quickPasteDrawer" class="hidden rounded-xl border border-teal-200 bg-teal-50/50 p-3 space-y-2 shrink-0">
+          <div id="quickPasteDrawer" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-2 shrink-0">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-teal-900">Copy từ Google Sheets/Excel (tự bỏ cột STT nếu có) rồi dán vào ô dưới:</span>
+              <span class="font-bold text-indigo-950">Copy từ Google Sheets/Excel (tự bỏ cột STT nếu có) rồi dán vào ô dưới:</span>
               <button type="button" onclick="toggleQuickPasteDrawer(false)" class="text-slate-500 hover:text-slate-800 font-bold">Đóng ×</button>
             </div>
             <textarea id="quickPasteInput" rows="3" placeholder="Dán dữ liệu (Ctrl+V / Cmd+V) vào đây..."
-              class="w-full rounded-lg border border-teal-200 bg-white p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-teal-600/30"></textarea>
+              class="w-full rounded-lg border border-indigo-200 bg-white p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/25"></textarea>
             <div class="flex justify-end">
-              <button type="button" onclick="applyQuickPaste()" class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">Đổ vào bảng →</button>
+              <button type="button" onclick="applyQuickPaste()" class="px-3.5 py-1.5 rounded-lg bg-[#5B52E5] hover:bg-indigo-700 text-white text-xs font-bold transition">Đổ vào bảng →</button>
             </div>
           </div>
 
@@ -287,7 +287,7 @@
                   Bạn có thể <strong>Xem mẫu thẻ báo cáo</strong> trước, bấm <strong>+ Thêm học viên</strong> để nhập lớp mình, hoặc dán bảng từ Google Sheets (tự nhận diện cột STT).
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button type="button" onclick="openShowcaseModal()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">👁️ Xem mẫu thẻ trước</button>
+                  <button type="button" onclick="openShowcaseModal()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">👁️ Xem mẫu thẻ trước</button>
                   <button type="button" onclick="addEmptyRow()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">+ Tự nhập từng bé</button>
                   <button type="button" onclick="fillSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">⚡ Điền 5 học sinh mẫu</button>
                 </div>
@@ -301,8 +301,8 @@
         <div id="paneExcel" class="hidden flex-1 flex flex-col justify-between space-y-4">
           <input type="file" id="excel_file" name="excel_file" accept=".xlsx" class="hidden" onchange="handleExcelSelect(this)" />
           <div id="excelDropZone" onclick="document.getElementById('excel_file').click()"
-            class="flex-1 min-h-[240px] border-2 border-dashed border-slate-300 hover:border-teal-500 hover:bg-teal-50/30 rounded-2xl p-8 text-center bg-slate-50/60 cursor-pointer transition flex flex-col items-center justify-center">
-            <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-200/70 text-teal-700 mx-auto flex items-center justify-center mb-3">
+            class="flex-1 min-h-[240px] border-2 border-dashed border-slate-300 hover:border-[#5B52E5] hover:bg-indigo-50/30 rounded-2xl p-8 text-center bg-slate-50/60 cursor-pointer transition flex flex-col items-center justify-center">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200/70 text-[#5B52E5] mx-auto flex items-center justify-center mb-3">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <p id="excelDropTitle" class="text-sm font-bold text-slate-800">Bấm để chọn file Excel (.xlsx) từ máy tính</p>
@@ -310,7 +310,7 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 rounded-xl px-4 py-3 border border-slate-200/70 text-xs">
             <span class="text-slate-600 font-medium">Tải file mẫu chuẩn theo lĩnh vực:</span>
-            <div class="flex flex-wrap items-center gap-2.5 font-bold text-teal-700">
+            <div class="flex flex-wrap items-center gap-2.5 font-bold text-[#5B52E5]">
               <a href="/api/sample-excel?domain=language&sub_language=Ti%E1%BA%BFng%20Anh" class="hover:underline">↓ Ngoại ngữ</a>
               <a href="/api/sample-excel?domain=stem" class="hover:underline">↓ STEM</a>
               <a href="/api/sample-excel?domain=tutoring" class="hover:underline">↓ Gia sư</a>
@@ -322,11 +322,11 @@
 
         <div class="mt-auto pt-4 space-y-3 shrink-0">
           <label class="flex items-start gap-2 text-[11px] text-slate-500 cursor-pointer select-none">
-            <input type="checkbox" id="privacyConsent" checked class="mt-0.5 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
-            <span>Tôi xác nhận có quyền sử dụng thông tin học tập của học viên để lập báo cáo gửi phụ huynh theo <button type="button" onclick="openPolicyModal('privacy')" class="text-teal-700 font-semibold hover:underline">Chính sách bảo mật</button> (dữ liệu tự xóa sau 7 ngày).</span>
+            <input type="checkbox" id="privacyConsent" checked class="mt-0.5 rounded border-slate-300 text-[#5B52E5] focus:ring-[#5B52E5]" />
+            <span>Tôi xác nhận có quyền sử dụng thông tin học tập của học viên để lập báo cáo gửi phụ huynh theo <button type="button" onclick="openPolicyModal('privacy')" class="text-[#5B52E5] font-semibold hover:underline">Chính sách bảo mật</button> (dữ liệu tự xóa sau 7 ngày).</span>
           </label>
           <button type="submit" id="submitBtn"
-            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-base shadow-md shadow-teal-700/20 hover:shadow-lg hover:shadow-teal-700/25 active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base shadow-md shadow-indigo-600/25 hover:shadow-lg hover:shadow-indigo-600/30 active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <span>Tạo xem trước 3 học sinh miễn phí</span>
             <span>→</span>
           </button>
@@ -339,7 +339,7 @@
     <section id="pipelineSection" class="mt-10 hidden space-y-6">
       <div class="relative overflow-hidden rounded-2xl bg-slate-950 text-white border border-slate-800 shadow-2xl pipeline-grid-bg">
         <div class="h-1 w-full bg-slate-900 overflow-hidden relative">
-          <div class="h-full w-2/5 bg-gradient-to-r from-transparent via-emerald-400 to-teal-300 pipeline-scan"></div>
+          <div class="h-full w-2/5 bg-gradient-to-r from-transparent via-indigo-400 to-violet-300 pipeline-scan"></div>
         </div>
         <div class="p-6 sm:p-7 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
@@ -359,7 +359,7 @@
             </div>
           </div>
           <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-            <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-teal-300 rounded-full transition-all duration-300 ease-out" style="width: 4%"></div>
+            <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-[#5B52E5] via-indigo-400 to-violet-300 rounded-full transition-all duration-300 ease-out" style="width: 4%"></div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div id="pStep1" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex items-start gap-3 transition"><div class="step-icon mt-0.5 shrink-0"></div><div class="min-w-0"><p class="text-xs font-bold text-slate-200">1. Đọc &amp; kiểm tra hợp lệ bảng điểm</p><p id="pStep1Desc" class="text-[11px] text-slate-400 mt-0.5 truncate"></p></div></div>
@@ -387,7 +387,7 @@
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="resultStatusBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Đã xuất thẻ</span>
+            <span id="resultStatusBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">Đã xuất thẻ</span>
             <span id="sentProgressBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Đã gửi 0/0 phụ huynh</span>
           </div>
           <h2 id="resultHeading" class="text-2xl font-extrabold text-slate-900 mt-1.5">Kết quả Thẻ Báo Cáo</h2>
@@ -399,18 +399,18 @@
       <div id="unlockedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
       <!-- KHỐI MỞ KHÓA TRỌN LỚP + NEO GIÁ SANG NEX EDU -->
-      <div id="lockedBox" class="hidden relative overflow-hidden bg-white rounded-2xl border-2 border-teal-600/35 p-6 sm:p-8 shadow-md shadow-teal-900/5">
+      <div id="lockedBox" class="hidden relative overflow-hidden bg-white rounded-2xl border-2 border-[#5B52E5]/35 p-6 sm:p-8 shadow-md shadow-indigo-900/5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-3 max-w-xl">
-            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
               Mở khóa tự động 24/7 qua VietQR
             </span>
             <h3 id="lockedTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
             <ul class="text-sm text-slate-600 space-y-1.5">
-              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Xuất trọn bộ toàn bộ học viên còn lại trong lớp</li>
-              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> <strong>Xóa hoàn toàn dòng chân trang "thebaocao.vn"</strong> trên tất cả thẻ</li>
-              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Tải 1 file <code>.zip</code> đặt sẵn tên học viên + file lời nhắn Zalo</li>
+              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> Xuất trọn bộ toàn bộ học viên còn lại trong lớp</li>
+              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> <strong>Xóa hoàn toàn dòng chân trang "thebaocao.vn"</strong> trên tất cả thẻ</li>
+              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> Tải 1 file <code>.zip</code> đặt sẵn tên học viên + file lời nhắn Zalo</li>
             </ul>
             <div id="lockedNamesList" class="flex flex-wrap gap-1.5 pt-1"></div>
 
@@ -429,10 +429,10 @@
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 min-w-[275px] text-center space-y-3 shadow-inner">
             <div>
               <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Mua lẻ không cần tài khoản</p>
-              <p id="priceLabel" class="text-3xl font-extrabold text-teal-700 mt-1">99.000đ <span class="text-sm font-medium text-slate-500">/ lớp</span></p>
+              <p id="priceLabel" class="text-3xl font-extrabold text-[#5B52E5] mt-1">99.000đ <span class="text-sm font-medium text-slate-500">/ lớp</span></p>
             </div>
             <button type="button" onclick="openPaymentModal()"
-              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 active:scale-[0.99] transition">
+              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 active:scale-[0.99] transition">
               💳 Quét VietQR mở khóa ngay
             </button>
             <p class="text-[11px] text-slate-500">Tự động mở khóa sau ~5–15 giây chuyển khoản.</p>
@@ -457,12 +457,12 @@
   <footer class="mt-14 bg-white border-t border-slate-200/80 py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
       <div>
-        <strong class="text-slate-700">TheBaoCao</strong> · Thuộc hệ sinh thái <a href="https://nexecosystem.com" target="_blank" class="text-teal-700 font-semibold hover:underline">Nex Ecosystem</a> &amp; <a href="https://nex.edu.vn" target="_blank" class="text-teal-700 font-semibold hover:underline">Nex Edu</a>
+        <strong class="text-slate-700">TheBaoCao</strong> · Thuộc hệ sinh thái <a href="https://nexecosystem.com" target="_blank" class="text-[#5B52E5] font-semibold hover:underline">Nex Ecosystem</a> &amp; <a href="https://nex.edu.vn" target="_blank" class="text-[#5B52E5] font-semibold hover:underline">Nex Edu</a>
       </div>
       <div class="flex flex-wrap items-center gap-4 font-semibold">
-        <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-teal-700 transition">Chính sách bảo mật dữ liệu</button>
-        <button type="button" onclick="openPolicyModal('refund')" class="hover:text-teal-700 transition">Điều khoản hoàn tiền</button>
-        <button type="button" onclick="openPolicyModal('contact')" class="hover:text-teal-700 transition">Liên hệ hỗ trợ</button>
+        <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#5B52E5] transition">Chính sách bảo mật dữ liệu</button>
+        <button type="button" onclick="openPolicyModal('refund')" class="hover:text-[#5B52E5] transition">Điều khoản hoàn tiền</button>
+        <button type="button" onclick="openPolicyModal('contact')" class="hover:text-[#5B52E5] transition">Liên hệ hỗ trợ</button>
       </div>
     </div>
   </footer>
@@ -501,7 +501,7 @@
         <div class="md:col-span-6 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div>
-              <span id="showcasePeriodBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
+              <span id="showcasePeriodBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200"></span>
               <h4 id="showcaseStudentName" class="text-xl font-extrabold text-slate-900 mt-2"></h4>
               <p id="showcaseMeta" class="text-xs text-slate-500 mt-0.5"></p>
               <p id="showcaseTagline" class="text-sm text-slate-700 mt-2 font-medium"></p>
@@ -520,7 +520,7 @@
             </div>
           </div>
           <div class="pt-2 space-y-2">
-            <button type="button" onclick="applyShowcaseToForm()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 transition">Dùng mẫu lĩnh vực này cho lớp của bạn →</button>
+            <button type="button" onclick="applyShowcaseToForm()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 transition">Dùng mẫu lĩnh vực này cho lớp của bạn →</button>
             <p class="text-[11px] text-center text-slate-400">Miễn phí tạo thử 3 học sinh đầu tiên bằng chính danh sách lớp của bạn.</p>
           </div>
         </div>
@@ -543,9 +543,9 @@
         <p class="text-sm text-slate-600 leading-relaxed">Nhập email (không bắt buộc) để lưu thông tin đơn hàng và nhận bản sao link tải <strong>.zip</strong> dự phòng.</p>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email nhận bản sao (tùy chọn)</label>
-          <input type="email" id="checkout_email" placeholder="vd: co.minhthu@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+          <input type="email" id="checkout_email" placeholder="vd: co.minhthu@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/25 focus:border-[#5B52E5]" />
         </div>
-        <button type="button" id="genQrBtn" onclick="startVietQRCheckout()" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-sm transition">Hiện mã VietQR thanh toán →</button>
+        <button type="button" id="genQrBtn" onclick="startVietQRCheckout()" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-sm transition">Hiện mã VietQR thanh toán →</button>
       </div>
 
       <div id="payQrStep" class="hidden space-y-4 text-center">
@@ -559,7 +559,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs space-y-2">
           <div class="flex justify-between"><span class="text-slate-500">Ngân hàng:</span><strong id="payBank" class="text-slate-900"></strong></div>
           <div class="flex justify-between"><span class="text-slate-500">Số tài khoản:</span><strong id="payAcc" class="text-slate-900 font-mono"></strong></div>
-          <div class="flex justify-between"><span class="text-slate-500">Số tiền chính xác:</span><strong id="payAmount" class="text-teal-700 text-sm"></strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Số tiền chính xác:</span><strong id="payAmount" class="text-[#5B52E5] text-sm"></strong></div>
           <div class="flex justify-between items-center pt-1.5 border-t border-slate-200">
             <span class="text-slate-500">Nội dung CK bắt buộc:</span>
             <div class="flex items-center gap-1.5">
@@ -569,8 +569,8 @@
           </div>
         </div>
 
-        <div id="payPollStatus" class="rounded-xl bg-teal-50 border border-teal-200 px-4 py-3 text-xs font-semibold text-teal-800 flex items-center justify-center gap-2">
-          <span class="w-3.5 h-3.5 border-2 border-teal-600 border-t-transparent rounded-full spin-fast shrink-0"></span>
+        <div id="payPollStatus" class="rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 text-xs font-semibold text-indigo-800 flex items-center justify-center gap-2">
+          <span class="w-3.5 h-3.5 border-2 border-[#5B52E5] border-t-transparent rounded-full spin-fast shrink-0"></span>
           <span>Đang chờ hệ thống nhận chuyển khoản tự động...</span>
         </div>
 
@@ -585,7 +585,7 @@
     <div class="flex items-center justify-between w-full max-w-2xl text-white px-1 gap-2" onclick="event.stopPropagation()">
       <span id="zoomCaption" class="text-sm font-bold text-slate-200 truncate">Xem phóng to thẻ báo cáo</span>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="zoomCopyImgBtn" onclick="copyZoomImage(this)" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">🖼️ Copy ảnh</button>
+        <button type="button" id="zoomCopyImgBtn" onclick="copyZoomImage(this)" class="px-3.5 py-1.5 rounded-xl bg-[#5B52E5] hover:bg-indigo-500 text-white text-xs font-bold transition">🖼️ Copy ảnh</button>
         <a id="zoomDownloadBtn" href="#" download class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold transition">↓ PNG</a>
         <button type="button" onclick="closeZoom()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center">×</button>
       </div>
@@ -611,7 +611,7 @@
       </div>
       <div class="flex justify-end gap-2.5 pt-2">
         <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition">Hủy</button>
-        <button type="button" id="saveEditBtn" onclick="saveStudentEdit()" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">Lưu &amp; Vẽ lại thẻ</button>
+        <button type="button" id="saveEditBtn" onclick="saveStudentEdit()" class="px-5 py-2 rounded-xl bg-[#5B52E5] hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">Lưu &amp; Vẽ lại thẻ</button>
       </div>
     </div>
   </div>
@@ -971,8 +971,8 @@
         titleEl.textContent = 'Liên hệ hỗ trợ TheBaoCao';
         bodyEl.innerHTML = `
           <p><strong>Đơn vị vận hành:</strong> Nex Ecosystem (Đà Nẵng, Việt Nam)</p>
-          <p><strong>Website:</strong> <a href="https://nex.edu.vn" target="_blank" class="text-teal-700 font-bold hover:underline">nex.edu.vn</a> · <a href="https://nexecosystem.com" target="_blank" class="text-teal-700 font-bold hover:underline">nexecosystem.com</a></p>
-          <p><strong>Email hỗ trợ:</strong> <a href="mailto:support@nexecosystem.com" class="text-teal-700 font-bold hover:underline">support@nexecosystem.com</a></p>`;
+          <p><strong>Website:</strong> <a href="https://nex.edu.vn" target="_blank" class="text-[#5B52E5] font-bold hover:underline">nex.edu.vn</a> · <a href="https://nexecosystem.com" target="_blank" class="text-[#5B52E5] font-bold hover:underline">nexecosystem.com</a></p>
+          <p><strong>Email hỗ trợ:</strong> <a href="mailto:support@nexecosystem.com" class="text-[#5B52E5] font-bold hover:underline">support@nexecosystem.com</a></p>`;
       }
       document.getElementById('policyModal').classList.remove('hidden');
       document.getElementById('policyModal').classList.add('flex');
@@ -1010,7 +1010,7 @@
       if (!item) return;
       document.getElementById('showcaseTabs').innerHTML = showcaseList.map(x => {
         const isActive = x.key === item.key;
-        return `<button type="button" onclick="selectShowcaseTab('${x.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isActive ? 'bg-teal-700 text-white border-teal-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400 hover:text-teal-800'}">${escapeHtml(x.tab_label)}</button>`;
+        return `<button type="button" onclick="selectShowcaseTab('${x.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isActive ? 'bg-[#5B52E5] text-white border-teal-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-400 hover:text-indigo-800'}">${escapeHtml(x.tab_label)}</button>`;
       }).join('');
       document.getElementById('showcasePeriodBadge').textContent = `${item.period} · ${item.class_name}`;
       document.getElementById('showcaseStudentName').textContent = `${item.student_name} — ${item.badge_title}`;
@@ -1051,7 +1051,7 @@
       document.querySelectorAll('.period-preset-btn').forEach(btn => {
         const isActive = btn.dataset.type === type;
         btn.className = isActive
-          ? 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-teal-600 bg-teal-50 text-teal-800 transition'
+          ? 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-[#5B52E5] bg-indigo-50 text-indigo-800 transition'
           : 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-500 hover:text-slate-800 hover:border-slate-300 transition';
       });
       const now = new Date();
@@ -1095,10 +1095,10 @@
         <th class="py-2.5 pl-3 pr-1 w-8 text-center text-slate-400">#</th>
         <th class="py-2.5 px-2 min-w-[135px]">Tên học viên</th>
         <th class="py-2.5 px-1.5 w-[62px] text-center">C.Cần</th>
-        <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[0]}</th>
-        <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[1]}</th>
-        <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[2]}</th>
-        <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[3]}</th>
+        <th class="py-2.5 px-1 w-[58px] text-center text-indigo-800">${cols[0]}</th>
+        <th class="py-2.5 px-1 w-[58px] text-center text-indigo-800">${cols[1]}</th>
+        <th class="py-2.5 px-1 w-[58px] text-center text-indigo-800">${cols[2]}</th>
+        <th class="py-2.5 px-1 w-[58px] text-center text-indigo-800">${cols[3]}</th>
         <th class="py-2.5 px-2 min-w-[175px]">Ghi chú nhanh</th>
         <th class="py-2.5 pr-2 w-8"></th>`;
     }
@@ -1123,7 +1123,7 @@
           <td class="py-1 px-1"><input type="text" value="${escapeAttr(st.attendance)}" placeholder="8/8" oninput="updateCell(${idx}, 'attendance', this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-center font-mono text-slate-600 ${attErr ? 'tbl-input-err' : ''}" /></td>
           ${[0, 1, 2, 3].map(si => {
             const scErr = hasName && !isScoreValid(st.scores[si]);
-            return `<td class="py-1 px-0.5"><input type="text" inputmode="decimal" value="${escapeAttr(st.scores[si])}" placeholder="0-10" oninput="updateScoreCell(${idx}, ${si}, this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-center font-bold text-teal-800 ${scErr ? 'tbl-input-err' : ''}" /></td>`;
+            return `<td class="py-1 px-0.5"><input type="text" inputmode="decimal" value="${escapeAttr(st.scores[si])}" placeholder="0-10" oninput="updateScoreCell(${idx}, ${si}, this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-center font-bold text-indigo-800 ${scErr ? 'tbl-input-err' : ''}" /></td>`;
           }).join('')}
           <td class="py-1 px-1"><input type="text" value="${escapeAttr(st.note)}" placeholder="Điểm mạnh / cần kèm thêm..." oninput="updateCell(${idx}, 'note', this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-slate-700" /></td>
           <td class="py-1 pr-2 text-center"><button type="button" onclick="removeRow(${idx})" title="Xóa dòng" class="w-6 h-6 rounded-md text-slate-300 hover:text-rose-600 hover:bg-rose-50 font-bold text-sm transition">×</button></td>
@@ -1264,7 +1264,7 @@
 
     function setColor(hex) { document.getElementById('primary_color').value = hex; syncColorUI(hex); }
     function syncColorUI(hex) {
-      const upper = (hex || '#0F766E').toUpperCase();
+      const upper = (hex || '#5B52E5').toUpperCase();
       document.getElementById('colorHexLabel').textContent = upper;
       let matchedPreset = false;
       document.querySelectorAll('.color-swatch').forEach(btn => {
@@ -1308,7 +1308,7 @@
       const file = input.files[0]; if (!file) return;
       document.getElementById('excelDropTitle').textContent = `✓ Đã chọn: ${file.name}`;
       document.getElementById('excelDropSub').textContent = `${(file.size / 1024).toFixed(1)} KB · Bấm lại để đổi file khác`;
-      document.getElementById('excelDropZone').classList.add('border-teal-500', 'bg-teal-50/40');
+      document.getElementById('excelDropZone').classList.add('border-[#5B52E5]', 'bg-indigo-50/40');
     }
 
     function saveLocalSettings() {
@@ -1358,7 +1358,7 @@
     function setStatus(text, isError = false) {
       const el = document.getElementById('statusMsg');
       el.textContent = text;
-      el.className = `mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-center border ${isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-teal-50 border-teal-200 text-teal-800'}`;
+      el.className = `mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-center border ${isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-indigo-50 border-indigo-200 text-indigo-800'}`;
       el.classList.remove('hidden');
     }
 
@@ -1494,7 +1494,7 @@
         badge.innerHTML = '✓ Trọn bộ lớp đã mở khóa';
         document.getElementById('resultSummary').textContent = `Đã xuất đủ ${currentJob.total_students} học viên. Bấm "Copy ảnh" dán thẳng Zalo (Ctrl+V / Cmd+V), xong tích "Đã gửi".`;
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200';
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200';
         badge.innerHTML = `Bản xem trước miễn phí (${unlockedStudents.length}/${currentJob.total_students})`;
         document.getElementById('resultSummary').textContent = 'Bấm "Copy ảnh" dán thẳng Zalo PC, hoặc bấm ảnh để phóng to kiểm tra độ sắc nét.';
       }
@@ -1509,25 +1509,25 @@
       const topActions = document.getElementById('topActions');
       if (currentJob.unlocked) {
         topActions.innerHTML = `
-          <a href="/api/jobs/${currentJob.job_id}/zip" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition">↓ Tải trọn bộ ${currentJob.total_students} ảnh (.zip)</a>
+          <a href="/api/jobs/${currentJob.job_id}/zip" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md transition">↓ Tải trọn bộ ${currentJob.total_students} ảnh (.zip)</a>
           ${saveToNexBtn}
           ${deleteBtnHtml}`;
       } else {
         topActions.innerHTML = `
           <a href="/api/jobs/${currentJob.job_id}/zip" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">↓ Tải thử ${unlockedStudents.length} thẻ (.zip)</a>
-          <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">💳 Mở khóa (${formatVnd(currentJob.amount_vnd)})</button>
+          <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-[#5B52E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">💳 Mở khóa (${formatVnd(currentJob.amount_vnd)})</button>
           ${saveToNexBtn}
           ${deleteBtnHtml}`;
       }
 
-      const brandColor = document.getElementById('primary_color').value || '#0F766E';
+      const brandColor = document.getElementById('primary_color').value || '#5B52E5';
 
       const unlockedHtml = unlockedStudents.map((st, idx) => {
         const isSent = Boolean(sentMap[st.id]);
         const imgWithTs = `${st.image_url}?t=${ts}`;
         const primaryActionBtn = useMobileShare
           ? `<button type="button" onclick="shareCardToZalo('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-[#0068FF] hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition">📤 Chia sẻ ảnh</button>`
-          : `<button type="button" onclick="copyCardImageById('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition">🖼️ Copy ảnh</button>`;
+          : `<button type="button" onclick="copyCardImageById('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-[#5B52E5] hover:bg-indigo-700 text-white font-bold text-xs shadow-xs transition">🖼️ Copy ảnh</button>`;
 
         const editBtnHtml = canEdit
           ? `<button type="button" onclick="openEditModal('${st.id}')" title="Sửa nhanh câu chữ" class="col-span-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center">✏️</button>`
@@ -1537,7 +1537,7 @@
         <div class="rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition flex flex-col ${isSent ? 'bg-emerald-50/25 border-emerald-300/90' : 'bg-white border-slate-200/90'} ${animate ? 'card-stagger' : ''}" style="${animate ? `animation-delay: ${idx * 110}ms` : ''}">
           <div class="relative bg-slate-100/90 p-3.5 flex justify-center cursor-zoom-in group" onclick="openZoomById('${st.id}')">
             <img src="${imgWithTs}" alt="${escapeHtml(st.name)}" class="h-80 w-auto rounded-lg shadow-sm border border-slate-200/80 object-contain group-hover:scale-[1.015] transition duration-200 ${isSent ? 'opacity-80' : ''}" />
-            <button type="button" onclick="toggleSentStatus(event, '${st.id}')" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-xs border transition ${isSent ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-white/95 text-slate-600 border-slate-200/90 hover:border-teal-400 hover:text-teal-800'}">
+            <button type="button" onclick="toggleSentStatus(event, '${st.id}')" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-xs border transition ${isSent ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-white/95 text-slate-600 border-slate-200/90 hover:border-indigo-400 hover:text-indigo-800'}">
               ${isSent ? '✓ Đã gửi' : '○ Chưa gửi'}
             </button>
             <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition backdrop-blur-xs">🔍 Phóng to</span>
@@ -1555,7 +1555,7 @@
             </div>
             <div class="grid grid-cols-12 gap-2 pt-1">
               ${primaryActionBtn}
-              <button type="button" onclick="copyZalo('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs transition">📋 Copy tin</button>
+              <button type="button" onclick="copyZalo('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs transition">📋 Copy tin</button>
               ${editBtnHtml}
             </div>
           </div>
@@ -1567,7 +1567,7 @@
         const visibleLocked = lockedStudents.slice(0, 3);
         const hiddenRemaining = lockedStudents.length - visibleLocked.length;
         lockedCardsHtml = visibleLocked.map((st, idx) => `
-          <div onclick="openPaymentModal()" class="relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col group ${animate ? 'card-stagger' : ''}" style="${animate ? `animation-delay: ${(unlockedStudents.length + idx) * 110}ms` : ''}">
+          <div onclick="openPaymentModal()" class="relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:border-indigo-400 hover:shadow-md transition cursor-pointer flex flex-col group ${animate ? 'card-stagger' : ''}" style="${animate ? `animation-delay: ${(unlockedStudents.length + idx) * 110}ms` : ''}">
             <div class="p-4 flex-1 flex flex-col gap-3 select-none blur-[4px] opacity-60 pointer-events-none">
               <div class="h-14 rounded-xl p-3 flex items-center justify-between text-white" style="background:${brandColor}"><div class="space-y-1.5 w-2/3"><div class="h-2.5 bg-white/70 rounded w-1/2"></div><div class="h-3 bg-white/90 rounded w-3/4"></div></div><div class="w-8 h-8 rounded-full bg-white/25"></div></div>
               <div class="grid grid-cols-2 gap-2"><div class="h-14 rounded-lg bg-slate-100"></div><div class="h-14 rounded-lg bg-slate-100"></div></div>
@@ -1575,14 +1575,14 @@
             </div>
             <div class="absolute inset-0 bg-white/65 backdrop-blur-[3px] flex flex-col items-center justify-center p-6 text-center">
               <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition">🔒</div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">Đang chờ xuất thẻ</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#5B52E5] bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">Đang chờ xuất thẻ</span>
               <h4 class="text-lg font-extrabold text-slate-900 mt-2">${escapeHtml(st.name)}</h4>
               <p class="text-xs text-slate-600 mt-1 max-w-[220px]">Thẻ báo cáo HD + Lời nhắn Zalo sẽ tự xuất ngay sau khi mở khóa lớp.</p>
-              <span class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">💳 Mở khóa ngay</span>
+              <span class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#5B52E5] group-hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">💳 Mở khóa ngay</span>
             </div>
           </div>`).join('');
         if (hiddenRemaining > 0) {
-          lockedCardsHtml += `<div onclick="openPaymentModal()" class="rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50/80 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition min-h-[260px]"><span class="text-3xl font-extrabold text-teal-700">+${hiddenRemaining}</span><p class="text-sm font-bold text-slate-800 mt-1">học viên khác đang chờ</p><span class="mt-4 px-4 py-2 rounded-xl bg-white border border-teal-300 text-teal-800 text-xs font-bold">Mở khóa trọn lớp →</span></div>`;
+          lockedCardsHtml += `<div onclick="openPaymentModal()" class="rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 hover:bg-indigo-50/80 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition min-h-[260px]"><span class="text-3xl font-extrabold text-[#5B52E5]">+${hiddenRemaining}</span><p class="text-sm font-bold text-slate-800 mt-1">học viên khác đang chờ</p><span class="mt-4 px-4 py-2 rounded-xl bg-white border border-indigo-300 text-indigo-800 text-xs font-bold">Mở khóa trọn lớp →</span></div>`;
         }
       }
 
@@ -1728,7 +1728,7 @@
     async function triggerDemoUnlock() {
       const btn = document.getElementById('demoUnlockBtn'); const statusBox = document.getElementById('payPollStatus');
       btn.disabled = true;
-      statusBox.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-teal-600 border-t-transparent rounded-full spin-fast shrink-0"></span><span>Đang mở khóa thử nghiệm & vẽ nốt cả lớp (~15s)...</span>`;
+      statusBox.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-[#5B52E5] border-t-transparent rounded-full spin-fast shrink-0"></span><span>Đang mở khóa thử nghiệm & vẽ nốt cả lớp (~15s)...</span>`;
       try {
         const res = await fetch(`/api/jobs/${currentJob.job_id}/unlock-demo`, { method: 'POST', headers: getEditHeaders(currentJob.job_id) });
         const data = await res.json(); if (!res.ok) throw new Error(data.detail || 'Lỗi mở khóa.');
