@@ -412,44 +412,61 @@
 
       <div id="unlockedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-      <!-- KHỐI MỞ KHÓA TRỌN LỚP + NEO GIÁ SANG NEX EDU -->
-      <div id="lockedBox" class="hidden relative overflow-hidden bg-white rounded-2xl border-2 border-[#5B52E5]/35 p-6 sm:p-8 shadow-md shadow-indigo-900/5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-xl">
-            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+            <!-- KHỐI MỞ KHÓA TRỌN LỚP + SO SÁNH 2 CỘT SANG NEX EDU -->
+      <div id="lockedBox" class="hidden relative overflow-hidden bg-white rounded-2xl border border-indigo-200/90 p-5 sm:p-7 shadow-md shadow-indigo-900/5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Mở khóa tự động 24/7 qua VietQR
+              Mở khóa trọn lớp tự động 24/7
             </span>
-            <h3 id="lockedTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
-            <ul class="text-sm text-slate-600 space-y-1.5">
-              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> Xuất trọn bộ toàn bộ học viên còn lại trong lớp</li>
-              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> <strong>Xóa hoàn toàn dòng chân trang "thebaocao.vn"</strong> trên tất cả thẻ</li>
-              <li class="flex items-center gap-2"><span class="text-[#5B52E5] font-bold">✓</span> Tải 1 file <code>.zip</code> đặt sẵn tên học viên + file lời nhắn Zalo</li>
-            </ul>
-            <div id="lockedNamesList" class="flex flex-wrap gap-1.5 pt-1"></div>
+            <h3 id="lockedTitle" class="text-lg sm:text-xl font-extrabold text-slate-900"></h3>
+          </div>
+          <div id="lockedNamesList" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
-            <!-- CÂU NEO GIÁ SANG NEX EDU THEO NHẬN XÉT V3 -->
-            <div class="mt-3 rounded-xl bg-indigo-50/80 border border-indigo-200/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="text-xs text-indigo-950 leading-relaxed">
-                <strong>Báo cáo từ 2 lớp/tháng (198.000đ)?</strong> Dùng <strong>Nex Edu</strong> chỉ <strong>~166k/tháng</strong> (1.990.000đ/năm cho 50 học sinh) — tự lưu danh sách lớp để tháng sau khỏi nhập lại.
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <!-- CỘT TRÁI: MUA LẺ THEBAOCAO -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Mua lẻ 1 lần · Không cần tài khoản</span>
               </div>
-              <a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=price_anchor" target="_blank"
-                class="shrink-0 px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center transition">
-                Dùng thử Nex Edu →
-              </a>
+              <p id="priceLabel" class="text-3xl font-extrabold text-slate-900">99.000đ <span class="text-sm font-medium text-slate-500">/ lớp</span></p>
+              <ul class="text-xs sm:text-sm text-slate-600 space-y-2 pt-1">
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Xuất đủ trọn bộ toàn bộ học viên trong lớp</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span><strong>Xóa hoàn toàn chân trang "thebaocao.vn"</strong> trên ảnh</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>Tải 1 file <code>.zip</code> đặt sẵn tên + tin nhắn Zalo</span></li>
+                <li class="flex items-start gap-2 text-slate-400"><span>•</span><span>Lưu tạm 7 ngày rồi tự xóa để bảo mật</span></li>
+              </ul>
+            </div>
+            <div class="space-y-2">
+              <button type="button" onclick="openPaymentModal()"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">
+                💳 Quét VietQR mở khóa lẻ (99.000đ)
+              </button>
+              <p class="text-[11px] text-center text-slate-400">Tự động mở khóa sau ~5–15 giây chuyển khoản.</p>
             </div>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 min-w-[275px] text-center space-y-3 shadow-inner">
-            <div>
-              <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Mua lẻ không cần tài khoản</p>
-              <p id="priceLabel" class="text-3xl font-extrabold text-[#5B52E5] mt-1">99.000đ <span class="text-sm font-medium text-slate-500">/ lớp</span></p>
+          <!-- CỘT PHẢI: CHUYỂN SANG NEX EDU (ĐỘNG THEO SĨ SỐ) -->
+          <div class="rounded-2xl border-2 border-[#5B52E5] bg-gradient-to-br from-indigo-50/80 via-white to-violet-50/60 p-5 flex flex-col justify-between gap-4 relative shadow-sm">
+            <span id="nexCompareBadge" class="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-[#5B52E5] text-white text-[11px] font-extrabold shadow-xs">
+              Tiết kiệm hơn cho lớp của bạn
+            </span>
+            <div class="space-y-3">
+              <span id="nexCompareSub" class="text-xs font-bold uppercase tracking-wider text-[#5B52E5]">Quản lý lớp &amp; báo cáo lâu dài trên Nex Edu</span>
+              <p id="nexComparePrice" class="text-3xl font-extrabold text-[#5B52E5]">~166.000đ <span class="text-sm font-medium text-slate-500">/ tháng</span></p>
+              <p id="nexCompareNote" class="text-xs font-semibold text-indigo-950 bg-indigo-100/70 border border-indigo-200/80 rounded-lg px-3 py-2"></p>
+              <ul id="nexCompareList" class="text-xs sm:text-sm text-slate-700 space-y-2 pt-0.5"></ul>
             </div>
-            <button type="button" onclick="openPaymentModal()"
-              class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 active:scale-[0.99] transition">
-              💳 Quét VietQR mở khóa ngay
-            </button>
-            <p class="text-[11px] text-slate-500">Tự động mở khóa sau ~5–15 giây chuyển khoản.</p>
+            <div class="space-y-2">
+              <a id="nexCompareCta" href="https://nex.edu.vn/" target="_blank"
+                class="block w-full text-center py-3 px-4 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 transition">
+                Dùng thử Nex Edu miễn phí →
+              </a>
+              <p id="nexCompareFoot" class="text-[11px] text-center text-slate-500">Không cần thẻ tín dụng · Tạo tài khoản trong 30 giây.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -460,10 +477,10 @@
           <p class="font-bold text-base">Muốn lưu lớp này để tháng sau khỏi nhập lại danh sách &amp; theo dõi tiến bộ từng kỳ?</p>
           <p class="text-slate-300 text-xs mt-1">Gói Lớp nhỏ Nex Edu chỉ 1.990.000đ/năm (50 học sinh · ~166k/tháng) — đã có hồ sơ học viên, phiếu nhận xét định kỳ và theo dõi gia hạn.</p>
         </div>
-        <a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=save_class_banner" target="_blank"
+        <button type="button" onclick="openSaveToNexModal('bottom_banner')"
           class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition">
           💾 Lưu lớp sang Nex Edu →
-        </a>
+        </button>
       </div>
     </section>
   </main>
@@ -480,6 +497,41 @@
       </div>
     </div>
   </footer>
+
+  <!-- MODAL LƯU LỚP SANG NEX EDU -->
+  <div id="saveNexModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeSaveToNexModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-indigo-200" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-[#5B52E5] border border-indigo-200">Đồng bộ hệ sinh thái Nex Edu</span>
+          <h3 id="saveNexTitle" class="font-extrabold text-lg text-slate-900 mt-1.5 leading-snug">Lưu lớp này để tháng sau khỏi nhập lại?</h3>
+        </div>
+        <button type="button" onclick="closeSaveToNexModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold text-xl flex items-center justify-center shrink-0">×</button>
+      </div>
+
+      <div class="rounded-xl bg-amber-50 border border-amber-200/90 px-3.5 py-2.5 text-xs font-semibold text-amber-900 flex items-start gap-2">
+        <span class="shrink-0">⏳</span>
+        <span>Dữ liệu lớp này trên TheBaoCao sẽ <strong>tự động xóa sau 7 ngày</strong> để bảo mật thông tin học viên.</span>
+      </div>
+
+      <ul class="text-sm text-slate-700 space-y-2">
+        <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Tháng sau chỉ cần sửa điểm mới — không phải gõ hay dán lại danh sách lớp.</span></li>
+        <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Lưu lịch sử tiến bộ nhiều kỳ, điểm danh, học phí &amp; link riêng cho phụ huynh.</span></li>
+        <li id="saveNexOfferLine" class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Miễn phí 0đ cho gia sư (≤10 học viên) hoặc dùng thử 30 ngày đủ tính năng.</span></li>
+      </ul>
+
+      <div class="space-y-2.5 pt-2">
+        <a id="saveNexPrimaryCta" href="https://nex.edu.vn/" target="_blank"
+          class="block w-full text-center py-3.5 px-4 rounded-xl bg-gradient-to-r from-[#5B52E5] to-indigo-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 transition">
+          🚀 Chuyển lớp sang Nex Edu ngay →
+        </a>
+        <button type="button" onclick="downloadNexImportCsv()"
+          class="w-full py-2.5 px-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs transition">
+          ↓ Tải sẵn file danh sách lớp (.csv) để nhập nhanh vào Nex Edu
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL CHÍNH SÁCH / LIÊN HỆ -->
   <div id="policyModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closePolicyModal()">
@@ -966,7 +1018,7 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeZoom(); closeShowcaseModal(); closeEditModal(); closePaymentModal(); closePolicyModal(); }
+      if (e.key === 'Escape') { closeZoom(); closeShowcaseModal(); closeEditModal(); closePaymentModal(); closePolicyModal(); closeSaveToNexModal(); }
     });
 
     function openPolicyModal(type) {
@@ -1519,7 +1571,7 @@
 
       updateSentProgressBadge();
 
-      const saveToNexBtn = `<a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=save_class_btn" target="_blank" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs transition">💾 Lưu lớp sang Nex Edu</a>`;
+      const saveToNexBtn = `<button type="button" onclick="openSaveToNexModal('save_class_btn')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs transition">💾 Lưu lớp sang Nex Edu</button>`;
       const deleteBtnHtml = canEdit
         ? `<button type="button" onclick="deleteCurrentJob()" title="Xóa toàn bộ dữ liệu lớp này khỏi máy chủ" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">🗑️ Xóa dữ liệu</button>`
         : '';
@@ -1606,6 +1658,7 @@
 
       document.getElementById('unlockedGrid').innerHTML = unlockedHtml + lockedCardsHtml;
 
+      updateNexComparisonBox();
       const lockedBox = document.getElementById('lockedBox');
       if (!currentJob.unlocked) {
         lockedBox.classList.remove('hidden');
@@ -1829,6 +1882,99 @@
         showToast('✅ Đã lưu chỉnh sửa và vẽ lại thẻ thành công!');
       } catch (err) { showToast('❌ ' + err.message, true); }
       finally { btn.disabled = false; btn.textContent = 'Lưu & Vẽ lại thẻ'; }
+    }
+
+
+    // --- PHỄU CHUYỂN ĐỔI SANG NEX EDU (ĐỘNG THEO SĨ SỐ + UTM) ---
+    function buildNexEduUrl(medium, content) {
+      const params = new URLSearchParams({
+        utm_source: 'thebaocao',
+        utm_medium: medium || 'price_anchor',
+        utm_content: content || 'general',
+      });
+      if (currentJob) {
+        params.set('class', currentJob.class_name || '');
+        params.set('count', String(currentJob.total_students || 0));
+      }
+      return `https://nex.edu.vn/?${params.toString()}`;
+    }
+
+    function updateNexComparisonBox() {
+      if (!currentJob) return;
+      const n = Number(currentJob.total_students || 0);
+      const isSmall = n <= 10;
+      const badgeEl = document.getElementById('nexCompareBadge');
+      const priceEl = document.getElementById('nexComparePrice');
+      const noteEl = document.getElementById('nexCompareNote');
+      const listEl = document.getElementById('nexCompareList');
+      const ctaEl = document.getElementById('nexCompareCta');
+      const footEl = document.getElementById('nexCompareFoot');
+      if (!badgeEl) return;
+
+      if (isSmall) {
+        badgeEl.textContent = `Hợp nhất cho lớp ${n} học viên`;
+        priceEl.innerHTML = `0đ <span class="text-sm font-medium text-slate-500">/ mãi mãi</span>`;
+        noteEl.innerHTML = `Lớp bạn đang có <strong>${n} học viên</strong> → Dùng gói <strong>Gia sư trên Nex Edu miễn phí 0đ</strong> (hỗ trợ đến 10 học trò).`;
+        listEl.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Tự lưu danh sách ${n} học viên, tháng sau khỏi nhập lại</span></li>
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Có sẵn lịch dạy, điểm danh, học phí &amp; link phụ huynh</span></li>
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Lưu lịch sử tiến bộ từng kỳ, không bị xóa sau 7 ngày</span></li>`;
+        ctaEl.textContent = 'Dùng miễn phí Nex Edu (0đ) →';
+        ctaEl.href = buildNexEduUrl('price_anchor', 'tutor_lte10');
+        footEl.textContent = 'Miễn phí trọn đời cho gia sư ≤ 10 học trò · Mở trong 30 giây.';
+      } else {
+        badgeEl.textContent = 'Tiết kiệm hơn từ 2 lớp/tháng';
+        priceEl.innerHTML = `~166.000đ <span class="text-sm font-medium text-slate-500">/ tháng</span>`;
+        noteEl.innerHTML = `<strong>Báo cáo từ 2 lớp/tháng (198.000đ)?</strong> Gói Lớp nhỏ Nex Edu chỉ <strong>1.990.000đ/năm</strong> (50 học sinh) đã rẻ hơn mua lẻ.`;
+        listEl.innerHTML = `
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span><strong>Dùng thử 30 ngày miễn phí</strong> đủ toàn bộ tính năng</span></li>
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Tự lưu lớp ${escapeHtml(currentJob.class_name)} để tháng sau khỏi nhập lại</span></li>
+          <li class="flex items-start gap-2"><span class="text-[#5B52E5] font-bold">✓</span><span>Quản lý điểm danh, học phí QR, phiếu nhận xét &amp; tái ghi danh</span></li>`;
+        ctaEl.textContent = 'Dùng thử 30 ngày miễn phí →';
+        ctaEl.href = buildNexEduUrl('price_anchor', 'center_gt10');
+        footEl.textContent = 'Không cần thẻ tín dụng · Chuyển dữ liệu nhanh chóng.';
+      }
+    }
+
+    function openSaveToNexModal(sourceMedium = 'save_class_modal') {
+      if (!currentJob) return;
+      const n = Number(currentJob.total_students || 0);
+      const isSmall = n <= 10;
+      const contentTag = `${currentJob.unlocked ? 'unlocked' : 'preview'}_${isSmall ? 'lte10' : 'gt10'}`;
+      document.getElementById('saveNexTitle').textContent = `Lưu lớp "${currentJob.class_name}" (${n} học viên) để tháng sau khỏi nhập lại?`;
+      document.getElementById('saveNexOfferLine').innerHTML = isSmall
+        ? `<span class="text-[#5B52E5] font-bold">✓</span><span>Lớp ${n} học viên được dùng <strong>miễn phí 0đ trọn đời</strong> trên gói Gia sư Nex Edu.</span>`
+        : `<span class="text-[#5B52E5] font-bold">✓</span><span><strong>Dùng thử 30 ngày miễn phí</strong>; gói năm chỉ ~166k/tháng (rẻ hơn mua lẻ 2 lớp).</span>`;
+      const cta = document.getElementById('saveNexPrimaryCta');
+      cta.href = buildNexEduUrl(sourceMedium, contentTag);
+      cta.textContent = isSmall ? '🚀 Lưu lớp & Dùng miễn phí Nex Edu (0đ) →' : '🚀 Lưu lớp & Dùng thử 30 ngày trên Nex Edu →';
+      document.getElementById('saveNexModal').classList.remove('hidden');
+      document.getElementById('saveNexModal').classList.add('flex');
+    }
+
+    function closeSaveToNexModal() {
+      const m = document.getElementById('saveNexModal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    }
+
+    function downloadNexImportCsv() {
+      if (!currentJob) return;
+      const rows = [['HoTen', 'Lop', 'ChuyenCan', 'Diem1', 'Diem2', 'Diem3', 'Diem4']];
+      (currentJob.students || []).forEach(st => {
+        const sc = st.scores || ['', '', '', ''];
+        rows.push([st.name || '', currentJob.class_name || '', st.attendance || '', sc[0] ?? '', sc[1] ?? '', sc[2] ?? '', sc[3] ?? '']);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `DanhSach_${(currentJob.class_name || 'Lop').replace(/[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g, '_')}_NexEdu.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('✅ Đã tải file danh sách lớp (.csv) để nhập nhanh vào Nex Edu!');
     }
 
     function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
