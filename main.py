@@ -394,6 +394,17 @@ async def process_paid_job_unlock(job_id: str) -> None:
         update_job_status(job_id, "failed", str(exc))
 
 
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    import traceback
+    traceback.print_exc()
+    return JSONResponse(
+        status_code=500,
+        content={"detail": f"Lỗi server ({type(exc).__name__}): {exc}"},
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 async def home_page():
     return HTMLResponse((BASE_DIR / "templates" / "index.html").read_text(encoding="utf-8"))
