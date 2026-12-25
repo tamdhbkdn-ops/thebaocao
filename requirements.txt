@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+jinja2
+playwright
+anthropic
+openpyxl
+python-multipart
+httpx
