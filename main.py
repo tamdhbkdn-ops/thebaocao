@@ -46,7 +46,11 @@ jinja_env = Environment(
 
 DEFAULT_SKILLS = {
     "stem": ["Tư duy logic", "Thực hành lắp ráp", "Giải quyết vấn đề", "Thuyết trình nhóm"],
+    "language": ["Kỹ năng Nghe", "Kỹ năng Nói", "Kỹ năng Đọc", "Kỹ năng Viết"],
     "english": ["Kỹ năng Nghe", "Kỹ năng Nói", "Kỹ năng Đọc", "Kỹ năng Viết"],
+    "tutoring": ["Nắm kiến thức", "Kỹ năng vận dụng", "Trình bày bài", "Tự giác học tập"],
+    "art": ["Bố cục tranh", "Phối màu sắc", "Kỹ thuật nét", "Tư duy sáng tạo"],
+    "music": ["Kỹ thuật thực hành", "Cảm âm & Nhịp", "Độ tập trung", "Biểu cảm thể hiện"],
 }
 
 FREE_PREVIEW_LIMIT = 3
@@ -331,6 +335,8 @@ async def create_report_job(
     center_name: str = Form(...),
     primary_color: str = Form("#0F766E"),
     domain: str = Form("stem"),
+    sub_language: str = Form(""),
+    report_type: str = Form("monthly"),
     class_name: str = Form(...),
     period: str = Form(...),
     teacher_name: str = Form(...),
@@ -346,7 +352,7 @@ async def create_report_job(
         students = parse_pasted_text(pasted_text)
 
     if not students:
-        raise HTTPException(status_code=400, detail="Không đọc được học sinh nào. Vui lòng kiểm tra lại đúng 7 cột dữ liệu.")
+        raise HTTPException(status_code=400, detail="Không đọc được học sinh nào. Vui lòng kiểm tra lại dữ liệu trong bảng.")
 
     students = students[:MAX_STUDENTS_PER_CLASS]
 
@@ -362,6 +368,8 @@ async def create_report_job(
 
     class_context = {
         "domain": domain,
+        "sub_language": sub_language,
+        "report_type": report_type,
         "center_name": center_name,
         "class_name": class_name,
         "period": period,
@@ -463,18 +471,15 @@ async def sepay_webhook(
     except Exception:
         return JSONResponse(status_code=400, content={"success": False, "message": "Invalid JSON"})
 
-    # Chỉ xử lý giao dịch tiền vào
     if str(data.get("transferType", "")).lower() != "in":
         return {"success": True}
 
     amount = int(float(data.get("transferAmount") or 0))
     tx_id = str(data.get("id") or data.get("referenceCode") or uuid.uuid4().hex)
 
-    # Tìm mã đơn dạng TBCxxxxxx trong trường code hoặc content
     search_text = f"{data.get('code') or ''} {data.get('content') or ''}".upper()
     match = re.search(rf"\b({ORDER_PREFIX}[A-Z0-9]{{6}})\b", search_text)
     if not match:
-        # Không phải giao dịch của TheBaoCao -> vẫn trả success=true để SePay không retry vô ích
         return {"success": True}
 
     order_code = match.group(1)
@@ -591,11 +596,12 @@ async def download_job_zip(job_id: str):
     )
 
 
-# --- API LÕI ĐỘC LẬP (DÙNG CHUNG CHO NEX EDU SAU NÀY) ---
+# --- API LÕI ĐỘC LẬP ---
 @app.get("/api/sample-excel")
-async def download_sample_excel(domain: str = "stem"):
-    xlsx_bytes = build_sample_excel(domain)
-    filename = f"Mau_BangDiem_{domain.upper()}.xlsx"
+async def download_sample_excel(domain: str = "stem", sub_language: str = ""):
+    xlsx_bytes = build_sample_excel(domain, sub_language)
+    suffix = slugify_vn(sub_language) if domain in ("language", "english") and sub_language else domain.upper()
+    filename = f"Mau_BangDiem_{suffix}.xlsx"
     return Response(
         content=xlsx_bytes,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
