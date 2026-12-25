@@ -5,6 +5,7 @@ import io
 import os
 import re
 import secrets
+import time
 import uuid
 import zipfile
 from contextlib import asynccontextmanager
@@ -23,6 +24,7 @@ from pydantic import BaseModel
 from ai_engine import generate_class_reports
 from notifier import send_delivery_email
 from parser import build_sample_excel, parse_excel_bytes, parse_pasted_text, slugify_vn
+from sample_showcase import SHOWCASE_ITEMS, get_showcase_item, get_today_str, try_build_sample_reports
 from storage import (
     get_job,
     get_job_by_order_code,
@@ -57,13 +59,48 @@ FREE_PREVIEW_LIMIT = 3
 MAX_STUDENTS_PER_CLASS = 35
 ORDER_PREFIX = "TBC"
 
+# Cache ảnh thẻ mẫu (render 1 lần duy nhất từ card.html -> 0đ Claude API)
+SHOWCASE_PNG_CACHE: Dict[str, bytes] = {}
+
+# Rate limit theo IP chống spam gọi Claude API
+AI_IP_TIMESTAMPS: Dict[str, List[float]] = {}
+SAMPLE_IP_TIMESTAMPS: Dict[str, List[float]] = {}
+
 
 def get_price_vnd() -> int:
     return int(os.getenv("PRICE_VND", "99000"))
 
 
+def get_daily_ai_preview_limit() -> int:
+    return int(os.getenv("FREE_PREVIEW_DAILY_LIMIT", "5"))
+
+
 def allow_demo_unlock() -> bool:
     return os.getenv("ALLOW_DEMO_UNLOCK", "true").lower() == "true"
+
+
+def get_client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for", "").strip()
+    if xff:
+        return xff.split(",")[0].strip()
+    real_ip = request.headers.get("x-real-ip", "").strip()
+    if real_ip:
+        return real_ip
+    return request.client.host if request.client else "unknown"
+
+
+def check_and_record_rate_limit(store: Dict[str, List[float]], ip: str, limit: int, window_sec: int) -> bool:
+    if limit <= 0:
+        return True
+    now = time.time()
+    cutoff = now - window_sec
+    history = [ts for ts in store.get(ip, []) if ts > cutoff]
+    if len(history) >= limit:
+        store[ip] = history
+        return False
+    history.append(now)
+    store[ip] = history
+    return True
 
 
 def generate_order_code() -> str:
@@ -288,7 +325,8 @@ async def process_paid_job_unlock(job_id: str) -> None:
     try:
         pending = [st for st in payload["students"] if "badge_title" not in st]
         if pending:
-            enriched_pending = await generate_class_reports(payload["class_context"], pending)
+            prebuilt = try_build_sample_reports(payload["class_context"], pending)
+            enriched_pending = prebuilt if prebuilt is not None else await generate_class_reports(payload["class_context"], pending)
             by_id = {s["id"]: s for s in enriched_pending}
             payload["students"] = [by_id.get(s["id"], s) for s in payload["students"]]
 
@@ -329,9 +367,71 @@ async def health_check():
     return {"status": "ok"}
 
 
+# --- API XEM MẪU THẺ BÁO CÁO (0đ API, CACHE SẴN) ---
+@app.get("/api/showcase")
+async def list_showcase_cards():
+    return [
+        {
+            "key": item["key"],
+            "tab_label": item["tab_label"],
+            "domain": item["domain"],
+            "sub_language": item["sub_language"],
+            "report_type": item["report_type"],
+            "tagline": item["tagline"],
+            "center_name": item["brand"]["center_name"],
+            "class_name": item["class_info"]["class_name"],
+            "period": item["class_info"]["period"],
+            "teacher_name": item["class_info"]["teacher_name"],
+            "student_name": item["student"]["name"],
+            "badge_title": item["student"]["badge_title"],
+            "zalo_message": item["zalo_message"],
+            "image_url": f"/api/showcase/{item['key']}/card",
+        }
+        for item in SHOWCASE_ITEMS
+    ]
+
+
+@app.get("/api/showcase/{key}/card")
+async def get_showcase_card_png(key: str):
+    item = get_showcase_item(key)
+    if not item:
+        raise HTTPException(status_code=404, detail="Không tìm thấy mẫu thẻ.")
+
+    png = SHOWCASE_PNG_CACHE.get(key)
+    if png is None:
+        brand_data = item["brand"]
+        logo_url = make_default_logo_data_uri(brand_data["center_name"], brand_data["primary_color"])
+        req = RenderCardRequest(
+            is_free_tier=False,
+            brand=BrandConfig(
+                center_name=brand_data["center_name"],
+                logo_url=logo_url,
+                primary_color=brand_data["primary_color"],
+            ),
+            class_info=ClassInfo(
+                class_name=item["class_info"]["class_name"],
+                period=item["class_info"]["period"],
+                teacher_name=item["class_info"]["teacher_name"],
+                report_date=get_today_str(),
+                skill_labels=item["class_info"]["skill_labels"],
+            ),
+            renewal=RenewalConfig(**item["renewal"]),
+            student=StudentReportData(**item["student"]),
+        )
+        png = await render_card_png(req)
+        SHOWCASE_PNG_CACHE[key] = png
+
+    return Response(
+        content=png,
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
 # --- LUỒNG CÔNG CỤ WEB ---
 @app.post("/api/jobs")
 async def create_report_job(
+    request: Request,
     center_name: str = Form(...),
     primary_color: str = Form("#0F766E"),
     domain: str = Form("stem"),
@@ -381,11 +481,29 @@ async def create_report_job(
 
     preview_raw = students[:FREE_PREVIEW_LIMIT]
     remaining_raw = students[FREE_PREVIEW_LIMIT:]
+    client_ip = get_client_ip(request)
 
-    try:
-        enriched_preview = await generate_class_reports(class_context, preview_raw)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Lỗi gọi Claude API: {exc}")
+    # 1) Kiểm tra xem có phải 100% dữ liệu mẫu dựng sẵn không -> 0đ Claude API
+    prebuilt_preview = try_build_sample_reports(class_context, preview_raw)
+    if prebuilt_preview is not None:
+        if not check_and_record_rate_limit(SAMPLE_IP_TIMESTAMPS, client_ip, limit=15, window_sec=3600):
+            raise HTTPException(
+                status_code=429,
+                detail="Bạn vừa tạo nhiều lượt xem thử liên tiếp. Vui lòng bấm 'Xem mẫu thẻ báo cáo' hoặc thử lại sau vài phút.",
+            )
+        enriched_preview = prebuilt_preview
+    else:
+        # 2) Dữ liệu thật -> áp dụng giới hạn chống spam gọi Claude API theo IP/24h
+        daily_limit = get_daily_ai_preview_limit()
+        if not check_and_record_rate_limit(AI_IP_TIMESTAMPS, client_ip, limit=daily_limit, window_sec=86400):
+            raise HTTPException(
+                status_code=429,
+                detail=f"Bạn đã dùng hết {daily_limit} lượt tạo xem trước miễn phí trong 24 giờ qua. Hãy mở 'Xem mẫu thẻ báo cáo' hoặc quay lại vào ngày mai nhé.",
+            )
+        try:
+            enriched_preview = await generate_class_reports(class_context, preview_raw)
+        except Exception as exc:
+            raise HTTPException(status_code=500, detail=f"Lỗi xử lý hệ thống: {exc}")
 
     job_id = uuid.uuid4().hex[:12]
     order_code = generate_order_code()

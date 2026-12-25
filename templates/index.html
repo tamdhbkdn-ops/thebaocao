@@ -101,9 +101,10 @@
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <span>Hoạt động 24/7 · Không cần tạo tài khoản</span>
         </div>
-        <button type="button" onclick="quickDemoScroll()"
-          class="text-xs font-bold px-3.5 py-2 rounded-xl bg-teal-50 text-teal-800 border border-teal-200/80 hover:bg-teal-100 transition">
-          ⚡ Test nhanh 15s
+        <button type="button" onclick="openShowcaseModal()"
+          class="text-xs font-bold px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white shadow-xs transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          <span>Xem mẫu thẻ báo cáo</span>
         </button>
       </div>
     </div>
@@ -111,11 +112,19 @@
 
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
 
-    <!-- HERO HEADER (TIÊU ĐỀ HOA 1 DÒNG TRÊN DESKTOP) -->
+    <!-- HERO HEADER -->
     <header class="mb-7 space-y-3">
-      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
-        <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <span>Từ bảng điểm thô → Bộ thẻ báo cáo chuẩn Zalo HD + Lời nhắn phụ huynh trong 60 giây</span>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
+          <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Từ bảng điểm thô → Bộ thẻ báo cáo chuẩn Zalo HD + Lời nhắn phụ huynh trong 60 giây</span>
+        </div>
+
+        <button type="button" onclick="openShowcaseModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 border border-teal-300 text-teal-800 text-xs font-bold shadow-2xs transition">
+          <span>🖼️ Xem ngay 6 mẫu thẻ theo ngành</span>
+          <span>→</span>
+        </button>
       </div>
 
       <h1 class="text-xl sm:text-2xl lg:text-[29px] xl:text-[33px] font-extrabold text-slate-900 tracking-tight uppercase leading-tight lg:whitespace-nowrap">
@@ -141,7 +150,7 @@
       </div>
     </header>
 
-    <!-- MAIN FORM (2 THẺ LỚN BẰNG CHIỀU CAO NHAU: items-stretch) -->
+    <!-- MAIN FORM (2 THẺ LỚN BẰNG CHIỀU CAO NHAU) -->
     <form id="reportForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
       <!-- CỘT 1: THÔNG TIN TRUNG TÂM & LỚP -->
@@ -195,7 +204,7 @@
               </label>
             </div>
 
-            <!-- Dropdown ngôn ngữ (chỉ hiện khi chọn Ngoại ngữ) -->
+            <!-- Dropdown ngôn ngữ -->
             <div id="sub_language_wrap" class="hidden bg-teal-50/70 border border-teal-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
               <label for="sub_language" class="text-xs font-bold text-teal-900 whitespace-nowrap">Ngôn ngữ giảng dạy:</label>
               <select id="sub_language" name="sub_language" onchange="handleSubLanguageChange()"
@@ -273,7 +282,7 @@
             </div>
           </div>
 
-          <!-- KỲ BÁO CÁO LINH HOẠT: HỌC THỬ / 1 NGÀY / 1 TUẦN / 1 THÁNG -->
+          <!-- KỲ BÁO CÁO LINH HOẠT -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="period" class="block text-sm font-semibold text-slate-700">Kỳ báo cáo</label>
@@ -322,7 +331,7 @@
         </div>
       </div>
 
-      <!-- CỘT 2: NHẬP DANH SÁCH LỚP DẠNG BẢNG TRỰC QUAN (CÂN BẰNG CHIỀU CAO VỚI CỘT 1) -->
+      <!-- CỘT 2: NHẬP DANH SÁCH LỚP DẠNG BẢNG TRỰC QUAN -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col h-full">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 mb-4 shrink-0">
           <div class="flex items-center gap-2">
@@ -347,9 +356,8 @@
           </button>
         </div>
 
-        <!-- PANE 1: MINI-SPREADSHEET TABLE (flex-1 để tự giãn bằng cột trái) -->
+        <!-- PANE 1: MINI-SPREADSHEET TABLE -->
         <div id="panePaste" class="flex-1 flex flex-col min-h-0 space-y-3">
-          <!-- Toolbar -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
             <div class="flex items-center gap-2">
               <button type="button" onclick="addEmptyRow()"
@@ -372,7 +380,6 @@
             </div>
           </div>
 
-          <!-- Ngăn dán nhanh từ Sheets/Excel (ẩn mặc định, mở khi bấm nút 📋) -->
           <div id="quickPasteDrawer" class="hidden rounded-xl border border-teal-200 bg-teal-50/50 p-3 space-y-2 shrink-0">
             <div class="flex items-center justify-between text-xs">
               <span class="font-bold text-teal-900">Copy 7 cột từ Google Sheets/Excel rồi dán vào ô dưới:</span>
@@ -399,27 +406,29 @@
                 <tbody id="studentTableBody" class="divide-y divide-slate-100"></tbody>
               </table>
 
-              <!-- Trạng thái bảng trống -->
-              <div id="emptyTableState" class="py-12 px-6 text-center space-y-3">
+              <div id="emptyTableState" class="py-10 px-6 text-center space-y-3">
                 <p class="text-sm font-bold text-slate-700">Chưa có dữ liệu học sinh trong bảng</p>
                 <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                  Bấm <strong>⚡ Điền nhanh 5 học sinh mẫu</strong> để xem thử ngay, bấm <strong>+ Thêm học sinh</strong> để gõ tay, hoặc copy 7 cột từ Google Sheets rồi bấm <strong>📋 Dán nhanh</strong>.
+                  Bạn có thể <strong>Xem mẫu thẻ báo cáo</strong> trước, bấm <strong>+ Thêm học sinh</strong> để nhập danh sách lớp mình, hoặc copy 7 cột từ Google Sheets dán vào bảng.
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button type="button" onclick="fillSampleData()"
-                    class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
-                    ⚡ Điền 5 học sinh mẫu
+                  <button type="button" onclick="openShowcaseModal()"
+                    class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">
+                    👁️ Xem mẫu thẻ trước
                   </button>
                   <button type="button" onclick="addEmptyRow()"
                     class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                     + Tự nhập từng bé
+                  </button>
+                  <button type="button" onclick="fillSampleData()"
+                    class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+                    ⚡ Điền 5 học sinh mẫu
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Thanh trạng thái đếm số bé hợp lệ -->
           <div id="liveParserBar" class="hidden rounded-xl px-3.5 py-2 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border shrink-0"></div>
         </div>
 
@@ -446,7 +455,7 @@
           </div>
         </div>
 
-        <!-- SUBMIT BUTTON (GHIM SÁT ĐÁY THẲNG HÀNG CỘT TRÁI, KHÔNG ICON AI) -->
+        <!-- SUBMIT BUTTON -->
         <div class="mt-auto pt-4 shrink-0">
           <button type="submit" id="submitBtn"
             class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-base shadow-md shadow-teal-700/20 hover:shadow-lg hover:shadow-teal-700/25 active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
@@ -458,7 +467,7 @@
       </div>
     </form>
 
-    <!-- LIVE ENGINE PIPELINE (HIỆU ỨNG CHẠY TIẾN TRÌNH KIỂU VIETNAMSIGNAL) -->
+    <!-- LIVE ENGINE PIPELINE -->
     <section id="pipelineSection" class="mt-10 hidden space-y-6">
       <div class="relative overflow-hidden rounded-2xl bg-slate-950 text-white border border-slate-800 shadow-2xl pipeline-grid-bg">
         <div class="h-1 w-full bg-slate-900 overflow-hidden relative">
@@ -632,6 +641,85 @@
     </section>
   </main>
 
+  <!-- MODAL XEM MẪU THẺ BÁO CÁO (6 LĨNH VỰC, 0đ API) -->
+  <div id="showcaseModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5" onclick="closeShowcaseModal()">
+    <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
+      <!-- Header -->
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <h3 class="font-extrabold text-lg text-slate-900">Bộ mẫu Thẻ Báo Cáo chuẩn Zalo thực tế</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Chọn lĩnh vực bên dưới để xem đúng chất lượng ảnh PNG 2x &amp; tin nhắn Zalo đi kèm</p>
+        </div>
+        <button type="button" onclick="closeShowcaseModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold text-xl flex items-center justify-center">×</button>
+      </div>
+
+      <!-- 6 Tabs lĩnh vực -->
+      <div id="showcaseTabs" class="px-5 sm:px-6 py-3 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap gap-2 shrink-0"></div>
+
+      <!-- Nội dung 2 cột -->
+      <div class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <!-- Cột trái: Ảnh thẻ PNG thật -->
+        <div class="md:col-span-6 flex flex-col items-center">
+          <div class="w-full bg-slate-100 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-center relative min-h-[420px]">
+            <div id="showcaseImgSkeleton" class="w-[290px] h-[435px] rounded-xl skeleton-shimmer"></div>
+            <img id="showcaseImg" src="" alt="Mẫu thẻ báo cáo"
+              onclick="openZoom(this.src, document.getElementById('showcaseStudentName').textContent, this.src)"
+              class="hidden max-h-[500px] w-auto rounded-xl shadow-md border border-slate-200 cursor-zoom-in hover:scale-[1.01] transition" />
+            <span class="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold pointer-events-none">
+              🔍 Bấm ảnh để phóng to
+            </span>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thông tin + Mô phỏng tin nhắn Zalo + Nút áp dụng -->
+        <div class="md:col-span-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div>
+              <span id="showcasePeriodBadge" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200"></span>
+              <h4 id="showcaseStudentName" class="text-xl font-extrabold text-slate-900 mt-2"></h4>
+              <p id="showcaseMeta" class="text-xs text-slate-500 mt-0.5"></p>
+              <p id="showcaseTagline" class="text-sm text-slate-700 mt-2 font-medium"></p>
+            </div>
+
+            <!-- Khung mô phỏng tin nhắn Zalo -->
+            <div class="rounded-2xl bg-[#E5EFFF] border border-sky-200/90 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-[#0068FF] text-white text-[11px] font-extrabold flex items-center justify-center">Z</span>
+                  <span class="text-xs font-extrabold text-slate-800">Tin nhắn Zalo đi kèm ảnh thẻ</span>
+                </div>
+                <button type="button" onclick="copyText(document.getElementById('showcaseZaloText').textContent, 'Đã copy mẫu tin nhắn Zalo!')"
+                  class="text-[11px] font-bold text-[#0068FF] hover:underline">Copy mẫu</button>
+              </div>
+              <div class="bg-white rounded-xl rounded-tl-sm p-3.5 shadow-2xs border border-sky-100">
+                <p id="showcaseZaloText" class="text-xs sm:text-[13px] text-slate-700 whitespace-pre-line leading-relaxed"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-600">
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                <p class="font-bold text-slate-800">Đổi logo &amp; màu riêng</p>
+                <p class="mt-0.5 text-[11px]">Khớp đúng bộ nhận diện của từng trung tâm</p>
+              </div>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                <p class="font-bold text-slate-800">Sửa trực tiếp từng câu</p>
+                <p class="mt-0.5 text-[11px]">Chỉnh sửa &amp; vẽ lại ảnh ngay trên trình duyệt</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 space-y-2">
+            <button type="button" onclick="applyShowcaseToForm()"
+              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 transition">
+              Dùng mẫu lĩnh vực này cho lớp của bạn →
+            </button>
+            <p class="text-[11px] text-center text-slate-400">Miễn phí tạo thử 3 học sinh đầu tiên bằng chính danh sách lớp của bạn.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL THANH TOÁN VIETQR -->
   <div id="payModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto border border-slate-200">
@@ -705,11 +793,11 @@
   </div>
 
   <!-- MODAL XEM ẢNH PHÓNG TO (LIGHTBOX) -->
-  <div id="zoomModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4 gap-3" onclick="closeZoom()">
+  <div id="zoomModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[55] hidden flex-col items-center justify-center p-4 gap-3" onclick="closeZoom()">
     <div class="flex items-center justify-between w-full max-w-2xl text-white px-1" onclick="event.stopPropagation()">
       <span id="zoomCaption" class="text-sm font-bold text-slate-200 truncate">Xem phóng to thẻ báo cáo</span>
       <div class="flex items-center gap-2">
-        <a id="zoomDownloadBtn" href="#" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
+        <a id="zoomDownloadBtn" href="#" download class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
           ↓ Tải ảnh PNG
         </a>
         <button type="button" onclick="closeZoom()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center">×</button>
@@ -772,6 +860,8 @@
     let pipelineInterval = null;
     let pipelineStartTime = 0;
     let studentsData = [];
+    let showcaseList = [];
+    let activeShowcaseKey = 'language';
 
     const DOMAIN_CONFIG = {
       language: {
@@ -897,10 +987,97 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeZoom();
+        closeShowcaseModal();
         closeEditModal();
         closePaymentModal();
       }
     });
+
+    // --- SHOWCASE GALLERY MODAL (0đ API) ---
+    async function openShowcaseModal(preferKey) {
+      const modal = document.getElementById('showcaseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (showcaseList.length === 0) {
+        try {
+          const res = await fetch('/api/showcase');
+          showcaseList = await res.json();
+        } catch (e) {
+          showToast('❌ Không tải được danh sách mẫu thẻ.', true);
+          closeShowcaseModal();
+          return;
+        }
+      }
+
+      const currentDomain = getActiveDomain();
+      const targetKey = preferKey || (showcaseList.some(x => x.key === currentDomain) ? currentDomain : showcaseList[0].key);
+      selectShowcaseTab(targetKey);
+    }
+
+    function closeShowcaseModal() {
+      const modal = document.getElementById('showcaseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectShowcaseTab(key) {
+      activeShowcaseKey = key;
+      const item = showcaseList.find(x => x.key === key) || showcaseList[0];
+      if (!item) return;
+
+      document.getElementById('showcaseTabs').innerHTML = showcaseList.map(x => {
+        const isActive = x.key === item.key;
+        return `
+          <button type="button" onclick="selectShowcaseTab('${x.key}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              isActive
+                ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
+                : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400 hover:text-teal-800'
+            }">
+            ${escapeHtml(x.tab_label)}
+          </button>`;
+      }).join('');
+
+      document.getElementById('showcasePeriodBadge').textContent = `${item.period} · ${item.class_name}`;
+      document.getElementById('showcaseStudentName').textContent = `${item.student_name} — ${item.badge_title}`;
+      document.getElementById('showcaseMeta').textContent = `${item.center_name} · GV: ${item.teacher_name}`;
+      document.getElementById('showcaseTagline').textContent = item.tagline;
+      document.getElementById('showcaseZaloText').textContent = item.zalo_message;
+
+      const img = document.getElementById('showcaseImg');
+      const skel = document.getElementById('showcaseImgSkeleton');
+      img.classList.add('hidden');
+      skel.classList.remove('hidden');
+
+      img.onload = () => {
+        skel.classList.add('hidden');
+        img.classList.remove('hidden');
+      };
+      img.src = item.image_url;
+    }
+
+    function applyShowcaseToForm() {
+      const item = showcaseList.find(x => x.key === activeShowcaseKey);
+      closeShowcaseModal();
+      if (item) {
+        const radio = document.querySelector(`input[name="domain"][value="${item.domain}"]`);
+        if (radio) {
+          radio.checked = true;
+          handleDomainChange(item.domain);
+        }
+        if (item.domain === 'language' && item.sub_language) {
+          document.getElementById('sub_language').value = item.sub_language;
+          handleSubLanguageChange();
+        }
+        if (item.report_type) {
+          selectPeriodType(item.report_type);
+        }
+      }
+      if (studentsData.length === 0) addEmptyRow();
+      document.getElementById('reportForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast('✅ Đã chọn sẵn lĩnh vực — Hãy nhập danh sách lớp của bạn!');
+    }
 
     function getActiveDomain() {
       return document.querySelector('input[name="domain"]:checked')?.value || 'stem';
@@ -932,10 +1109,10 @@
       const classEl = document.getElementById('class_name');
       const nextEl = document.getElementById('next_course_name');
 
-      if (ALL_DEFAULT_CENTERS.includes(centerEl.value.trim())) {
+      if (ALL_DEFAULT_CENTERS.includes(centerEl.value.trim()) || centerEl.value.includes('SMART KIDS')) {
         centerEl.value = domain === 'language' ? `TRUNG TÂM ${getActiveSubLanguage().toUpperCase()} SMART KIDS` : cfg.center;
       }
-      if (ALL_DEFAULT_CLASSES.includes(classEl.value.trim()) || /^Lớp\s+(Tiếng|Giao Tiếp)/i.test(classEl.value.trim())) {
+      if (ALL_DEFAULT_CLASSES.includes(classEl.value.trim()) || /Giao Tiếp K4/i.test(classEl.value.trim())) {
         classEl.value = domain === 'language' ? `${getActiveSubLanguage()} Giao Tiếp K4` : cfg.className;
       }
       if (ALL_DEFAULT_NEXT.includes(nextEl.value.trim())) {
@@ -958,7 +1135,7 @@
       }
     }
 
-    // --- KỲ BÁO CÁO (HỌC THỬ / 1 NGÀY / 1 TUẦN / 1 THÁNG) ---
+    // --- KỲ BÁO CÁO ---
     function getDefaultAttendanceForType(type) {
       if (type === 'trial' || type === 'daily') return '1/1';
       if (type === 'weekly') return '2/2';
@@ -1081,7 +1258,6 @@
       const att = getDefaultAttendanceForType(document.getElementById('report_type').value);
       studentsData.push({ name: '', attendance: att, scores: ['8.0', '8.0', '8.0', '8.0'], note: '' });
       renderStudentTable();
-      // Focus vào ô tên của dòng vừa thêm
       const inputs = document.querySelectorAll('#studentTableBody tr:last-child input');
       if (inputs.length > 0) inputs[0].focus();
     }
@@ -1122,7 +1298,6 @@
       return parsed;
     }
 
-    // Tự động tách bảng nếu người dùng Ctrl+V / Cmd+V nhiều cột trực tiếp vào 1 ô
     function handleTablePaste(event, rowIdx) {
       const pasted = (event.clipboardData || window.clipboardData).getData('text');
       if (!pasted || (!pasted.includes('\t') && !pasted.includes('\n'))) return;
@@ -1130,11 +1305,8 @@
       if (rows.length > 0) {
         event.preventDefault();
         const isCurrentEmpty = studentsData[rowIdx] && !studentsData[rowIdx].name.trim();
-        if (isCurrentEmpty) {
-          studentsData.splice(rowIdx, 1, ...rows);
-        } else {
-          studentsData = studentsData.concat(rows);
-        }
+        if (isCurrentEmpty) studentsData.splice(rowIdx, 1, ...rows);
+        else studentsData = studentsData.concat(rows);
         studentsData = studentsData.slice(0, 35);
         renderStudentTable();
         showToast(`✅ Đã dán ${rows.length} học viên vào bảng!`);
@@ -1321,12 +1493,7 @@
 
       renderTableHeader();
       renderStudentTable();
-      showToast('⚡ Đã điền 5 học sinh mẫu vào bảng — Bấm nút xanh để xuất thẻ!');
-    }
-
-    function quickDemoScroll() {
-      fillSampleData();
-      document.getElementById('submitBtn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('⚡ Đã điền 5 học sinh mẫu vào bảng — Bấm nút xanh để thử xuất thẻ!');
     }
 
     function setStatus(text, isError = false) {
@@ -1478,7 +1645,7 @@
       } else {
         const valid = getValidStudents();
         if (valid.length === 0) {
-          setStatus('Vui lòng thêm học sinh vào bảng hoặc bấm "⚡ Điền nhanh 5 học sinh mẫu".', true);
+          setStatus('Vui lòng thêm học sinh vào bảng hoặc bấm "👁️ Xem mẫu thẻ báo cáo" ở góc trên.', true);
           return;
         }
         parsedNames = valid.map(v => v.name.trim());
@@ -1509,7 +1676,7 @@
         showToast('🎉 Đã tạo xong 3 thẻ xem trước chuẩn Zalo!');
       } catch (err) {
         await finishPipelineUI(false);
-        setStatus('Lỗi: ' + err.message, true);
+        setStatus(err.message, true);
       } finally {
         btn.disabled = false;
         btn.innerHTML = `<span>Tạo xem trước 3 học sinh miễn phí</span><span>→</span>`;
