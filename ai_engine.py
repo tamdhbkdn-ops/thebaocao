@@ -102,7 +102,7 @@ async def generate_class_reports(
     if not api_key or "THAY_KEY" in api_key:
         raise ValueError("Chưa cấu hình ANTHROPIC_API_KEY hợp lệ trong file .env")
 
-    model = os.getenv("CLAUDE_MODEL", "claude-sonnet-5-6")
+    model = os.getenv("CLAUDE_MODEL", "claude-haiku-4-5")
     client = AsyncAnthropic(api_key=api_key)
 
     chunks = [students[i : i + chunk_size] for i in range(0, len(students), chunk_size)]
