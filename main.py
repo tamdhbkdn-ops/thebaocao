@@ -5,6 +5,7 @@ import io
 import os
 import re
 import secrets
+import shutil
 import time
 import uuid
 import zipfile
@@ -598,6 +599,24 @@ async def delete_job_data(job_id: str, x_edit_token: Optional[str] = Header(None
     if not _is_job_available(rec):
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên làm việc.")
     _verify_edit_token(rec, x_edit_token)
+
+    # Xóa sạch file PNG vật lý của lớp trên ổ đĩa (A6)
+    data_roots = [
+        Path(os.getenv("DATA_DIR", "/data")),
+        BASE_DIR / "data",
+        BASE_DIR / "storage_data",
+    ]
+    for root in data_roots:
+        for candidate in (root / "cards" / job_id, root / job_id):
+            if candidate.exists() and candidate.is_dir():
+                shutil.rmtree(candidate, ignore_errors=True)
+        cards_dir = root / "cards"
+        if cards_dir.exists() and cards_dir.is_dir():
+            for f in cards_dir.glob(f"{job_id}*"):
+                if f.is_file():
+                    f.unlink(missing_ok=True)
+                elif f.is_dir():
+                    shutil.rmtree(f, ignore_errors=True)
 
     save_job(
         job_id=job_id,
