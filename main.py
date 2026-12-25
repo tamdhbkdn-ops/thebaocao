@@ -532,7 +532,11 @@ async def create_report_job(
     remaining_raw = students[FREE_PREVIEW_LIMIT:]
     client_ip = get_client_ip(request)
 
-    prebuilt_preview = try_build_sample_reports(class_context, preview_raw)
+    try:
+        prebuilt_preview = try_build_sample_reports(class_context, preview_raw)
+    except Exception as sample_exc:
+        print(f"[SampleCheck] Bỏ qua sample cache cho domain={domain}: {sample_exc}")
+        prebuilt_preview = None
     if prebuilt_preview is not None:
         if not check_and_record_rate_limit(SAMPLE_IP_TIMESTAMPS, client_ip, limit=15, window_sec=3600):
             raise HTTPException(
@@ -577,10 +581,14 @@ async def create_report_job(
         "students": enriched_preview + remaining_raw,
     }
 
-    await _render_students_to_disk(job_id, payload, enriched_preview, is_free_tier=True)
-    save_job(job_id=job_id, order_code=order_code, status="preview", amount_vnd=amount_vnd, payload=payload)
-
-    return _serialize_job_record(get_job(job_id), include_edit_token=True, can_edit=True)
+    try:
+        await _render_students_to_disk(job_id, payload, enriched_preview, is_free_tier=True)
+        save_job(job_id=job_id, order_code=order_code, status="preview", amount_vnd=amount_vnd, payload=payload)
+        return _serialize_job_record(get_job(job_id), include_edit_token=True, can_edit=True)
+    except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Lỗi xuất thẻ ({type(exc).__name__}): {exc}")
 
 
 @app.get("/api/jobs/{job_id}")

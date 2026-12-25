@@ -1523,7 +1523,9 @@
 
       try {
         const res = await fetch('/api/jobs', { method: 'POST', body: fd });
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = {};
+        try { data = JSON.parse(rawText); } catch (e) { throw new Error(rawText || 'Lỗi máy chủ (500). Vui lòng thử lại.'); }
         if (!res.ok) throw new Error(data.detail || 'Có lỗi xảy ra khi tạo báo cáo.');
 
         currentJob = data;
