@@ -10,6 +10,10 @@
   <style>
     :root {
       --brand: {{ brand.primary_color }};
+      --brand-dark: color-mix(in srgb, var(--brand) 78%, #020617);
+      --brand-soft: color-mix(in srgb, var(--brand) 8%, #ffffff);
+      --brand-border: color-mix(in srgb, var(--brand) 22%, #ffffff);
+      --brand-track: color-mix(in srgb, var(--brand) 14%, #f1f5f9);
     }
     * { box-sizing: border-box; }
     body {
@@ -19,118 +23,218 @@
       height: 1620px;
       overflow: hidden;
       font-family: 'Be Vietnam Pro', sans-serif;
-      background-color: #F8FAFC;
+      background-color: #F4F7FA;
+      background-image: radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--brand) 6%, transparent) 0%, transparent 45%);
       color: #0F172A;
     }
-    .bg-brand { background-color: var(--brand); }
+    .header-bg {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+    }
+    .header-dots {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
     .text-brand { color: var(--brand); }
+    .bg-brand { background-color: var(--brand); }
+    .bg-brand-soft { background-color: var(--brand-soft); }
+    .border-brand-soft { border-color: var(--brand-border); }
+    .skill-track { background-color: var(--brand-track); }
+    .skill-fill {
+      background: linear-gradient(90deg, var(--brand) 0%, color-mix(in srgb, var(--brand) 75%, #ffffff) 100%);
+    }
   </style>
 </head>
 <body class="flex flex-col justify-between">
-  <header class="bg-brand text-white px-12 pt-11 pb-10 relative overflow-hidden">
-    <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/10"></div>
-    <div class="absolute right-24 -bottom-20 w-40 h-40 rounded-full bg-white/10"></div>
+
+  <!-- HEADER CAO CẤP -->
+  <header class="header-bg text-white px-11 pt-10 pb-9 relative overflow-hidden shrink-0">
+    <div class="absolute inset-0 header-dots opacity-70"></div>
+    <div class="absolute -right-20 -top-24 w-72 h-72 rounded-full bg-white/10"></div>
+    <div class="absolute right-28 -bottom-24 w-48 h-48 rounded-full bg-black/10"></div>
 
     <div class="flex items-center justify-between relative z-10 gap-6">
-      <div class="flex items-center gap-5">
-        <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-md flex items-center justify-center shrink-0">
+      <div class="flex items-center gap-5 min-w-0">
+        <div class="w-[84px] h-[84px] rounded-[22px] bg-white p-2.5 shadow-xl ring-4 ring-white/20 flex items-center justify-center shrink-0">
           <img src="{{ brand.logo_url }}" alt="Logo" class="max-w-full max-h-full object-contain" />
         </div>
-        <div>
-          <p class="text-white/85 text-xl font-semibold tracking-wider uppercase">{{ brand.center_name }}</p>
-          <h1 class="text-4xl font-extrabold tracking-tight mt-1">BÁO CÁO TIẾN ĐỘ HỌC TẬP</h1>
+        <div class="min-w-0">
+          <p class="text-white/85 text-[18px] font-bold tracking-[0.14em] uppercase truncate">
+            {{ brand.center_name }}
+          </p>
+          <h1 class="text-[36px] font-extrabold tracking-tight leading-tight mt-1">
+            BÁO CÁO TIẾN ĐỘ HỌC TẬP
+          </h1>
         </div>
       </div>
-      <div class="text-right shrink-0">
-        <span class="inline-block bg-white/20 px-5 py-2 rounded-full text-xl font-bold">
-          {{ class_info.period }}
+
+      <div class="text-right shrink-0 flex flex-col items-end">
+        <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 px-5 py-2 rounded-full text-[19px] font-bold shadow-sm">
+          <svg class="w-5 h-5 text-white/90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <span>{{ class_info.period }}</span>
         </span>
-        <p class="text-white/95 text-xl font-medium mt-2">Lớp: {{ class_info.class_name }}</p>
+        <p class="text-white/90 text-[19px] font-semibold mt-2.5">
+          Lớp: <span class="font-extrabold text-white">{{ class_info.class_name }}</span>
+        </p>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 px-12 py-8 flex flex-col gap-6">
-    <section class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
-      <div class="flex items-start justify-between border-b border-slate-100 pb-6 mb-6">
-        <div>
-          <p class="text-slate-400 text-lg font-semibold uppercase tracking-wider">Học viên</p>
-          <h2 class="text-4xl font-extrabold text-slate-900 mt-1">{{ student.name }}</h2>
-          <div class="mt-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xl">
-            <span>★</span>
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="flex-1 px-11 py-7 flex flex-col justify-between gap-5">
+
+    <!-- KHỐI 1: HỒ SƠ HỌC VIÊN & LƯỚI 4 KỸ NĂNG (2x2) -->
+    <section class="bg-white rounded-[28px] p-7 shadow-sm border border-slate-200/90">
+      <!-- Hàng thông tin bé + Chuyên cần -->
+      <div class="flex items-center justify-between gap-6 border-b border-slate-100 pb-6 mb-6">
+        <div class="min-w-0">
+          <p class="text-slate-400 text-[15px] font-bold uppercase tracking-[0.12em]">Học viên</p>
+          <h2 class="text-[40px] font-extrabold text-slate-900 tracking-tight leading-tight mt-1 truncate">
+            {{ student.name }}
+          </h2>
+          <div class="mt-3 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200/90 text-amber-800 font-bold text-[19px]">
+            <svg class="w-5 h-5 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
             <span>{{ student.badge_title }}</span>
           </div>
         </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 text-center">
-          <p class="text-slate-500 text-lg font-medium">Chuyên cần</p>
-          <p class="text-3xl font-extrabold text-brand mt-1">
-            {{ student.attendance }} <span class="text-lg font-semibold text-slate-500">buổi</span>
+
+        <div class="bg-brand-soft border border-brand-soft rounded-[22px] px-7 py-4 text-center shrink-0 min-w-[200px]">
+          <p class="text-slate-500 text-[15px] font-bold uppercase tracking-wider">Chuyên cần</p>
+          <p class="text-[34px] font-extrabold text-brand leading-none mt-2">
+            {{ student.attendance }}
           </p>
+          <p class="text-[15px] font-semibold text-slate-500 mt-1">buổi tham gia</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 gap-5">
+      <!-- Lưới 4 kỹ năng dạng Scorecard 2x2 -->
+      <div class="grid grid-cols-2 gap-4">
         {% for skill in skills %}
-        <div>
-          <div class="flex justify-between items-end mb-2">
-            <span class="text-slate-700 text-2xl font-bold">{{ skill.label }}</span>
-            <span class="text-brand text-2xl font-extrabold">
-              {{ skill.score_str }}<span class="text-slate-400 text-lg font-semibold">/10</span>
+        <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl px-5 py-4">
+          <div class="flex items-baseline justify-between gap-2 mb-2.5">
+            <span class="text-slate-700 text-[20px] font-bold truncate">{{ skill.label }}</span>
+            <span class="text-brand text-[26px] font-extrabold leading-none shrink-0">
+              {{ skill.score_str }}<span class="text-slate-400 text-[16px] font-semibold">/10</span>
             </span>
           </div>
-          <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full bg-brand rounded-full" style="width: {{ skill.pct }}%"></div>
+          <div class="w-full h-3.5 skill-track rounded-full overflow-hidden">
+            <div class="h-full skill-fill rounded-full" style="width: {{ skill.pct }}%"></div>
           </div>
         </div>
         {% endfor %}
       </div>
     </section>
 
+    <!-- KHỐI 2: 3 NHẬN XÉT CHUYÊN SÂU TỪ GIÁO VIÊN -->
     <section class="flex flex-col gap-4">
-      <div class="bg-emerald-50 border-l-8 border-emerald-500 rounded-2xl px-7 py-5">
-        <h3 class="text-emerald-800 text-xl font-extrabold uppercase tracking-wide flex items-center gap-2">
-          <span>✦</span> Điểm sáng nổi bật trong kỳ
-        </h3>
-        <p class="text-slate-800 text-[22px] leading-snug mt-2 font-medium">{{ student.highlight }}</p>
+      <!-- Điểm sáng nổi bật -->
+      <div class="bg-white rounded-[24px] p-6 shadow-sm border border-emerald-200/80 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-2 bg-emerald-500"></div>
+        <div class="pl-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <h3 class="text-emerald-800 text-[19px] font-extrabold uppercase tracking-wide">
+              Điểm sáng nổi bật trong kỳ
+            </h3>
+          </div>
+          <p class="text-slate-700 text-[22px] leading-[1.42] mt-2.5 font-medium">
+            {{ student.highlight }}
+          </p>
+        </div>
       </div>
 
-      <div class="bg-amber-50 border-l-8 border-amber-500 rounded-2xl px-7 py-5">
-        <h3 class="text-amber-800 text-xl font-extrabold uppercase tracking-wide flex items-center gap-2">
-          <span>↗</span> Điểm cần rèn thêm cùng giáo viên
-        </h3>
-        <p class="text-slate-800 text-[22px] leading-snug mt-2 font-medium">{{ student.improvement }}</p>
+      <!-- Điểm cần rèn thêm -->
+      <div class="bg-white rounded-[24px] p-6 shadow-sm border border-amber-200/80 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-2 bg-amber-500"></div>
+        <div class="pl-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+              </svg>
+            </div>
+            <h3 class="text-amber-800 text-[19px] font-extrabold uppercase tracking-wide">
+              Điểm cần rèn thêm cùng giáo viên
+            </h3>
+          </div>
+          <p class="text-slate-700 text-[22px] leading-[1.42] mt-2.5 font-medium">
+            {{ student.improvement }}
+          </p>
+        </div>
       </div>
 
-      <div class="bg-sky-50 border-l-8 border-sky-500 rounded-2xl px-7 py-5">
-        <h3 class="text-sky-800 text-xl font-extrabold uppercase tracking-wide flex items-center gap-2">
-          <span>♥</span> Gợi ý ba mẹ đồng hành tại nhà
-        </h3>
-        <p class="text-slate-800 text-[22px] leading-snug mt-2 font-medium">{{ student.parent_action }}</p>
+      <!-- Gợi ý ba mẹ đồng hành -->
+      <div class="bg-white rounded-[24px] p-6 shadow-sm border border-sky-200/80 relative overflow-hidden">
+        <div class="absolute left-0 top-0 bottom-0 w-2 bg-sky-500"></div>
+        <div class="pl-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="text-sky-800 text-[19px] font-extrabold uppercase tracking-wide">
+              Gợi ý ba mẹ đồng hành tại nhà
+            </h3>
+          </div>
+          <p class="text-slate-700 text-[22px] leading-[1.42] mt-2.5 font-medium">
+            {{ student.parent_action }}
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="bg-white rounded-3xl px-8 py-6 border-2 border-slate-200 shadow-sm">
+    <!-- KHỐI 3: LỘ TRÌNH PHÁT TRIỂN TIẾP THEO -->
+    <section class="bg-brand-soft rounded-[26px] px-7 py-6 border-2 border-brand-soft shadow-sm">
       <div class="flex items-center justify-between gap-4">
-        <p class="text-brand text-lg font-extrabold uppercase tracking-wider">Lộ trình phát triển tiếp theo</p>
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <p class="text-brand text-[18px] font-extrabold uppercase tracking-wider">
+            Lộ trình phát triển tiếp theo
+          </p>
+        </div>
         {% if renewal.next_course_name %}
-        <span class="text-slate-700 text-lg font-bold bg-slate-100 px-4 py-1 rounded-full">
+        <span class="bg-brand text-white text-[17px] font-bold px-4 py-1.5 rounded-full shadow-sm shrink-0">
           {{ renewal.next_course_name }}
         </span>
         {% endif %}
       </div>
-      <p class="text-slate-700 text-[21px] leading-snug mt-2.5 font-medium">{{ student.roadmap_pitch }}</p>
+      <p class="text-slate-800 text-[21px] leading-[1.42] mt-3 font-medium">
+        {{ student.roadmap_pitch }}
+      </p>
     </section>
   </main>
 
-  <footer class="px-12 py-6 bg-white border-t border-slate-200 flex items-center justify-between">
-    <div>
-      <p class="text-slate-400 text-base font-semibold uppercase">Giáo viên phụ trách</p>
-      <p class="text-slate-900 text-2xl font-bold mt-0.5">{{ class_info.teacher_name }}</p>
+  <!-- FOOTER CHỨNG NHẬN -->
+  <footer class="px-11 py-5 bg-white border-t border-slate-200/90 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 text-brand flex items-center justify-center shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-slate-400 text-[14px] font-bold uppercase tracking-wider">Giáo viên phụ trách</p>
+        <p class="text-slate-900 text-[23px] font-extrabold leading-tight mt-0.5">{{ class_info.teacher_name }}</p>
+      </div>
     </div>
+
     <div class="text-right">
-      <p class="text-slate-500 text-xl font-semibold">Ngày phát hành: {{ class_info.report_date }}</p>
+      <p class="text-slate-400 text-[14px] font-bold uppercase tracking-wider">Ngày phát hành</p>
+      <p class="text-slate-700 text-[20px] font-bold mt-0.5">{{ class_info.report_date }}</p>
       {% if is_free_tier %}
-      <p class="text-slate-400 text-sm mt-1">Tạo nhanh tại thebaocao.vn</p>
+      <p class="text-slate-400 text-[13px] font-medium mt-0.5">Tạo nhanh tại thebaocao.vn</p>
       {% endif %}
     </div>
   </footer>
