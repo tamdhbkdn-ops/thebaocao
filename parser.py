@@ -13,38 +13,66 @@ def slugify_vn(text: str) -> str:
     return "".join(w.capitalize() for w in words) or "HocVien"
 
 
-def _parse_score(val: Any) -> float:
-    if val is None or str(val).strip() == "":
-        return 0.0
+def _parse_score_strict(val: Any, row_num: int, student_name: str, col_label: str) -> float:
+    raw = "" if val is None else str(val).strip()
+    if raw == "":
+        raise ValueError(f"Dòng {row_num} ({student_name}): đang thiếu điểm ở cột '{col_label}'.")
     try:
-        cleaned = str(val).strip().replace(",", ".")
-        score = float(cleaned)
-        return max(0.0, min(10.0, score))
+        score = float(raw.replace(",", "."))
     except ValueError:
-        return 0.0
+        raise ValueError(f"Dòng {row_num} ({student_name}): điểm cột '{col_label}' không hợp lệ ('{raw}'). Chỉ nhập số từ 0 đến 10.")
+    if score < 0.0 or score > 10.0:
+        raise ValueError(f"Dòng {row_num} ({student_name}): điểm cột '{col_label}' là {raw} (phải nằm trong khoảng 0 đến 10).")
+    return round(score, 2)
 
 
-def parse_excel_bytes(file_bytes: bytes) -> List[Dict[str, Any]]:
-    """
-    Đọc 7 cột chuẩn từ file .xlsx (bỏ qua dòng tiêu đề đầu tiên):
-    0: Tên bé | 1: Chuyên cần | 2..5: Điểm 4 kỹ năng | 6: Ghi chú thô
-    """
+def _is_stt_header(cell: Any) -> bool:
+    s = str(cell or "").strip().lower()
+    return s in ("stt", "#", "no", "no.", "tt", "số tt", "so tt")
+
+
+def _is_header_name(cell: Any) -> bool:
+    s = str(cell or "").strip().lower()
+    return any(k in s for k in ["họ tên", "ho ten", "tên bé", "ten be", "học viên", "hoc vien", "học sinh", "hoc sinh", "name"])
+
+
+def parse_excel_bytes(file_bytes: bytes, skill_labels: List[str] = None) -> List[Dict[str, Any]]:
+    labels = skill_labels or ["Kỹ năng 1", "Kỹ năng 2", "Kỹ năng 3", "Kỹ năng 4"]
     wb = load_workbook(io.BytesIO(file_bytes), data_only=True)
     ws = wb.active
 
+    all_rows = [list(r) for r in ws.iter_rows(values_only=True) if r and any(c is not None and str(c).strip() != "" for c in r)]
+    if not all_rows:
+        return []
+
+    has_stt_col = False
+    start_idx = 0
+    first_row = all_rows[0]
+    if _is_stt_header(first_row[0]):
+        has_stt_col = True
+        start_idx = 1
+    elif _is_header_name(first_row[0]):
+        start_idx = 1
+    elif len(first_row) >= 8 and re.fullmatch(r"\d+", str(first_row[0] or "").strip()) and not re.fullmatch(r"\d+", str(first_row[1] or "").strip()):
+        has_stt_col = True
+
     students = []
-    for idx, row in enumerate(ws.iter_rows(min_row=2, values_only=True), start=1):
-        if not row or not row[0] or not str(row[0]).strip():
+    for idx, row in enumerate(all_rows[start_idx:], start=1):
+        cols = row[1:] if has_stt_col else row
+        if not cols or cols[0] is None or not str(cols[0]).strip():
             continue
-        name = str(row[0]).strip()
-        attendance = str(row[1]).strip() if len(row) > 1 and row[1] is not None else "8/8"
+        name = str(cols[0]).strip()
+        attendance = str(cols[1]).strip() if len(cols) > 1 and cols[1] is not None else ""
+        if not attendance:
+            raise ValueError(f"Dòng {idx} ({name}): đang thiếu thông tin chuyên cần (ví dụ 8/8 hoặc 1/1).")
+
         scores = [
-            _parse_score(row[2]) if len(row) > 2 else 8.0,
-            _parse_score(row[3]) if len(row) > 3 else 8.0,
-            _parse_score(row[4]) if len(row) > 4 else 8.0,
-            _parse_score(row[5]) if len(row) > 5 else 8.0,
+            _parse_score_strict(cols[2] if len(cols) > 2 else None, idx, name, labels[0]),
+            _parse_score_strict(cols[3] if len(cols) > 3 else None, idx, name, labels[1]),
+            _parse_score_strict(cols[4] if len(cols) > 4 else None, idx, name, labels[2]),
+            _parse_score_strict(cols[5] if len(cols) > 5 else None, idx, name, labels[3]),
         ]
-        raw_note = str(row[6]).strip() if len(row) > 6 and row[6] is not None else ""
+        raw_note = str(cols[6]).strip() if len(cols) > 6 and cols[6] is not None else ""
         students.append({
             "id": f"st_{idx:02d}",
             "name": name,
@@ -55,38 +83,57 @@ def parse_excel_bytes(file_bytes: bytes) -> List[Dict[str, Any]]:
     return students
 
 
-def parse_pasted_text(tsv_text: str) -> List[Dict[str, Any]]:
-    """Đọc dữ liệu giáo viên nhập bảng hoặc dán từ Google Sheets/Excel (tách bằng Tab hoặc |)."""
+def parse_pasted_text(tsv_text: str, skill_labels: List[str] = None) -> List[Dict[str, Any]]:
+    labels = skill_labels or ["Kỹ năng 1", "Kỹ năng 2", "Kỹ năng 3", "Kỹ năng 4"]
+    raw_lines = [line for line in tsv_text.strip().splitlines() if line.strip()]
+    if not raw_lines:
+        return []
+
+    parsed_rows = [line.split("\t") if "\t" in line else line.split("|") for line in raw_lines]
+    has_stt_col = False
+    start_idx = 0
+    first_cols = parsed_rows[0]
+
+    if first_cols and _is_stt_header(first_cols[0]):
+        has_stt_col = True
+        start_idx = 1
+    elif first_cols and _is_header_name(first_cols[0]):
+        start_idx = 1
+    elif len(first_cols) >= 8 and re.fullmatch(r"\d+", first_cols[0].strip()) and not re.fullmatch(r"\d+", first_cols[1].strip()):
+        has_stt_col = True
+
     students = []
-    lines = [line for line in tsv_text.strip().splitlines() if line.strip()]
     idx = 0
-    for line in lines:
-        cols = line.split("\t") if "\t" in line else line.split("|")
-        if len(cols) < 2:
+    for cols in parsed_rows[start_idx:]:
+        row = cols[1:] if has_stt_col else cols
+        if len(row) < 2:
             continue
-        first_col = cols[0].strip()
-        if not first_col:
-            continue
-        if idx == 0 and any(k in first_col.lower() for k in ["họ tên", "tên bé", "học viên", "học sinh", "name"]):
+        name = row[0].strip()
+        if not name:
             continue
         idx += 1
+        attendance = row[1].strip() if len(row) > 1 else ""
+        if not attendance:
+            raise ValueError(f"Dòng {idx} ({name}): đang thiếu thông tin chuyên cần (ví dụ 8/8 hoặc 1/1).")
+
+        scores = [
+            _parse_score_strict(row[2] if len(row) > 2 else "", idx, name, labels[0]),
+            _parse_score_strict(row[3] if len(row) > 3 else "", idx, name, labels[1]),
+            _parse_score_strict(row[4] if len(row) > 4 else "", idx, name, labels[2]),
+            _parse_score_strict(row[5] if len(row) > 5 else "", idx, name, labels[3]),
+        ]
+        raw_note = row[6].strip() if len(row) > 6 else ""
         students.append({
             "id": f"st_{idx:02d}",
-            "name": first_col,
-            "attendance": cols[1].strip() if len(cols) > 1 and cols[1].strip() else "8/8",
-            "scores": [
-                _parse_score(cols[2]) if len(cols) > 2 else 8.0,
-                _parse_score(cols[3]) if len(cols) > 3 else 8.0,
-                _parse_score(cols[4]) if len(cols) > 4 else 8.0,
-                _parse_score(cols[5]) if len(cols) > 5 else 8.0,
-            ],
-            "raw_note": cols[6].strip() if len(cols) > 6 else "",
+            "name": name,
+            "attendance": attendance,
+            "scores": scores,
+            "raw_note": raw_note,
         })
     return students
 
 
 def build_sample_excel(domain: str = "stem", sub_language: str = "") -> bytes:
-    """Tạo file Excel mẫu 5 học sinh khớp đúng chuyên ngành."""
     wb = Workbook()
     ws = wb.active
     ws.title = "DanhSachLop"
