@@ -17,7 +17,7 @@ from urllib.parse import urlencode
 
 from dotenv import load_dotenv
 from fastapi import BackgroundTasks, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.async_api import async_playwright
 from pydantic import BaseModel
@@ -402,6 +402,17 @@ async def global_exception_handler(request: Request, exc: Exception):
     return JSONResponse(
         status_code=500,
         content={"detail": f"Lỗi server ({type(exc).__name__}): {exc}"},
+    )
+
+
+
+@app.get("/nexedu-icon.png")
+@app.get("/favicon.ico")
+async def serve_brand_icon():
+    return FileResponse(
+        BASE_DIR / "nexedu-icon-512.png",
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=86400"},
     )
 
 
