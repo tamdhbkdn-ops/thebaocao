@@ -46,23 +46,28 @@ jinja_env = Environment(
     autoescape=select_autoescape(["html"]),
 )
 
+# 10 nhóm lĩnh vực chuẩn Nex Edu + tương thích ngược các mã cũ
 DEFAULT_SKILLS = {
-    "stem": ["Tư duy logic", "Thực hành lắp ráp", "Giải quyết vấn đề", "Thuyết trình nhóm"],
+    "formal_edu": ["Tiếp thu kiến thức", "Thực hành & Vận dụng", "Tập trung & Nề nếp", "Tương tác & Hợp tác"],
     "language": ["Kỹ năng Nghe", "Kỹ năng Nói", "Kỹ năng Đọc", "Kỹ năng Viết"],
     "english": ["Kỹ năng Nghe", "Kỹ năng Nói", "Kỹ năng Đọc", "Kỹ năng Viết"],
-    "tutoring": ["Nắm kiến thức", "Kỹ năng vận dụng", "Trình bày bài", "Tự giác học tập"],
-    "art": ["Bố cục tranh", "Phối màu sắc", "Kỹ thuật nét", "Tư duy sáng tạo"],
-    "music": ["Kỹ thuật thực hành", "Cảm âm & Nhịp", "Độ tập trung", "Biểu cảm thể hiện"],
+    "tutoring": ["Nắm kiến thức", "Tư duy & Vận dụng", "Trình bày & Chính xác", "Tự giác học tập"],
+    "stem": ["Tư duy logic", "Thực hành lắp ráp", "Giải quyết vấn đề", "Thuyết trình nhóm"],
+    "sports": ["Thể lực & Sức bền", "Kỹ thuật động tác", "Phối hợp & Kỷ luật", "Tinh thần tập luyện"],
+    "music": ["Kỹ thuật thực hành", "Cảm âm & Nhịp điệu", "Độ tập trung", "Biểu cảm thể hiện"],
+    "art": ["Bố cục & Hình khối", "Màu sắc & Thẩm mỹ", "Kỹ thuật thực hành", "Tư duy sáng tạo"],
+    "culinary_beauty": ["Kỹ thuật thao tác", "Vệ sinh & An toàn", "Thẩm mỹ thành phẩm", "Sáng tạo & Ứng dụng"],
+    "life_skills": ["Nhận thức & Tiếp thu", "Thực hành tình huống", "Tự tin giao tiếp", "Chủ động & Kỷ luật"],
+    "business": ["Nắm khung kiến thức", "Thực hành tình huống", "Tư duy ứng dụng", "Tương tác thảo luận"],
+    "tech_online": ["Tư duy logic & Hệ thống", "Thực hành dự án", "Giải quyết vấn đề", "Chủ động tự học"],
 }
 
 FREE_PREVIEW_LIMIT = 3
 MAX_STUDENTS_PER_CLASS = 35
+JOB_TTL_SECONDS = 7 * 86400
 ORDER_PREFIX = "TBC"
 
-# Cache ảnh thẻ mẫu (render 1 lần duy nhất từ card.html -> 0đ Claude API)
 SHOWCASE_PNG_CACHE: Dict[str, bytes] = {}
-
-# Rate limit theo IP chống spam gọi Claude API
 AI_IP_TIMESTAMPS: Dict[str, List[float]] = {}
 SAMPLE_IP_TIMESTAMPS: Dict[str, List[float]] = {}
 
@@ -101,6 +106,29 @@ def check_and_record_rate_limit(store: Dict[str, List[float]], ip: str, limit: i
     history.append(now)
     store[ip] = history
     return True
+
+
+def _is_job_available(rec: Optional[Dict[str, Any]]) -> bool:
+    if not rec or rec.get("status") == "deleted":
+        return False
+    payload = rec.get("payload") or {}
+    if payload.get("deleted"):
+        return False
+    expires_at = payload.get("expires_at")
+    if expires_at and time.time() > float(expires_at):
+        return False
+    return True
+
+
+def _verify_edit_token(rec: Dict[str, Any], token: Optional[str]) -> None:
+    expected = (rec.get("payload") or {}).get("edit_token", "")
+    if not expected:
+        return
+    if not token or not hmac.compare_digest(token.strip(), expected):
+        raise HTTPException(
+            status_code=403,
+            detail="Link này chỉ có quyền xem. Vui lòng mở trên trình duyệt đã tạo lớp để chỉnh sửa hoặc xóa dữ liệu.",
+        )
 
 
 def generate_order_code() -> str:
@@ -151,13 +179,19 @@ async def lifespan(app: FastAPI):
         ]
     )
     app.state.browser = browser
-    app.state.render_sem = asyncio.Semaphore(4)
+    app.state.render_sem = asyncio.Semaphore(1)
     yield
     await browser.close()
     await pw.stop()
 
 
-app = FastAPI(title="TheBaoCao Core Engine", lifespan=lifespan)
+app = FastAPI(
+    title="TheBaoCao Core Engine",
+    lifespan=lifespan,
+    docs_url=None,
+    redoc_url=None,
+    openapi_url=None,
+)
 
 
 class BrandConfig(BaseModel):
@@ -240,7 +274,7 @@ async def render_card_png(payload: RenderCardRequest) -> bytes:
             await page.close()
 
 
-def _serialize_job_record(rec: Dict[str, Any]) -> Dict[str, Any]:
+def _serialize_job_record(rec: Dict[str, Any], include_edit_token: bool = False, can_edit: bool = False) -> Dict[str, Any]:
     job_id = rec["job_id"]
     payload = rec["payload"]
     unlocked = rec["status"] == "unlocked"
@@ -266,11 +300,12 @@ def _serialize_job_record(rec: Dict[str, Any]) -> Dict[str, Any]:
                 "locked": False,
             })
 
-    return {
+    data = {
         "job_id": job_id,
         "order_code": rec["order_code"],
         "status": rec["status"],
         "unlocked": unlocked,
+        "can_edit": can_edit or include_edit_token,
         "amount_vnd": rec["amount_vnd"],
         "customer_email": rec["customer_email"],
         "error_msg": rec["error_msg"],
@@ -280,6 +315,9 @@ def _serialize_job_record(rec: Dict[str, Any]) -> Dict[str, Any]:
         "period": payload["class_cfg"]["period"],
         "students": out_students,
     }
+    if include_edit_token and payload.get("edit_token"):
+        data["edit_token"] = payload["edit_token"]
+    return data
 
 
 async def _render_students_to_disk(
@@ -316,9 +354,8 @@ async def _render_students_to_disk(
 
 
 async def process_paid_job_unlock(job_id: str) -> None:
-    """Chạy nền sau khi nhận thanh toán: sinh AI phần còn lại -> vẽ lại cả lớp sạch watermark -> gửi Resend."""
     rec = get_job(job_id)
-    if not rec:
+    if not _is_job_available(rec):
         return
 
     payload = rec["payload"]
@@ -356,7 +393,6 @@ async def process_paid_job_unlock(job_id: str) -> None:
         update_job_status(job_id, "failed", str(exc))
 
 
-# --- GIAO DIỆN WEB CHÍNH ---
 @app.get("/", response_class=HTMLResponse)
 async def home_page():
     return HTMLResponse((BASE_DIR / "templates" / "index.html").read_text(encoding="utf-8"))
@@ -367,7 +403,6 @@ async def health_check():
     return {"status": "ok"}
 
 
-# --- API XEM MẪU THẺ BÁO CÁO (0đ API, CACHE SẴN) ---
 @app.get("/api/showcase")
 async def list_showcase_cards():
     return [
@@ -428,13 +463,13 @@ async def get_showcase_card_png(key: str):
     )
 
 
-# --- LUỒNG CÔNG CỤ WEB ---
 @app.post("/api/jobs")
 async def create_report_job(
     request: Request,
     center_name: str = Form(...),
     primary_color: str = Form("#0F766E"),
-    domain: str = Form("stem"),
+    domain: str = Form("tutoring"),
+    sub_field: str = Form(""),
     sub_language: str = Form(""),
     report_type: str = Form("monthly"),
     class_name: str = Form(...),
@@ -446,15 +481,29 @@ async def create_report_job(
     excel_file: Optional[UploadFile] = File(None),
     logo_file: Optional[UploadFile] = File(None),
 ):
-    if excel_file and excel_file.filename:
-        students = parse_excel_bytes(await excel_file.read())
+    effective_sub = (sub_field or sub_language or "").strip()
+    if domain == "tutoring" and "STEM" in effective_sub.upper():
+        skill_labels = DEFAULT_SKILLS["stem"]
     else:
-        students = parse_pasted_text(pasted_text)
+        skill_labels = DEFAULT_SKILLS.get(domain, DEFAULT_SKILLS["tutoring"])
+
+    try:
+        if excel_file and excel_file.filename:
+            students = parse_excel_bytes(await excel_file.read(), skill_labels)
+        else:
+            students = parse_pasted_text(pasted_text, skill_labels)
+    except ValueError as ve:
+        raise HTTPException(status_code=400, detail=str(ve))
 
     if not students:
         raise HTTPException(status_code=400, detail="Không đọc được học sinh nào. Vui lòng kiểm tra lại dữ liệu trong bảng.")
 
-    students = students[:MAX_STUDENTS_PER_CLASS]
+    if len(students) > MAX_STUDENTS_PER_CLASS:
+        overflow = len(students) - MAX_STUDENTS_PER_CLASS
+        raise HTTPException(
+            status_code=400,
+            detail=f"Danh sách đang có {len(students)} học sinh (vượt giới hạn {MAX_STUDENTS_PER_CLASS} bé/lớp, dư {overflow} bé). Vui lòng chia thành 2 lớp để xuất đủ nhé.",
+        )
 
     logo_url = make_default_logo_data_uri(center_name, primary_color)
     if logo_file and logo_file.filename:
@@ -463,12 +512,11 @@ async def create_report_job(
             mime = logo_file.content_type or "image/png"
             logo_url = f"data:{mime};base64,{base64.b64encode(logo_bytes).decode('ascii')}"
 
-    skill_labels = DEFAULT_SKILLS.get(domain, DEFAULT_SKILLS["stem"])
     report_date = datetime.now().strftime("%d/%m/%Y")
-
     class_context = {
         "domain": domain,
-        "sub_language": sub_language,
+        "sub_field": effective_sub,
+        "sub_language": effective_sub if domain == "language" else "",
         "report_type": report_type,
         "center_name": center_name,
         "class_name": class_name,
@@ -483,7 +531,6 @@ async def create_report_job(
     remaining_raw = students[FREE_PREVIEW_LIMIT:]
     client_ip = get_client_ip(request)
 
-    # 1) Kiểm tra xem có phải 100% dữ liệu mẫu dựng sẵn không -> 0đ Claude API
     prebuilt_preview = try_build_sample_reports(class_context, preview_raw)
     if prebuilt_preview is not None:
         if not check_and_record_rate_limit(SAMPLE_IP_TIMESTAMPS, client_ip, limit=15, window_sec=3600):
@@ -493,7 +540,6 @@ async def create_report_job(
             )
         enriched_preview = prebuilt_preview
     else:
-        # 2) Dữ liệu thật -> áp dụng giới hạn chống spam gọi Claude API theo IP/24h
         daily_limit = get_daily_ai_preview_limit()
         if not check_and_record_rate_limit(AI_IP_TIMESTAMPS, client_ip, limit=daily_limit, window_sec=86400):
             raise HTTPException(
@@ -508,8 +554,11 @@ async def create_report_job(
     job_id = uuid.uuid4().hex[:12]
     order_code = generate_order_code()
     amount_vnd = get_price_vnd()
+    edit_token = secrets.token_urlsafe(16)
 
     payload = {
+        "edit_token": edit_token,
+        "expires_at": time.time() + JOB_TTL_SECONDS,
         "class_context": class_context,
         "brand_cfg": {
             "center_name": center_name,
@@ -530,21 +579,42 @@ async def create_report_job(
     await _render_students_to_disk(job_id, payload, enriched_preview, is_free_tier=True)
     save_job(job_id=job_id, order_code=order_code, status="preview", amount_vnd=amount_vnd, payload=payload)
 
-    return _serialize_job_record(get_job(job_id))
+    return _serialize_job_record(get_job(job_id), include_edit_token=True, can_edit=True)
 
 
 @app.get("/api/jobs/{job_id}")
-async def get_job_detail(job_id: str):
+async def get_job_detail(job_id: str, x_edit_token: Optional[str] = Header(None)):
     rec = get_job(job_id)
-    if not rec:
+    if not _is_job_available(rec):
+        raise HTTPException(status_code=404, detail="Phiên làm việc không tồn tại hoặc đã bị xóa/hết hạn.")
+    expected = (rec.get("payload") or {}).get("edit_token", "")
+    can_edit = (not expected) or (bool(x_edit_token) and hmac.compare_digest(x_edit_token.strip(), expected))
+    return _serialize_job_record(rec, include_edit_token=False, can_edit=can_edit)
+
+
+@app.delete("/api/jobs/{job_id}")
+async def delete_job_data(job_id: str, x_edit_token: Optional[str] = Header(None)):
+    rec = get_job(job_id)
+    if not _is_job_available(rec):
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên làm việc.")
-    return _serialize_job_record(rec)
+    _verify_edit_token(rec, x_edit_token)
+
+    save_job(
+        job_id=job_id,
+        order_code=rec["order_code"],
+        status="deleted",
+        amount_vnd=rec["amount_vnd"],
+        payload={"deleted": True, "students": []},
+        customer_email="",
+        error_msg="",
+    )
+    return {"deleted": True}
 
 
 @app.post("/api/jobs/{job_id}/checkout")
 async def create_checkout_qr(job_id: str, body: CheckoutRequest):
     rec = get_job(job_id)
-    if not rec:
+    if not _is_job_available(rec):
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên làm việc.")
 
     if body.customer_email:
@@ -573,7 +643,6 @@ async def sepay_webhook(
     background_tasks: BackgroundTasks,
     authorization: Optional[str] = Header(None),
 ):
-    """Nhận biến động số dư từ SePay -> đối chiếu mã TBCxxxxxx -> mở khóa nền & trả {'success': true} ngay."""
     expected_key = os.getenv("SEPAY_API_KEY", "").strip()
     if expected_key:
         auth_val = (authorization or "").strip()
@@ -605,7 +674,7 @@ async def sepay_webhook(
         return {"success": True}
 
     rec = get_job_by_order_code(order_code)
-    if not rec:
+    if not _is_job_available(rec):
         return {"success": True}
 
     if amount < rec["amount_vnd"]:
@@ -620,31 +689,34 @@ async def sepay_webhook(
 
 
 @app.post("/api/jobs/{job_id}/unlock-demo")
-async def unlock_job_demo(job_id: str):
+async def unlock_job_demo(job_id: str, x_edit_token: Optional[str] = Header(None)):
     if not allow_demo_unlock():
         raise HTTPException(status_code=403, detail="Chế độ mở khóa thử nghiệm đã tắt trên môi trường chạy thật.")
 
     rec = get_job(job_id)
-    if not rec:
+    if not _is_job_available(rec):
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên làm việc.")
+    _verify_edit_token(rec, x_edit_token)
 
     if rec["status"] != "unlocked":
         update_job_status(job_id, "processing")
         await process_paid_job_unlock(job_id)
 
-    return _serialize_job_record(get_job(job_id))
+    return _serialize_job_record(get_job(job_id), include_edit_token=False, can_edit=True)
 
 
 @app.get("/api/jobs/{job_id}/card/{student_id}")
 async def get_job_card_image(job_id: str, student_id: str, download: int = 0):
+    rec = get_job(job_id)
+    if not _is_job_available(rec):
+        raise HTTPException(status_code=404, detail="Không tìm thấy ảnh thẻ báo cáo.")
     png = load_card_png(job_id, student_id)
     if not png:
         raise HTTPException(status_code=404, detail="Không tìm thấy ảnh thẻ báo cáo.")
 
     headers = {}
     if download:
-        rec = get_job(job_id)
-        st = next((s for s in rec["payload"]["students"] if s["id"] == student_id), None) if rec else None
+        st = next((s for s in rec["payload"]["students"] if s["id"] == student_id), None)
         fname = f"{slugify_vn(st['name'])}.png" if st else f"{student_id}.png"
         headers["Content-Disposition"] = f'attachment; filename="{fname}"'
 
@@ -652,10 +724,16 @@ async def get_job_card_image(job_id: str, student_id: str, download: int = 0):
 
 
 @app.post("/api/jobs/{job_id}/students/{student_id}/update")
-async def update_single_student(job_id: str, student_id: str, body: UpdateStudentRequest):
+async def update_single_student(
+    job_id: str,
+    student_id: str,
+    body: UpdateStudentRequest,
+    x_edit_token: Optional[str] = Header(None),
+):
     rec = get_job(job_id)
-    if not rec or not has_card_png(job_id, student_id):
+    if not _is_job_available(rec) or not has_card_png(job_id, student_id):
         raise HTTPException(status_code=404, detail="Không tìm thấy học sinh để chỉnh sửa.")
+    _verify_edit_token(rec, x_edit_token)
 
     payload = rec["payload"]
     st = next((s for s in payload["students"] if s["id"] == student_id), None)
@@ -686,7 +764,7 @@ async def update_single_student(job_id: str, student_id: str, body: UpdateStuden
 @app.get("/api/jobs/{job_id}/zip")
 async def download_job_zip(job_id: str):
     rec = get_job(job_id)
-    if not rec:
+    if not _is_job_available(rec):
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên làm việc.")
 
     payload = rec["payload"]
@@ -714,11 +792,11 @@ async def download_job_zip(job_id: str):
     )
 
 
-# --- API LÕI ĐỘC LẬP ---
 @app.get("/api/sample-excel")
 async def download_sample_excel(domain: str = "stem", sub_language: str = ""):
-    xlsx_bytes = build_sample_excel(domain, sub_language)
-    suffix = slugify_vn(sub_language) if domain in ("language", "english") and sub_language else domain.upper()
+    mapped = domain if domain in ("language", "english", "tutoring", "art", "music", "stem") else "tutoring"
+    xlsx_bytes = build_sample_excel(mapped, sub_language)
+    suffix = slugify_vn(sub_language) if mapped in ("language", "english") and sub_language else mapped.upper()
     filename = f"Mau_BangDiem_{suffix}.xlsx"
     return Response(
         content=xlsx_bytes,
@@ -728,6 +806,9 @@ async def download_sample_excel(domain: str = "stem", sub_language: str = ""):
 
 
 @app.post("/api/render-card")
-async def api_render_card(payload: RenderCardRequest):
+async def api_render_card(payload: RenderCardRequest, x_internal_api_key: Optional[str] = Header(None)):
+    expected = os.getenv("INTERNAL_API_KEY", "").strip()
+    if not expected or not x_internal_api_key or not hmac.compare_digest(x_internal_api_key.strip(), expected):
+        raise HTTPException(status_code=403, detail="Forbidden")
     png_bytes = await render_card_png(payload)
     return Response(content=png_bytes, media_type="image/png")

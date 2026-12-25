@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TheBaoCao — Tạo Thẻ Báo Cáo Học Viên Chuẩn Zalo trong 60 Giây</title>
+  <meta name="description" content="Chuyển bảng điểm Excel/Google Sheets thành bộ Thẻ Báo Cáo Tiến Độ chuẩn Zalo HD kèm lời nhắn phụ huynh cho 10 nhóm lĩnh vực đào tạo. Miễn phí 3 học viên đầu, mở khóa trọn lớp 99.000đ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TheBaoCao — Tạo Thẻ Báo Cáo Học Viên Chuẩn Zalo trong 60 Giây" />
+  <meta property="og:description" content="Dùng thử miễn phí 3 học viên đầu không cần tài khoản. Hỗ trợ đầy đủ 10 nhóm lĩnh vực (102 bộ môn) thuộc hệ sinh thái Nex Edu." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F766E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3ET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -16,80 +21,32 @@
         radial-gradient(at 0% 0%, rgba(15, 118, 110, 0.06) 0px, transparent 50%),
         radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.05) 0px, transparent 45%);
     }
-
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    .skeleton-shimmer {
-      background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.6s infinite linear;
-    }
-
-    @keyframes scanBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(250%); }
-    }
-    .pipeline-scan {
-      animation: scanBar 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-
-    @keyframes fadeUpIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .card-stagger {
-      opacity: 0;
-      animation: fadeUpIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes spinSlow {
-      to { transform: rotate(360deg); }
-    }
-    .spin-fast {
-      animation: spinSlow 0.85s linear infinite;
-    }
-
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton-shimmer { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.6s infinite linear; }
+    @keyframes scanBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+    .pipeline-scan { animation: scanBar 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    @keyframes fadeUpIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .card-stagger { opacity: 0; animation: fadeUpIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .spin-fast { animation: spinSlow 0.85s linear infinite; }
     .pipeline-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-
     .tbl-input {
-      width: 100%;
-      background: transparent;
-      border-radius: 6px;
-      padding: 6px 7px;
-      font-size: 12px;
-      line-height: 1.35;
-      color: #0f172a;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
+      width: 100%; background: transparent; border-radius: 6px; padding: 6px 7px; font-size: 12px; line-height: 1.35; color: #0f172a; border: 1px solid transparent; transition: all 0.15s ease;
     }
-    .tbl-input:hover {
-      background: #f8fafc;
-      border-color: #e2e8f0;
-    }
-    .tbl-input:focus {
-      outline: none;
-      background: #ffffff;
-      border-color: #0f766e;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
-    }
+    .tbl-input:hover { background: #f8fafc; border-color: #e2e8f0; }
+    .tbl-input:focus { outline: none; background: #ffffff; border-color: #0f766e; box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14); }
+    .tbl-input-err { background: #fff1f2 !important; border-color: #f43f5e !important; color: #be123c !important; }
   </style>
 </head>
-<body class="text-slate-900 min-h-screen antialiased selection:bg-teal-100 selection:text-teal-900">
+<body class="text-slate-900 min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
 
-  <!-- TOP NAV -->
   <nav class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="/" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white font-extrabold flex items-center justify-center text-lg shadow-sm shadow-teal-700/20 group-hover:scale-105 transition">
-          T
-        </div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white font-extrabold flex items-center justify-center text-lg shadow-sm shadow-teal-700/20 group-hover:scale-105 transition">T</div>
         <div class="flex flex-col">
           <span class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">TheBaoCao</span>
           <span class="text-[10px] font-bold text-teal-700 tracking-wide uppercase mt-0.5 hidden sm:inline">Thẻ Báo Cáo Chuẩn Zalo</span>
@@ -97,9 +54,9 @@
       </a>
 
       <div class="flex items-center gap-3">
-        <div class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100/80 border border-slate-200/70 px-3 py-1.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>Hoạt động 24/7 · Không cần tạo tài khoản</span>
+        <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-100/90 border border-slate-200/80 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Miễn phí 3 bé đầu · Mở khóa lẻ 99.000đ/lớp</span>
         </div>
         <button type="button" onclick="openShowcaseModal()"
           class="text-xs font-bold px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white shadow-xs transition flex items-center gap-1.5">
@@ -110,9 +67,8 @@
     </div>
   </nav>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
 
-    <!-- HERO HEADER -->
     <header class="mb-7 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold">
@@ -133,24 +89,17 @@
 
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-0.5">
         <p class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
-          Dùng thử <strong class="text-teal-700 font-bold">miễn phí 3 học viên đầu tiên</strong> ngay trên trình duyệt. Thiết kế riêng cho trung tâm Ngoại ngữ, STEM/Robotics, Mỹ thuật, lớp học tư thục &amp; <strong class="text-slate-800 font-bold">Gia sư tự do</strong>.
+          Dùng thử <strong class="text-teal-700 font-bold">miễn phí 3 học viên đầu tiên</strong> không cần tài khoản · Mở khóa trọn lớp <strong class="text-slate-800">99.000đ/lớp</strong>. Hỗ trợ đủ <strong class="text-slate-800">10 nhóm lĩnh vực (102 bộ môn)</strong> từ Gia sư, Trung tâm đến Trường học.
         </p>
 
         <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-600 shrink-0">
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl">
-            <span class="text-teal-600">✓</span> Copy ảnh dán thẳng Zalo
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl">
-            <span class="text-teal-600">✓</span> Tin nhắn cá nhân hóa
-          </span>
-          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl">
-            <span class="text-teal-600">✓</span> Tải 1 file .ZIP cả lớp
-          </span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Copy ảnh dán thẳng Zalo</span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Tin nhắn cá nhân hóa</span>
+          <span class="inline-flex items-center gap-1.5 bg-white border border-slate-200 px-3 py-1.5 rounded-xl"><span class="text-teal-600">✓</span> Tải 1 file .ZIP cả lớp</span>
         </div>
       </div>
     </header>
 
-    <!-- MAIN FORM -->
     <form id="reportForm" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
       <!-- CỘT 1: THÔNG TIN TRUNG TÂM & LỚP -->
@@ -161,72 +110,31 @@
               <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">1</span>
               <h2 class="font-bold text-base text-slate-900">Thông tin trung tâm &amp; lớp</h2>
             </div>
-            <span class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">Tự lưu cho lần sau</span>
+            <span class="text-[11px] font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">10 nhóm · 102 bộ môn</span>
           </div>
 
-          <!-- 5 CHUYÊN NGÀNH GIẢNG DẠY + DROPDOWN NGOẠI NGỮ -->
-          <div class="space-y-2.5">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">Lĩnh vực giảng dạy</label>
-            <div class="flex flex-wrap gap-2">
-              <label class="cursor-pointer">
-                <input type="radio" name="domain" value="language" class="peer hidden" onchange="handleDomainChange('language')" />
-                <div class="peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-900 peer-checked:ring-1 peer-checked:ring-teal-600 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:border-slate-300 transition whitespace-nowrap">
-                  🌍 Ngoại ngữ
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="domain" value="stem" checked class="peer hidden" onchange="handleDomainChange('stem')" />
-                <div class="peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-900 peer-checked:ring-1 peer-checked:ring-teal-600 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:border-slate-300 transition whitespace-nowrap">
-                  🤖 STEM / Robotics
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="domain" value="tutoring" class="peer hidden" onchange="handleDomainChange('tutoring')" />
-                <div class="peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-900 peer-checked:ring-1 peer-checked:ring-teal-600 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:border-slate-300 transition whitespace-nowrap">
-                  📚 Học thuật / Gia sư
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="domain" value="art" class="peer hidden" onchange="handleDomainChange('art')" />
-                <div class="peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-900 peer-checked:ring-1 peer-checked:ring-teal-600 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:border-slate-300 transition whitespace-nowrap">
-                  🎨 Mỹ thuật / Vẽ
-                </div>
-              </label>
-
-              <label class="cursor-pointer">
-                <input type="radio" name="domain" value="music" class="peer hidden" onchange="handleDomainChange('music')" />
-                <div class="peer-checked:border-teal-600 peer-checked:bg-teal-50 peer-checked:text-teal-900 peer-checked:ring-1 peer-checked:ring-teal-600 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-[13px] font-semibold text-slate-600 hover:border-slate-300 transition whitespace-nowrap">
-                  🎵 Âm nhạc / Năng khiếu
-                </div>
-              </label>
+          <!-- 2 DROPDOWN LIÊN HOÀN: 10 NHÓM LĨNH VỰC NEX EDU -> 102 CHUYÊN NGÀNH -->
+          <div class="space-y-3 bg-teal-50/45 border border-teal-200/70 rounded-xl p-3.5">
+            <div>
+              <label for="domain_group" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">Nhóm lĩnh vực đào tạo</label>
+              <select id="domain_group" name="domain" onchange="handleDomainGroupChange()"
+                class="w-full rounded-xl border border-teal-300/90 bg-white px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
+              </select>
             </div>
-
-            <!-- Dropdown ngôn ngữ -->
-            <div id="sub_language_wrap" class="hidden bg-teal-50/70 border border-teal-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
-              <label for="sub_language" class="text-xs font-bold text-teal-900 whitespace-nowrap">Ngôn ngữ giảng dạy:</label>
-              <select id="sub_language" name="sub_language" onchange="handleSubLanguageChange()"
-                class="flex-1 max-w-[200px] rounded-lg border border-teal-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30">
-                <option value="Tiếng Anh">Tiếng Anh</option>
-                <option value="Tiếng Trung">Tiếng Trung</option>
-                <option value="Tiếng Hàn">Tiếng Hàn</option>
-                <option value="Tiếng Nhật">Tiếng Nhật</option>
-                <option value="Tiếng Pháp">Tiếng Pháp</option>
-                <option value="Tiếng Đức">Tiếng Đức</option>
+            <div>
+              <label for="sub_field" class="block text-xs font-bold uppercase tracking-wider text-teal-900 mb-1.5">Chuyên ngành / Bộ môn cụ thể</label>
+              <select id="sub_field" name="sub_field" onchange="handleSubFieldChange()"
+                class="w-full rounded-xl border border-teal-300/90 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600">
               </select>
             </div>
           </div>
 
-          <!-- Tên trung tâm -->
           <div>
             <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tên trung tâm / Lớp học / Gia sư</label>
-            <input type="text" id="center_name" name="center_name" value="TRUNG TÂM STEM ROBOTICS ĐÀ NẴNG" required
-              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+            <input type="text" id="center_name" name="center_name" placeholder="VD: TRUNG TÂM STEM ROBOTICS ĐÀ NẴNG" required
+              class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
           </div>
 
-          <!-- Logo + Màu chủ đạo -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Logo trung tâm <span class="text-slate-400 font-normal text-xs">(tùy chọn)</span></label>
@@ -240,8 +148,7 @@
                 <div id="logoPreviewWrap" class="hidden items-center gap-2 w-full min-w-0">
                   <img id="logoThumb" src="" alt="Logo" class="w-7 h-7 rounded-md object-contain bg-white border border-slate-200 shrink-0" />
                   <span id="logoFileName" class="text-xs font-semibold text-slate-700 truncate flex-1"></span>
-                  <button type="button" onclick="clearLogo(event)" title="Xóa logo"
-                    class="w-5 h-5 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0">×</button>
+                  <button type="button" onclick="clearLogo(event)" title="Xóa logo" class="w-5 h-5 rounded-full bg-slate-200 hover:bg-rose-100 hover:text-rose-600 text-slate-500 flex items-center justify-center text-xs font-bold shrink-0">×</button>
                 </div>
               </div>
             </div>
@@ -259,51 +166,41 @@
                   <button type="button" data-hex="#4338CA" onclick="setColor('#4338CA')" title="Chàm" class="color-swatch w-7 h-7 rounded-full bg-[#4338CA] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" data-hex="#BE123C" onclick="setColor('#BE123C')" title="Đỏ Ruby" class="color-swatch w-7 h-7 rounded-full bg-[#BE123C] transition flex items-center justify-center shadow-xs"></button>
                   <button type="button" data-hex="#B45309" onclick="setColor('#B45309')" title="Hổ Phách" class="color-swatch w-7 h-7 rounded-full bg-[#B45309] transition flex items-center justify-center shadow-xs"></button>
-                  <button type="button" id="customColorBtn" onclick="document.getElementById('primary_color').click()" title="Chọn màu khác"
-                    class="w-7 h-7 rounded-full border-2 border-dashed border-slate-300 bg-white hover:border-slate-500 text-slate-500 text-xs font-bold flex items-center justify-center transition">
-                    +
-                  </button>
+                  <button type="button" id="customColorBtn" onclick="document.getElementById('primary_color').click()" title="Chọn màu khác" class="w-7 h-7 rounded-full border-2 border-dashed border-slate-300 bg-white hover:border-slate-500 text-slate-500 text-xs font-bold flex items-center justify-center transition">+</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Tên lớp & Giáo viên -->
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-1.5">Tên lớp / Môn học</label>
-              <input type="text" id="class_name" name="class_name" value="Robotics Sáng Tạo K2" required
-                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+              <input type="text" id="class_name" name="class_name" placeholder="VD: Robotics Sáng Tạo K2" required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
             </div>
             <div>
-              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Giáo viên phụ trách</label>
-              <input type="text" id="teacher_name" name="teacher_name" value="Cô Minh Thư" required
-                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Giáo viên / HLV</label>
+              <input type="text" id="teacher_name" name="teacher_name" placeholder="VD: Cô Minh Thư" required
+                class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
             </div>
           </div>
 
-          <!-- KỲ BÁO CÁO LINH HOẠT -->
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <label for="period" class="block text-sm font-semibold text-slate-700">Kỳ báo cáo</label>
               <input type="hidden" id="report_type" name="report_type" value="monthly" />
               <div class="flex items-center gap-1">
-                <button type="button" data-type="trial" onclick="selectPeriodType('trial')"
-                  class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">Học thử</button>
-                <button type="button" data-type="daily" onclick="selectPeriodType('daily')"
-                  class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 ngày</button>
-                <button type="button" data-type="weekly" onclick="selectPeriodType('weekly')"
-                  class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 tuần</button>
-                <button type="button" data-type="monthly" onclick="selectPeriodType('monthly')"
-                  class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 tháng</button>
+                <button type="button" data-type="trial" onclick="selectPeriodType('trial')" class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">Học thử</button>
+                <button type="button" data-type="daily" onclick="selectPeriodType('daily')" class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 ngày</button>
+                <button type="button" data-type="weekly" onclick="selectPeriodType('weekly')" class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 tuần</button>
+                <button type="button" data-type="monthly" onclick="selectPeriodType('monthly')" class="period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border transition">1 tháng</button>
               </div>
             </div>
-            <input type="text" id="period" name="period" value="Tháng 12/2026" required
+            <input type="text" id="period" name="period" required
               class="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600 transition" />
           </div>
         </div>
 
-        <!-- CÔNG TẮC GẠT CHỐT GIA HẠN KHÓA MỚI -->
         <div class="pt-3.5 border-t border-slate-100">
           <label class="flex items-start justify-between gap-3 cursor-pointer select-none">
             <div>
@@ -319,24 +216,24 @@
           <div id="renewalFieldsWrap" class="hidden mt-3 space-y-2.5 bg-slate-50/80 border border-slate-200/70 rounded-xl p-3.5">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Tên khóa tiếp theo</label>
-              <input type="text" id="next_course_name" name="next_course_name" value="Robotics Nâng Cao L2"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+              <input type="text" id="next_course_name" name="next_course_name" placeholder="VD: Khóa Nâng Cao L2"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Ưu đãi đóng sớm</label>
-              <input type="text" id="early_bird_note" name="early_bird_note" value="Ưu đãi 10% học phí khi đăng ký trước 05/01/2027"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+              <input type="text" id="early_bird_note" name="early_bird_note" placeholder="VD: Ưu đãi 10% học phí khi đăng ký trước 05/01/2027"
+                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- CỘT 2: NHẬP DANH SÁCH LỚP DẠNG BẢNG TRỰC QUAN -->
+      <!-- CỘT 2: NHẬP DANH SÁCH LỚP -->
       <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm flex flex-col h-full">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5 mb-4 shrink-0">
           <div class="flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center">2</span>
-            <h2 class="font-bold text-base text-slate-900">Nhập danh sách lớp <span class="text-slate-400 font-normal text-sm">(tối đa 35 bé)</span></h2>
+            <h2 class="font-bold text-base text-slate-900">Nhập danh sách lớp <span class="text-slate-400 font-normal text-sm">(tối đa 35 học viên)</span></h2>
           </div>
           <button type="button" onclick="fillSampleData()"
             class="text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/90 hover:bg-amber-100 transition flex items-center gap-1">
@@ -344,59 +241,37 @@
           </button>
         </div>
 
-        <!-- Tabs -->
         <div class="flex gap-1.5 bg-slate-100/90 p-1 rounded-xl mb-4 shrink-0">
-          <button type="button" id="tabPasteBtn" onclick="switchInputTab('paste')"
-            class="flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition">
-            Bảng nhập trực tiếp / Dán từ Excel
-          </button>
-          <button type="button" id="tabExcelBtn" onclick="switchInputTab('excel')"
-            class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Tải file Excel (.xlsx)
-          </button>
+          <button type="button" id="tabPasteBtn" onclick="switchInputTab('paste')" class="flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition">Bảng nhập trực tiếp / Dán từ Excel</button>
+          <button type="button" id="tabExcelBtn" onclick="switchInputTab('excel')" class="flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Tải file Excel (.xlsx)</button>
         </div>
 
-        <!-- PANE 1: MINI-SPREADSHEET TABLE -->
         <div id="panePaste" class="flex-1 flex flex-col min-h-0 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="addEmptyRow()"
-                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">
-                + Thêm học sinh
-              </button>
-              <button type="button" onclick="toggleQuickPasteDrawer()"
-                class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold transition">
-                📋 Dán nhanh từ Sheets/Excel
-              </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="addEmptyRow()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition">+ Thêm học viên</button>
+              <button type="button" onclick="toggleQuickPasteDrawer()" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 font-bold transition">📋 Dán nhanh từ Sheets/Excel</button>
+              <button type="button" id="undoTableBtn" onclick="undoTableChange()" class="hidden px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold transition">↩ Hoàn tác</button>
             </div>
             <div class="flex items-center gap-3">
-              <button type="button" onclick="clearStudentTable()" class="text-slate-400 hover:text-rose-600 font-semibold transition">
-                Xóa bảng
-              </button>
+              <button type="button" onclick="clearStudentTable()" class="text-slate-400 hover:text-rose-600 font-semibold transition">Xóa bảng</button>
               <span class="text-slate-200">|</span>
-              <a id="inlineSampleExcelLink" href="/api/sample-excel?domain=stem" class="font-bold text-teal-700 hover:underline">
-                ↓ File Excel mẫu
-              </a>
+              <a id="inlineSampleExcelLink" href="/api/sample-excel?domain=tutoring" class="font-bold text-teal-700 hover:underline">↓ File Excel mẫu</a>
             </div>
           </div>
 
           <div id="quickPasteDrawer" class="hidden rounded-xl border border-teal-200 bg-teal-50/50 p-3 space-y-2 shrink-0">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-teal-900">Copy 7 cột từ Google Sheets/Excel rồi dán vào ô dưới:</span>
+              <span class="font-bold text-teal-900">Copy từ Google Sheets/Excel (tự bỏ cột STT nếu có) rồi dán vào ô dưới:</span>
               <button type="button" onclick="toggleQuickPasteDrawer(false)" class="text-slate-500 hover:text-slate-800 font-bold">Đóng ×</button>
             </div>
-            <textarea id="quickPasteInput" rows="3"
-              placeholder="Dán dữ liệu (Ctrl+V / Cmd+V) vào đây..."
+            <textarea id="quickPasteInput" rows="3" placeholder="Dán dữ liệu (Ctrl+V / Cmd+V) vào đây..."
               class="w-full rounded-lg border border-teal-200 bg-white p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-teal-600/30"></textarea>
             <div class="flex justify-end">
-              <button type="button" onclick="applyQuickPaste()"
-                class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
-                Đổ vào bảng →
-              </button>
+              <button type="button" onclick="applyQuickPaste()" class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">Đổ vào bảng →</button>
             </div>
           </div>
 
-          <!-- Bảng dữ liệu 7 cột -->
           <div class="flex-1 flex flex-col border border-slate-200 rounded-xl overflow-hidden bg-white min-h-[290px]">
             <div class="overflow-x-auto overflow-y-auto flex-1 max-h-[380px]">
               <table class="w-full border-collapse text-left min-w-[640px]">
@@ -407,23 +282,14 @@
               </table>
 
               <div id="emptyTableState" class="py-10 px-6 text-center space-y-3">
-                <p class="text-sm font-bold text-slate-700">Chưa có dữ liệu học sinh trong bảng</p>
+                <p class="text-sm font-bold text-slate-700">Chưa có dữ liệu học viên trong bảng</p>
                 <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                  Bạn có thể <strong>Xem mẫu thẻ báo cáo</strong> trước, bấm <strong>+ Thêm học sinh</strong> để nhập danh sách lớp mình, hoặc copy 7 cột từ Google Sheets dán vào bảng.
+                  Bạn có thể <strong>Xem mẫu thẻ báo cáo</strong> trước, bấm <strong>+ Thêm học viên</strong> để nhập lớp mình, hoặc dán bảng từ Google Sheets (tự nhận diện cột STT).
                 </p>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button type="button" onclick="openShowcaseModal()"
-                    class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">
-                    👁️ Xem mẫu thẻ trước
-                  </button>
-                  <button type="button" onclick="addEmptyRow()"
-                    class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                    + Tự nhập từng bé
-                  </button>
-                  <button type="button" onclick="fillSampleData()"
-                    class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
-                    ⚡ Điền 5 học sinh mẫu
-                  </button>
+                  <button type="button" onclick="openShowcaseModal()" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">👁️ Xem mẫu thẻ trước</button>
+                  <button type="button" onclick="addEmptyRow()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">+ Tự nhập từng bé</button>
+                  <button type="button" onclick="fillSampleData()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">⚡ Điền 5 học sinh mẫu</button>
                 </div>
               </div>
             </div>
@@ -432,7 +298,6 @@
           <div id="liveParserBar" class="hidden rounded-xl px-3.5 py-2 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border shrink-0"></div>
         </div>
 
-        <!-- PANE 2: UPLOAD FILE EXCEL -->
         <div id="paneExcel" class="hidden flex-1 flex flex-col justify-between space-y-4">
           <input type="file" id="excel_file" name="excel_file" accept=".xlsx" class="hidden" onchange="handleExcelSelect(this)" />
           <div id="excelDropZone" onclick="document.getElementById('excel_file').click()"
@@ -441,7 +306,7 @@
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <p id="excelDropTitle" class="text-sm font-bold text-slate-800">Bấm để chọn file Excel (.xlsx) từ máy tính</p>
-            <p id="excelDropSub" class="text-xs text-slate-500 mt-1">Hỗ trợ tối đa 35 học sinh theo cấu trúc 7 cột chuẩn.</p>
+            <p id="excelDropSub" class="text-xs text-slate-500 mt-1">Hỗ trợ tối đa 35 học viên. Tự động bỏ qua cột STT nếu file có cột STT.</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 rounded-xl px-4 py-3 border border-slate-200/70 text-xs">
             <span class="text-slate-600 font-medium">Tải file mẫu chuẩn theo lĩnh vực:</span>
@@ -455,8 +320,11 @@
           </div>
         </div>
 
-        <!-- SUBMIT BUTTON -->
-        <div class="mt-auto pt-4 shrink-0">
+        <div class="mt-auto pt-4 space-y-3 shrink-0">
+          <label class="flex items-start gap-2 text-[11px] text-slate-500 cursor-pointer select-none">
+            <input type="checkbox" id="privacyConsent" checked class="mt-0.5 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+            <span>Tôi xác nhận có quyền sử dụng thông tin học tập của học viên để lập báo cáo gửi phụ huynh theo <button type="button" onclick="openPolicyModal('privacy')" class="text-teal-700 font-semibold hover:underline">Chính sách bảo mật</button> (dữ liệu tự xóa sau 7 ngày).</span>
+          </label>
           <button type="submit" id="submitBtn"
             class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-base shadow-md shadow-teal-700/20 hover:shadow-lg hover:shadow-teal-700/25 active:scale-[0.99] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
             <span>Tạo xem trước 3 học sinh miễn phí</span>
@@ -473,7 +341,6 @@
         <div class="h-1 w-full bg-slate-900 overflow-hidden relative">
           <div class="h-full w-2/5 bg-gradient-to-r from-transparent via-emerald-400 to-teal-300 pipeline-scan"></div>
         </div>
-
         <div class="p-6 sm:p-7 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/90 pb-4">
             <div class="flex items-center gap-3">
@@ -486,123 +353,52 @@
                 <h3 id="pipelineHeadline" class="text-base sm:text-lg font-extrabold text-white mt-0.5">Đang khởi tạo tiến trình tạo thẻ...</h3>
               </div>
             </div>
-
             <div class="flex items-center gap-3 font-mono">
-              <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300">
-                <span class="text-slate-500 mr-1">TIME</span>
-                <strong id="pipelineTimer" class="text-emerald-400">00.0s</strong>
-              </div>
-              <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 min-w-[66px] text-center">
-                <strong id="pipelinePercent" class="text-white">0%</strong>
-              </div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300"><span class="text-slate-500 mr-1">TIME</span><strong id="pipelineTimer" class="text-emerald-400">00.0s</strong></div>
+              <div class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 min-w-[66px] text-center"><strong id="pipelinePercent" class="text-white">0%</strong></div>
             </div>
           </div>
-
           <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
             <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-teal-300 rounded-full transition-all duration-300 ease-out" style="width: 4%"></div>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="pipelineStepsList">
-            <div id="pStep1" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex items-start gap-3 transition">
-              <div class="step-icon mt-0.5 shrink-0"></div>
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-200">1. Đọc &amp; chuẩn hóa bảng điểm</p>
-                <p id="pStep1Desc" class="text-[11px] text-slate-400 mt-0.5 truncate">Đang phân tách dữ liệu học viên...</p>
-              </div>
-            </div>
-
-            <div id="pStep2" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60">
-              <div class="step-icon mt-0.5 shrink-0"></div>
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-200">2. Phân tích điểm mạnh &amp; soạn tin Zalo</p>
-                <p id="pStep2Desc" class="text-[11px] text-slate-400 mt-0.5 truncate">Cá nhân hóa nhận xét sư phạm cho từng bé...</p>
-              </div>
-            </div>
-
-            <div id="pStep3" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60">
-              <div class="step-icon mt-0.5 shrink-0"></div>
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-200">3. Kết xuất đồ họa thẻ chuẩn Zalo HD</p>
-                <p id="pStep3Desc" class="text-[11px] text-slate-400 mt-0.5 truncate">Dựng hình độ phân giải 2x Retina...</p>
-              </div>
-            </div>
-
-            <div id="pStep4" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60">
-              <div class="step-icon mt-0.5 shrink-0"></div>
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-slate-200">4. Hoàn thiện bộ xem trước &amp; file .ZIP</p>
-                <p id="pStep4Desc" class="text-[11px] text-slate-400 mt-0.5 truncate">Tối ưu copy ảnh trực tiếp &amp; tin nhắn Zalo...</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3 SKELETON SHIMMER CARDS -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
-          <div class="h-72 rounded-xl skeleton-shimmer"></div>
-          <div class="flex justify-between gap-3">
-            <div class="h-5 w-1/2 rounded-lg skeleton-shimmer"></div>
-            <div class="h-5 w-1/3 rounded-full skeleton-shimmer"></div>
-          </div>
-          <div class="h-20 rounded-xl skeleton-shimmer"></div>
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-2 h-9 rounded-xl skeleton-shimmer"></div>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-4 hidden md:block">
-          <div class="h-72 rounded-xl skeleton-shimmer"></div>
-          <div class="flex justify-between gap-3">
-            <div class="h-5 w-1/2 rounded-lg skeleton-shimmer"></div>
-            <div class="h-5 w-1/3 rounded-full skeleton-shimmer"></div>
-          </div>
-          <div class="h-20 rounded-xl skeleton-shimmer"></div>
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-2 h-9 rounded-xl skeleton-shimmer"></div>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-4 hidden lg:block">
-          <div class="h-72 rounded-xl skeleton-shimmer"></div>
-          <div class="flex justify-between gap-3">
-            <div class="h-5 w-1/2 rounded-lg skeleton-shimmer"></div>
-            <div class="h-5 w-1/3 rounded-full skeleton-shimmer"></div>
-          </div>
-          <div class="h-20 rounded-xl skeleton-shimmer"></div>
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-5 h-9 rounded-xl skeleton-shimmer"></div>
-            <div class="col-span-2 h-9 rounded-xl skeleton-shimmer"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="pStep1" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex items-start gap-3 transition"><div class="step-icon mt-0.5 shrink-0"></div><div class="min-w-0"><p class="text-xs font-bold text-slate-200">1. Đọc &amp; kiểm tra hợp lệ bảng điểm</p><p id="pStep1Desc" class="text-[11px] text-slate-400 mt-0.5 truncate"></p></div></div>
+            <div id="pStep2" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60"><div class="step-icon mt-0.5 shrink-0"></div><div class="min-w-0"><p class="text-xs font-bold text-slate-200">2. Phân tích điểm mạnh &amp; soạn tin Zalo</p><p id="pStep2Desc" class="text-[11px] text-slate-400 mt-0.5 truncate"></p></div></div>
+            <div id="pStep3" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60"><div class="step-icon mt-0.5 shrink-0"></div><div class="min-w-0"><p class="text-xs font-bold text-slate-200">3. Kết xuất đồ họa thẻ chuẩn Zalo HD</p><p id="pStep3Desc" class="text-[11px] text-slate-400 mt-0.5 truncate"></p></div></div>
+            <div id="pStep4" class="rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-60"><div class="step-icon mt-0.5 shrink-0"></div><div class="min-w-0"><p class="text-xs font-bold text-slate-200">4. Hoàn thiện bộ xem trước &amp; file .ZIP</p><p id="pStep4Desc" class="text-[11px] text-slate-400 mt-0.5 truncate"></p></div></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- KHU VỰC KẾT QUẢ -->
-    <section id="resultSection" class="mt-12 hidden space-y-8">
+    <section id="resultSection" class="mt-12 hidden space-y-6">
+      <div id="bgPaymentBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-amber-900">
+          <span class="w-3.5 h-3.5 border-2 border-amber-600 border-t-transparent rounded-full spin-fast shrink-0"></span>
+          <span>Đang tiếp tục kiểm tra chuyển khoản VietQR tự động...</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="manualCheckPayment(this)" class="px-3.5 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold transition">🔄 Tôi đã chuyển khoản</button>
+          <button type="button" onclick="openPaymentModal()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 text-xs font-bold hover:bg-amber-100 transition">Hiện lại QR</button>
+        </div>
+      </div>
+
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <span id="resultStatusBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-              Đã xuất thẻ
-            </span>
-            <span id="sentProgressBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
-              Đã gửi 0/0 phụ huynh
-            </span>
+            <span id="resultStatusBadge" class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">Đã xuất thẻ</span>
+            <span id="sentProgressBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">Đã gửi 0/0 phụ huynh</span>
           </div>
           <h2 id="resultHeading" class="text-2xl font-extrabold text-slate-900 mt-1.5">Kết quả Thẻ Báo Cáo</h2>
           <p id="resultSummary" class="text-sm text-slate-600 mt-0.5"></p>
         </div>
-        <div id="topActions" class="flex flex-wrap gap-3"></div>
+        <div id="topActions" class="flex flex-wrap items-center gap-2.5"></div>
       </div>
 
       <div id="unlockedGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-      <!-- KHỐI MỞ KHÓA TRỌN LỚP -->
+      <!-- KHỐI MỞ KHÓA TRỌN LỚP + NEO GIÁ SANG NEX EDU -->
       <div id="lockedBox" class="hidden relative overflow-hidden bg-white rounded-2xl border-2 border-teal-600/35 p-6 sm:p-8 shadow-md shadow-teal-900/5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="space-y-3 max-w-xl">
@@ -612,16 +408,27 @@
             </span>
             <h3 id="lockedTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
             <ul class="text-sm text-slate-600 space-y-1.5">
-              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Xuất trọn bộ toàn bộ học sinh còn lại trong lớp</li>
+              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Xuất trọn bộ toàn bộ học viên còn lại trong lớp</li>
               <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> <strong>Xóa hoàn toàn dòng chân trang "thebaocao.vn"</strong> trên tất cả thẻ</li>
-              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Tải 1 file <code>.zip</code> đặt sẵn tên học sinh + file lời nhắn Zalo</li>
+              <li class="flex items-center gap-2"><span class="text-teal-600 font-bold">✓</span> Tải 1 file <code>.zip</code> đặt sẵn tên học viên + file lời nhắn Zalo</li>
             </ul>
             <div id="lockedNamesList" class="flex flex-wrap gap-1.5 pt-1"></div>
+
+            <!-- CÂU NEO GIÁ SANG NEX EDU THEO NHẬN XÉT V3 -->
+            <div class="mt-3 rounded-xl bg-indigo-50/80 border border-indigo-200/90 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-indigo-950 leading-relaxed">
+                <strong>Báo cáo từ 2 lớp/tháng (198.000đ)?</strong> Dùng <strong>Nex Edu</strong> chỉ <strong>~166k/tháng</strong> (1.990.000đ/năm cho 50 học sinh) — tự lưu danh sách lớp để tháng sau khỏi nhập lại.
+              </div>
+              <a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=price_anchor" target="_blank"
+                class="shrink-0 px-3.5 py-2 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold text-center transition">
+                Dùng thử Nex Edu →
+              </a>
+            </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 min-w-[275px] text-center space-y-3 shadow-inner">
             <div>
-              <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Gói mở khóa trọn lớp</p>
+              <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Mua lẻ không cần tài khoản</p>
               <p id="priceLabel" class="text-3xl font-extrabold text-teal-700 mt-1">99.000đ <span class="text-sm font-medium text-slate-500">/ lớp</span></p>
             </div>
             <button type="button" onclick="openPaymentModal()"
@@ -633,21 +440,45 @@
         </div>
       </div>
 
-      <!-- NEX EDU BANNER -->
-      <div id="nexBanner" class="hidden bg-slate-900 text-white rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800">
+      <!-- BANNER LƯU LỚP SANG NEX EDU -->
+      <div id="nexBanner" class="bg-slate-900 text-white rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-800">
         <div>
-          <p class="font-bold text-base">Trung tâm có trên 5 lớp và muốn tự động điểm danh, nhắc học phí &amp; gửi báo cáo 1 chạm?</p>
-          <p class="text-slate-300 text-xs mt-1">Khám phá hệ thống quản lý vận hành trung tâm Nex Edu tích hợp sẵn công cụ này.</p>
+          <p class="font-bold text-base">Muốn lưu lớp này để tháng sau khỏi nhập lại danh sách &amp; theo dõi tiến bộ từng kỳ?</p>
+          <p class="text-slate-300 text-xs mt-1">Gói Lớp nhỏ Nex Edu chỉ 1.990.000đ/năm (50 học sinh · ~166k/tháng) — đã có hồ sơ học viên, phiếu nhận xét định kỳ và theo dõi gia hạn.</p>
         </div>
-        <a href="https://nexecosystem.com" target="_blank"
+        <a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=save_class_banner" target="_blank"
           class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition">
-          Tìm hiểu Nex Edu →
+          💾 Lưu lớp sang Nex Edu →
         </a>
       </div>
     </section>
   </main>
 
-  <!-- MODAL XEM MẪU THẺ BÁO CÁO (6 LĨNH VỰC, 0đ API) -->
+  <footer class="mt-14 bg-white border-t border-slate-200/80 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-700">TheBaoCao</strong> · Thuộc hệ sinh thái <a href="https://nexecosystem.com" target="_blank" class="text-teal-700 font-semibold hover:underline">Nex Ecosystem</a> &amp; <a href="https://nex.edu.vn" target="_blank" class="text-teal-700 font-semibold hover:underline">Nex Edu</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-semibold">
+        <button type="button" onclick="openPolicyModal('privacy')" class="hover:text-teal-700 transition">Chính sách bảo mật dữ liệu</button>
+        <button type="button" onclick="openPolicyModal('refund')" class="hover:text-teal-700 transition">Điều khoản hoàn tiền</button>
+        <button type="button" onclick="openPolicyModal('contact')" class="hover:text-teal-700 transition">Liên hệ hỗ trợ</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL CHÍNH SÁCH / LIÊN HỆ -->
+  <div id="policyModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closePolicyModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-slate-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="policyTitle" class="font-extrabold text-lg text-slate-900"></h3>
+        <button type="button" onclick="closePolicyModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold text-xl flex items-center justify-center">×</button>
+      </div>
+      <div id="policyBody" class="text-sm text-slate-600 space-y-2.5 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM MẪU THẺ BÁO CÁO -->
   <div id="showcaseModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5" onclick="closeShowcaseModal()">
     <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col" onclick="event.stopPropagation()">
       <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
@@ -657,22 +488,16 @@
         </div>
         <button type="button" onclick="closeShowcaseModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 font-bold text-xl flex items-center justify-center">×</button>
       </div>
-
       <div id="showcaseTabs" class="px-5 sm:px-6 py-3 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap gap-2 shrink-0"></div>
-
       <div class="p-5 sm:p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-6 flex flex-col items-center">
           <div class="w-full bg-slate-100 rounded-2xl p-3.5 border border-slate-200/80 flex items-center justify-center relative min-h-[420px]">
             <div id="showcaseImgSkeleton" class="w-[290px] h-[435px] rounded-xl skeleton-shimmer"></div>
-            <img id="showcaseImg" src="" alt="Mẫu thẻ báo cáo"
-              onclick="openZoom(this.src, document.getElementById('showcaseStudentName').textContent, this.src)"
+            <img id="showcaseImg" src="" alt="Mẫu thẻ báo cáo" onclick="openZoom(this.src, document.getElementById('showcaseStudentName').textContent, this.src)"
               class="hidden max-h-[500px] w-auto rounded-xl shadow-md border border-slate-200 cursor-zoom-in hover:scale-[1.01] transition" />
-            <span class="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold pointer-events-none">
-              🔍 Bấm ảnh để phóng to
-            </span>
+            <span class="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold pointer-events-none">🔍 Bấm ảnh để phóng to</span>
           </div>
         </div>
-
         <div class="md:col-span-6 flex flex-col justify-between space-y-5">
           <div class="space-y-4">
             <div>
@@ -681,38 +506,21 @@
               <p id="showcaseMeta" class="text-xs text-slate-500 mt-0.5"></p>
               <p id="showcaseTagline" class="text-sm text-slate-700 mt-2 font-medium"></p>
             </div>
-
             <div class="rounded-2xl bg-[#E5EFFF] border border-sky-200/90 p-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-[#0068FF] text-white text-[11px] font-extrabold flex items-center justify-center">Z</span>
                   <span class="text-xs font-extrabold text-slate-800">Tin nhắn Zalo đi kèm ảnh thẻ</span>
                 </div>
-                <button type="button" onclick="copyText(document.getElementById('showcaseZaloText').textContent, 'Đã copy mẫu tin nhắn Zalo!')"
-                  class="text-[11px] font-bold text-[#0068FF] hover:underline">Copy mẫu</button>
+                <button type="button" onclick="copyText(document.getElementById('showcaseZaloText').textContent, 'Đã copy mẫu tin nhắn Zalo!')" class="text-[11px] font-bold text-[#0068FF] hover:underline">Copy mẫu</button>
               </div>
               <div class="bg-white rounded-xl rounded-tl-sm p-3.5 shadow-2xs border border-sky-100">
                 <p id="showcaseZaloText" class="text-xs sm:text-[13px] text-slate-700 whitespace-pre-line leading-relaxed"></p>
               </div>
             </div>
-
-            <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-600">
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                <p class="font-bold text-slate-800">Copy ảnh dán thẳng Zalo</p>
-                <p class="mt-0.5 text-[11px]">Không cần tải từng ảnh lẻ rác máy tính</p>
-              </div>
-              <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3">
-                <p class="font-bold text-slate-800">Sửa trực tiếp từng câu</p>
-                <p class="mt-0.5 text-[11px]">Chỉnh sửa &amp; vẽ lại ảnh ngay trên trình duyệt</p>
-              </div>
-            </div>
           </div>
-
           <div class="pt-2 space-y-2">
-            <button type="button" onclick="applyShowcaseToForm()"
-              class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 transition">
-              Dùng mẫu lĩnh vực này cho lớp của bạn →
-            </button>
+            <button type="button" onclick="applyShowcaseToForm()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 transition">Dùng mẫu lĩnh vực này cho lớp của bạn →</button>
             <p class="text-[11px] text-center text-slate-400">Miễn phí tạo thử 3 học sinh đầu tiên bằng chính danh sách lớp của bạn.</p>
           </div>
         </div>
@@ -732,49 +540,31 @@
       </div>
 
       <div id="payEmailStep" class="space-y-4">
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Nhập email (không bắt buộc) để lưu thông tin đơn hàng và nhận bản sao link tải <strong>.zip</strong> dự phòng.
-        </p>
+        <p class="text-sm text-slate-600 leading-relaxed">Nhập email (không bắt buộc) để lưu thông tin đơn hàng và nhận bản sao link tải <strong>.zip</strong> dự phòng.</p>
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email nhận bản sao (tùy chọn)</label>
-          <input type="email" id="checkout_email" placeholder="vd: co.minhthu@gmail.com"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
+          <input type="email" id="checkout_email" placeholder="vd: co.minhthu@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
         </div>
-        <button type="button" id="genQrBtn" onclick="startVietQRCheckout()"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-sm transition">
-          Hiện mã VietQR thanh toán →
-        </button>
+        <button type="button" id="genQrBtn" onclick="startVietQRCheckout()" class="w-full py-3 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-sm transition">Hiện mã VietQR thanh toán →</button>
       </div>
 
       <div id="payQrStep" class="hidden space-y-4 text-center">
         <div id="qrImageWrap" class="flex justify-center">
-          <div class="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm">
-            <img id="vietqrImg" src="" alt="Mã VietQR" class="w-60 h-auto rounded-xl" />
-          </div>
+          <div class="p-2.5 bg-white rounded-2xl border border-slate-200 shadow-sm"><img id="vietqrImg" src="" alt="Mã VietQR" class="w-60 h-auto rounded-xl" /></div>
         </div>
         <div id="qrMissingNotice" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 text-left">
-          Chưa cấu hình <code>SEPAY_ACCOUNT_NUMBER</code> trong biến môi trường nên chưa hiện ảnh QR thật. Bạn có thể bấm nút <strong>Mở khóa thử nghiệm</strong> bên dưới để test luồng.
+          Chưa cấu hình <code>SEPAY_ACCOUNT_NUMBER</code> trong biến môi trường nên chưa hiện ảnh QR thật.
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs space-y-2">
-          <div class="flex justify-between">
-            <span class="text-slate-500">Ngân hàng:</span>
-            <strong id="payBank" class="text-slate-900"></strong>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-500">Số tài khoản:</span>
-            <strong id="payAcc" class="text-slate-900 font-mono"></strong>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-500">Số tiền chính xác:</span>
-            <strong id="payAmount" class="text-teal-700 text-sm"></strong>
-          </div>
+          <div class="flex justify-between"><span class="text-slate-500">Ngân hàng:</span><strong id="payBank" class="text-slate-900"></strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Số tài khoản:</span><strong id="payAcc" class="text-slate-900 font-mono"></strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Số tiền chính xác:</span><strong id="payAmount" class="text-teal-700 text-sm"></strong></div>
           <div class="flex justify-between items-center pt-1.5 border-t border-slate-200">
             <span class="text-slate-500">Nội dung CK bắt buộc:</span>
             <div class="flex items-center gap-1.5">
               <strong id="payCode" class="text-rose-700 font-mono text-sm"></strong>
-              <button type="button" onclick="copyText(document.getElementById('payCode').textContent, 'Đã copy nội dung chuyển khoản!')"
-                class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-bold transition">Copy</button>
+              <button type="button" onclick="copyText(document.getElementById('payCode').textContent, 'Đã copy nội dung chuyển khoản!')" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-[11px] font-bold transition">Copy</button>
             </div>
           </div>
         </div>
@@ -784,34 +574,26 @@
           <span>Đang chờ hệ thống nhận chuyển khoản tự động...</span>
         </div>
 
-        <button type="button" id="demoUnlockBtn" onclick="triggerDemoUnlock()"
-          class="hidden w-full py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition">
-          🧪 Bỏ qua QR — Mở khóa thử nghiệm (ALLOW_DEMO_UNLOCK=true)
-        </button>
+        <button type="button" onclick="manualCheckPayment(this)" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">🔄 Tôi đã chuyển khoản — Kiểm tra ngay</button>
+        <button type="button" id="demoUnlockBtn" onclick="triggerDemoUnlock()" class="hidden w-full py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs transition">🧪 Bỏ qua QR — Mở khóa thử nghiệm</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL XEM ẢNH PHÓNG TO (LIGHTBOX) -->
+  <!-- LIGHTBOX -->
   <div id="zoomModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[55] hidden flex-col items-center justify-center p-4 gap-3" onclick="closeZoom()">
     <div class="flex items-center justify-between w-full max-w-2xl text-white px-1 gap-2" onclick="event.stopPropagation()">
       <span id="zoomCaption" class="text-sm font-bold text-slate-200 truncate">Xem phóng to thẻ báo cáo</span>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="zoomCopyImgBtn" onclick="copyZoomImage(this)"
-          class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">
-          🖼️ Copy ảnh
-        </button>
-        <a id="zoomDownloadBtn" href="#" download
-          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold transition">
-          ↓ PNG
-        </a>
+        <button type="button" id="zoomCopyImgBtn" onclick="copyZoomImage(this)" class="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition">🖼️ Copy ảnh</button>
+        <a id="zoomDownloadBtn" href="#" download class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-100 text-xs font-semibold transition">↓ PNG</a>
         <button type="button" onclick="closeZoom()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-lg flex items-center justify-center">×</button>
       </div>
     </div>
     <img id="zoomImg" src="" class="max-h-[84vh] max-w-full rounded-xl shadow-2xl border border-white/10" onclick="event.stopPropagation()" />
   </div>
 
-  <!-- MODAL SỬA NHANH 1 HỌC SINH -->
+  <!-- MODAL SỬA NHANH -->
   <div id="editModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -820,132 +602,201 @@
       </div>
       <input type="hidden" id="edit_student_id" />
       <div class="space-y-3 text-sm">
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Danh hiệu (3–5 từ)</label>
-          <input id="edit_badge_title" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600" />
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Điểm sáng nổi bật</label>
-          <textarea id="edit_highlight" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Điểm cần rèn thêm</label>
-          <textarea id="edit_improvement" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Ba mẹ đồng hành tại nhà</label>
-          <textarea id="edit_parent_action" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Lộ trình tiếp theo</label>
-          <textarea id="edit_roadmap_pitch" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600"></textarea>
-        </div>
-        <div>
-          <label class="block font-semibold text-slate-700 mb-1">Lời nhắn gửi Zalo</label>
-          <textarea id="edit_zalo_message" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-600/30 focus:border-teal-600"></textarea>
-        </div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Danh hiệu (3–5 từ)</label><input id="edit_badge_title" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Điểm sáng nổi bật</label><textarea id="edit_highlight" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Điểm cần rèn thêm</label><textarea id="edit_improvement" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Ba mẹ đồng hành / Tự luyện</label><textarea id="edit_parent_action" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Lộ trình tiếp theo</label><textarea id="edit_roadmap_pitch" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        <div><label class="block font-semibold text-slate-700 mb-1">Lời nhắn gửi Zalo</label><textarea id="edit_zalo_message" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
       </div>
       <div class="flex justify-end gap-2.5 pt-2">
         <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold hover:bg-slate-50 transition">Hủy</button>
-        <button type="button" id="saveEditBtn" onclick="saveStudentEdit()"
-          class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
-          Lưu &amp; Vẽ lại thẻ
-        </button>
+        <button type="button" id="saveEditBtn" onclick="saveStudentEdit()" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">Lưu &amp; Vẽ lại thẻ</button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
+    // CƠ CẤU 10 NHÓM LĨNH VỰC (102 BỘ MÔN) CHUẨN NEX EDU
+    const NEX_DOMAINS = [
+      {
+        id: 'formal_edu',
+        label: '1. Giáo dục chính quy & Đào tạo cơ bản (14)',
+        shortCols: ['Tiếp thu', 'Vận dụng', 'Nề nếp', 'Tương tác'],
+        sampleKey: 'tutoring',
+        items: [
+          'Nhà trẻ (Nursery)', 'Mầm non / Mẫu giáo (Preschool)', 'Tiền tiểu học (PrePrimary)',
+          'Tiểu học (Primary)', 'Trung học cơ sở - THCS (Secondary)', 'Trung học phổ thông - THPT (High School)',
+          'Phổ thông liên cấp (K12)', 'Trường Quốc tế (International)', 'Trường Song ngữ (Bilingual)',
+          'Đại học (University)', 'Cao đẳng (College)', 'Đào tạo nghề / Trung cấp nghề (Vocational)',
+          'Giáo dục thường xuyên (Continuing)', 'Giáo dục đặc biệt (Special)'
+        ]
+      },
+      {
+        id: 'language',
+        label: '2. Ngoại ngữ & Du học (8)',
+        shortCols: ['Nghe', 'Nói', 'Đọc', 'Viết'],
+        sampleKey: 'language',
+        items: [
+          'Tiếng Anh (English)', 'Tiếng Trung (Chinese)', 'Tiếng Hàn (Korean)',
+          'Tiếng Nhật (Japanese)', 'Tiếng Pháp (French)', 'Tiếng Đức (German)',
+          'Ngoại ngữ khác (Languages)', 'Tư vấn du học (Study Abroad)'
+        ]
+      },
+      {
+        id: 'tutoring',
+        label: '3. Bồi dưỡng văn hóa, Luyện thi & Tư duy (11)',
+        shortCols: ['Kiến thức', 'Vận dụng', 'Trình bày', 'Tự giác'],
+        sampleKey: 'tutoring',
+        items: [
+          'Giáo dục STEM (STEM)', 'Toán học (Math)', 'Ngữ văn (Literature)', 'Khoa học (Science)',
+          'Luyện thi vào lớp 10 (Exam10)', 'Luyện thi Đại học (ExamPrep)', 'Luyện chữ đẹp (Handwriting)',
+          'Toán tư duy / Tính nhẩm (MentalMath)', 'Cờ vua (Chess)', 'Rubik (Rubik)',
+          'Ngoại khóa sau giờ học / Bán trú (Afterschool)'
+        ]
+      },
+      {
+        id: 'sports',
+        label: '4. Thể thao & Thể chất (16)',
+        shortCols: ['Thể lực', 'Kỹ thuật', 'Kỷ luật', 'Tinh thần'],
+        sampleKey: 'stem',
+        items: [
+          'Võ thuật (Martial)', 'Gym & Thể hình (Gym)', 'Bơi lội (Swim)', 'Nhảy hiện đại / Vũ đạo (Dance)',
+          'Khiêu vũ thể thao (DanceSport)', 'Bóng đá (Football)', 'Bóng rổ (Basketball)',
+          'Bóng chuyền (Volleyball)', 'Cầu lông (Badminton)', 'Quần vợt (Tennis)', 'Pickleball (Pickleball)',
+          'Thể dục dụng cụ / Nghệ thuật (Gymnastics)', 'Golf (Golf)', 'Trượt patin / Trượt ván (Skate)',
+          'Thể chất trẻ em (KidsFit)', 'Câu lạc bộ thể thao (Sports)'
+        ]
+      },
+      {
+        id: 'music',
+        label: '5. Âm nhạc & Nghệ thuật biểu diễn (14)',
+        shortCols: ['Kỹ thuật', 'Cảm âm', 'Tập trung', 'Biểu cảm'],
+        sampleKey: 'music',
+        items: [
+          'Đàn Piano (Piano)', 'Đàn Organ (Organ)', 'Đàn Guitar (Guitar)', 'Đàn Ukulele (Ukulele)',
+          'Đàn Violin (Violin)', 'Trống (Drum)', 'Nhạc cụ dân tộc (Folk Music)', 'Thanh nhạc (Vocal)',
+          'MC / Dẫn chương trình (MC)', 'Diễn xuất (Acting)', 'Mẫu nhí (Kid Model)',
+          'Múa Ballet (Ballet)', 'Múa dân gian (Folk Dance)', 'Múa đương đại (Contemporary)'
+        ]
+      },
+      {
+        id: 'art',
+        label: '6. Mỹ thuật, Sáng tạo & Thủ công (7)',
+        shortCols: ['Bố cục', 'Màu sắc', 'Kỹ thuật', 'Sáng tạo'],
+        sampleKey: 'art',
+        items: [
+          'Mỹ thuật / Hội họa (Art)', 'Nhiếp ảnh (Photo)', 'Thiết kế đồ họa (Design)',
+          'Làm phim / Quay dựng video (Film)', 'Thủ công mỹ nghệ (Craft)', 'Làm gốm (Pottery)', 'Cắm hoa (Flower)'
+        ]
+      },
+      {
+        id: 'culinary_beauty',
+        label: '7. Ẩm thực & Làm đẹp (5)',
+        shortCols: ['Thao tác', 'Vệ sinh', 'Thẩm mỹ', 'Sáng tạo'],
+        sampleKey: 'art',
+        items: [
+          'Làm bánh (Baking)', 'Nấu ăn / Đầu bếp (Cooking)', 'Trang điểm (Makeup)',
+          'Tạo mẫu tóc (Hair)', 'Làm móng (Nail)'
+        ]
+      },
+      {
+        id: 'life_skills',
+        label: '8. Kỹ năng sống, Phát triển bản thân & An toàn (10)',
+        shortCols: ['Nhận thức', 'Thực hành', 'Giao tiếp', 'Chủ động'],
+        sampleKey: 'tutoring',
+        items: [
+          'Kỹ năng sống (LifeSkills)', 'Kỹ năng mềm (SoftSkills)', 'Thuyết trình / Giao tiếp (Speaking)',
+          'Khai vấn (Coaching)', 'Cố vấn (Mentoring)', 'Tài chính cá nhân (Finance)',
+          'Nuôi dạy con (Parenting)', 'Đào tạo lái xe (Driving)', 'Sơ cấp cứu (First Aid)',
+          'An toàn / Kỹ năng thoát hiểm (Safety)'
+        ]
+      },
+      {
+        id: 'business',
+        label: '9. Kinh doanh, Quản trị & Doanh nghiệp (7)',
+        shortCols: ['Kiến thức', 'Tình huống', 'Ứng dụng', 'Thảo luận'],
+        sampleKey: 'tutoring',
+        items: [
+          'Đào tạo doanh nghiệp (Corporate)', 'Bán hàng (Sales)', 'Tiếp thị (Marketing)',
+          'Thương mại điện tử (eCommerce)', 'Lãnh đạo & Quản lý (Leadership)',
+          'Quản trị nhân sự (HR)', 'Tin học văn phòng (Office)'
+        ]
+      },
+      {
+        id: 'tech_online',
+        label: '10. Công nghệ, Lập trình & Giáo dục trực tuyến (10)',
+        shortCols: ['Logic', 'Thực hành', 'GQVĐ', 'Tự học'],
+        sampleKey: 'stem',
+        items: [
+          'Lập trình (Coding)', 'Công nghệ thông tin (IT)', 'Đào tạo trực tuyến (eLearning)',
+          'Khóa học Online (Online)', 'Khóa học gói hội viên (Membership)', 'Gia sư trực tuyến (Tutor)',
+          'Lớp học Livestream (Live)', 'Trường học trực tuyến (Online School)',
+          'Hệ thống quản lý học tập (LMS)', 'Đào tạo doanh nghiệp trực tuyến (Corporate Online)'
+        ]
+      }
+    ];
+
+    const SAMPLE_DATA_BANK = {
+      language: [
+        { name: 'Nguyễn Minh Anh (Bống)', attendance: '8/8', scores: ['8.5', '7.5', '9.0', '8.0'], note: 'nhớ từ vựng nhanh, phát âm tiến bộ rõ, còn hơi ngại nói trước lớp' },
+        { name: 'Lê Hoàng Nam', attendance: '7/8', scores: ['9.0', '9.0', '8.0', '7.0'], note: 'phản xạ giao tiếp rất tự nhiên, hay xung phong, cần soát kỹ ngữ pháp khi viết' },
+        { name: 'Phạm Bảo Ngọc', attendance: '8/8', scores: ['8.0', '8.5', '8.5', '8.5'], note: 'học đều 4 kỹ năng, chăm chỉ làm bài tập, cần luyện thêm ngữ điệu câu dài' },
+        { name: 'Trần Đức Khôi', attendance: '6/8', scores: ['7.5', '7.0', '7.5', '7.0'], note: 'vắng 2 buổi đầu nên hơi hụt từ mới, mấy buổi cuối bắt nhịp lại rất tốt' },
+        { name: 'Võ Thảo Vy', attendance: '8/8', scores: ['9.5', '8.5', '9.0', '8.5'], note: 'nghe hiểu xuất sắc, thích đóng vai hội thoại, có tố chất dẫn nhóm' },
+      ],
+      stem: [
+        { name: 'Trần Gia Bảo', attendance: '7/8', scores: ['9.0', '8.5', '8.0', '7.0'], note: 'lắp nhanh, hiểu lệnh vòng lặp, hơi vội khi thuyết trình sản phẩm' },
+        { name: 'Nguyễn Hà My', attendance: '8/8', scores: ['8.5', '8.0', '9.0', '9.0'], note: 'tư duy sáng tạo, hay nghĩ ra cách cải tiến robot, trình bày cực tự tin' },
+        { name: 'Đặng Minh Khang', attendance: '8/8', scores: ['8.0', '9.5', '8.5', '7.5'], note: 'rất khéo tay ở phần cơ khí, kiên trì sửa lỗi, cần chủ động trao đổi hơn' },
+        { name: 'Lê Anh Quân', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.0'], note: 'thích lập trình cảm biến, vắng 2 buổi nên phần điều kiện if-else cần ôn thêm' },
+        { name: 'Bùi Khánh Linh', attendance: '8/8', scores: ['9.0', '8.5', '9.0', '8.5'], note: 'nắm bài chắc, hay giúp đỡ bạn bên cạnh, giữ phong độ rất ổn định' },
+      ],
+      tutoring: [
+        { name: 'Nguyễn Gia Huy', attendance: '8/8', scores: ['8.5', '8.0', '7.5', '9.0'], note: 'hiểu chắc kiến thức, làm bài cẩn thận, cần trình bày rõ các bước hơn' },
+        { name: 'Trần Ngọc Diệp', attendance: '8/8', scores: ['9.0', '9.0', '8.5', '8.5'], note: 'tư duy nhanh, tự giải được bài nâng cao, đôi khi đọc lướt đề hơi vội' },
+        { name: 'Lê Minh Triết', attendance: '7/8', scores: ['7.5', '7.0', '8.0', '7.5'], note: 'nắm kiến thức cơ bản tốt, gặp bài tập vận dụng dài còn hơi lúng túng' },
+        { name: 'Phạm Khánh An', attendance: '8/8', scores: ['8.0', '8.5', '9.0', '9.0'], note: 'trình bày đẹp, làm đủ bài tập về nhà, chủ động hỏi khi chưa hiểu bài' },
+        { name: 'Đỗ Hoàng Bách', attendance: '6/8', scores: ['7.5', '7.5', '7.0', '7.5'], note: 'tiếp thu nhanh nhưng hơi mất tập trung cuối buổi, đang rèn chia nhỏ mục tiêu' },
+      ],
+      art: [
+        { name: 'Nguyễn Bảo Trâm', attendance: '8/8', scores: ['8.5', '9.5', '8.0', '9.0'], note: 'cảm thụ màu sắc tinh tế, phối gam màu ấm sinh động, cần đi nét dứt khoát hơn' },
+        { name: 'Trần Nhật Minh', attendance: '7/8', scores: ['9.0', '8.0', '8.5', '9.5'], note: 'ý tưởng sáng tạo phong phú, hơi vội ở bước hoàn thiện cuối giờ' },
+        { name: 'Lê Thảo Nhi', attendance: '8/8', scores: ['8.0', '8.5', '9.0', '8.0'], note: 'thao tác đều tay, kiên nhẫn hoàn thiện các chi tiết nhỏ' },
+        { name: 'Phạm Gia Khánh', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.5'], note: 'rất có gu thẩm mỹ, cần canh tỷ lệ mảng chính phụ cân đối hơn' },
+        { name: 'Võ Ngọc Hân', attendance: '8/8', scores: ['9.0', '9.0', '8.5', '9.0'], note: 'hoàn thành bài đúng tiến độ, biết lắng nghe góp ý và chỉnh sửa rất tốt' },
+      ],
+      music: [
+        { name: 'Lê Quỳnh Chi', attendance: '8/8', scores: ['8.5', '9.0', '8.5', '9.0'], note: 'giữ nhịp vững, chuyển hợp âm mượt, cần giữ cổ tay thả lỏng hơn ở đoạn nhanh' },
+        { name: 'Nguyễn Anh Khoa', attendance: '7/8', scores: ['8.0', '8.5', '7.5', '8.0'], note: 'nhớ giai điệu rất nhanh, hay tự biến tấu, cần luyện đều bài kỹ thuật' },
+        { name: 'Trần Bảo Châu', attendance: '8/8', scores: ['9.0', '8.5', '9.0', '8.5'], note: 'tư thế chuẩn, tập trung cao, biểu cảm nhẹ nhàng tinh tế' },
+        { name: 'Phạm Đức Anh', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.0'], note: 'nhạy cảm âm, vắng 2 buổi nên cần ôn lại phần phối hợp cho đều nhịp' },
+        { name: 'Đặng Minh Anh', attendance: '8/8', scores: ['8.5', '9.0', '8.5', '9.5'], note: 'rất tự tin khi biểu diễn trước lớp, truyền tải cảm xúc cuốn hút' },
+      ]
+    };
+
     let currentTab = 'paste';
     let currentJob = null;
     let pollTimer = null;
+    let isCheckoutActive = false;
     let pipelineInterval = null;
     let pipelineStartTime = 0;
     let studentsData = [];
+    let undoSnapshot = null;
     let showcaseList = [];
     let activeShowcaseKey = 'language';
     let cardImgTs = Date.now();
     let zoomCurrentUrl = '';
     let zoomCurrentName = '';
 
-    const DOMAIN_CONFIG = {
-      language: {
-        center: 'TRUNG TÂM NGOẠI NGỮ SMART KIDS',
-        className: 'Giao Tiếp Thiếu Nhi K4',
-        nextCourse: 'Khóa Giao Tiếp Nâng Cao L2',
-        shortCols: ['Nghe', 'Nói', 'Đọc', 'Viết'],
-        sample: (lang) => [
-          { name: 'Nguyễn Minh Anh (Bống)', attendance: '8/8', scores: ['8.5', '7.5', '9.0', '8.0'], note: `nhớ từ vựng ${lang} nhanh, phát âm tiến bộ rõ, còn hơi ngại nói trước lớp` },
-          { name: 'Lê Hoàng Nam', attendance: '7/8', scores: ['9.0', '9.0', '8.0', '7.0'], note: 'phản xạ giao tiếp rất tự nhiên, hay xung phong, cần soát kỹ ngữ pháp khi viết' },
-          { name: 'Phạm Bảo Ngọc', attendance: '8/8', scores: ['8.0', '8.5', '8.5', '8.5'], note: 'học đều 4 kỹ năng, chăm chỉ làm bài tập, cần luyện thêm ngữ điệu câu dài' },
-          { name: 'Trần Đức Khôi', attendance: '6/8', scores: ['7.5', '7.0', '7.5', '7.0'], note: 'vắng 2 buổi đầu nên hơi hụt từ mới, mấy buổi cuối bắt nhịp lại rất tốt' },
-          { name: 'Võ Thảo Vy', attendance: '8/8', scores: ['9.5', '8.5', '9.0', '8.5'], note: 'nghe hiểu xuất sắc, thích đóng vai hội thoại, có tố chất dẫn nhóm' },
-        ]
-      },
-      stem: {
-        center: 'TRUNG TÂM STEM ROBOTICS ĐÀ NẴNG',
-        className: 'Robotics Sáng Tạo K2',
-        nextCourse: 'Robotics Nâng Cao L2',
-        shortCols: ['Logic', 'Lắp ráp', 'GQVĐ', 'Thuyết trình'],
-        sample: () => [
-          { name: 'Trần Gia Bảo', attendance: '7/8', scores: ['9.0', '8.5', '8.0', '7.0'], note: 'lắp nhanh, hiểu lệnh vòng lặp, hơi vội khi thuyết trình sản phẩm' },
-          { name: 'Nguyễn Hà My', attendance: '8/8', scores: ['8.5', '8.0', '9.0', '9.0'], note: 'tư duy sáng tạo, hay nghĩ ra cách cải tiến robot, trình bày cực tự tin' },
-          { name: 'Đặng Minh Khang', attendance: '8/8', scores: ['8.0', '9.5', '8.5', '7.5'], note: 'rất khéo tay ở phần cơ khí, kiên trì sửa lỗi, cần chủ động trao đổi hơn' },
-          { name: 'Lê Anh Quân', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.0'], note: 'thích lập trình cảm biến, vắng 2 buổi nên phần điều kiện if-else cần ôn thêm' },
-          { name: 'Bùi Khánh Linh', attendance: '8/8', scores: ['9.0', '8.5', '9.0', '8.5'], note: 'nắm bài chắc, hay giúp đỡ bạn bên cạnh, giữ phong độ rất ổn định' },
-        ]
-      },
-      tutoring: {
-        center: 'LỚP GIA SƯ TOÁN - TƯ DUY CÔ MINH THƯ',
-        className: 'Toán Tư Duy Lớp 5',
-        nextCourse: 'Ôn Luyện Chuyên Sâu Học Kỳ II',
-        shortCols: ['Kiến thức', 'Vận dụng', 'Trình bày', 'Tự giác'],
-        sample: () => [
-          { name: 'Nguyễn Gia Huy', attendance: '8/8', scores: ['8.5', '8.0', '7.5', '9.0'], note: 'hiểu chắc dạng toán phân số, làm bài cẩn thận, cần trình bày rõ các bước hơn' },
-          { name: 'Trần Ngọc Diệp', attendance: '8/8', scores: ['9.0', '9.0', '8.5', '8.5'], note: 'tư duy nhanh, tự giải được bài nâng cao, đôi khi đọc lướt đề hơi vội' },
-          { name: 'Lê Minh Triết', attendance: '7/8', scores: ['7.5', '7.0', '8.0', '7.5'], note: 'nắm công thức cơ bản tốt, gặp bài toán lời văn còn hơi lúng túng bước tóm tắt' },
-          { name: 'Phạm Khánh An', attendance: '8/8', scores: ['8.0', '8.5', '9.0', '9.0'], note: 'chữ viết đẹp, làm đủ bài tập về nhà, chủ động hỏi khi chưa hiểu bài' },
-          { name: 'Đỗ Hoàng Bách', attendance: '6/8', scores: ['7.5', '7.5', '7.0', '7.5'], note: 'tiếp thu nhanh nhưng hơi mất tập trung cuối buổi, đang rèn chia nhỏ mục tiêu' },
-        ]
-      },
-      art: {
-        center: 'XƯỞNG MỸ THUẬT SÁNG TẠO SẮC MÀU',
-        className: 'Mỹ Thuật Thiếu Nhi K3',
-        nextCourse: 'Màu Nước & Bố Cục Nâng Cao',
-        shortCols: ['Bố cục', 'Màu sắc', 'Nét vẽ', 'Sáng tạo'],
-        sample: () => [
-          { name: 'Nguyễn Bảo Trâm', attendance: '8/8', scores: ['8.5', '9.5', '8.0', '9.0'], note: 'cảm thụ màu sắc tinh tế, phối gam màu ấm sinh động, cần đi nét dứt khoát hơn' },
-          { name: 'Trần Nhật Minh', attendance: '7/8', scores: ['9.0', '8.0', '8.5', '9.5'], note: 'ý tưởng vẽ nhân vật và bối cảnh phong phú, hơi vội ở bước tô nền cuối giờ' },
-          { name: 'Lê Thảo Nhi', attendance: '8/8', scores: ['8.0', '8.5', '9.0', '8.0'], note: 'đi nét chì và viền đều tay, kiên nhẫn hoàn thiện các chi tiết nhỏ' },
-          { name: 'Phạm Gia Khánh', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.5'], note: 'thích vẽ động vật và xe cộ, cần canh tỷ lệ mảng chính phụ cân đối hơn' },
-          { name: 'Võ Ngọc Hân', attendance: '8/8', scores: ['9.0', '9.0', '8.5', '9.0'], note: 'hoàn thành tranh đúng tiến độ, biết lắng nghe góp ý và chỉnh ánh sáng tốt' },
-        ]
-      },
-      music: {
-        center: 'TRUNG TÂM ÂM NHẠC GIAI ĐIỆU XANH',
-        className: 'Piano Cơ Bản K2',
-        nextCourse: 'Piano Đệm Hát & Biểu Diễn L2',
-        shortCols: ['Kỹ thuật', 'Cảm âm', 'Tập trung', 'Biểu cảm'],
-        sample: () => [
-          { name: 'Lê Quỳnh Chi', attendance: '8/8', scores: ['8.5', '9.0', '8.5', '9.0'], note: 'giữ nhịp vững, chuyển hợp âm mượt, cần giữ cổ tay thả lỏng hơn ở đoạn nhanh' },
-          { name: 'Nguyễn Anh Khoa', attendance: '7/8', scores: ['8.0', '8.5', '7.5', '8.0'], note: 'nhớ giai điệu rất nhanh, hay tự đàn thêm đoạn mới, cần luyện đều chạy ngón' },
-          { name: 'Trần Bảo Châu', attendance: '8/8', scores: ['9.0', '8.5', '9.0', '8.5'], note: 'đọc bản nhạc tốt, tư thế ngồi chuẩn, biểu cảm nhẹ nhàng tinh tế' },
-          { name: 'Phạm Đức Anh', attendance: '6/8', scores: ['7.5', '8.0', '7.5', '8.0'], note: 'nhạy cảm âm, vắng 2 buổi nên cần ôn lại phần ghép hai tay cho đều nhịp' },
-          { name: 'Đặng Minh Anh', attendance: '8/8', scores: ['8.5', '9.0', '8.5', '9.5'], note: 'rất tự tin khi biểu diễn trước lớp, truyền tải cảm xúc bài hát cuốn hút' },
-        ]
-      }
-    };
+    const savedFields = ['center_name', 'primary_color', 'class_name', 'teacher_name', 'next_course_name'];
 
-    const ALL_DEFAULT_CENTERS = Object.values(DOMAIN_CONFIG).map(c => c.center).concat(['TRUNG TÂM ANH NGỮ SMART KIDS']);
-    const ALL_DEFAULT_CLASSES = Object.values(DOMAIN_CONFIG).map(c => c.className).concat(['Flyers Giao Tiếp K4']);
-    const ALL_DEFAULT_NEXT = Object.values(DOMAIN_CONFIG).map(c => c.nextCourse).concat(['KET Nâng Cao L1']);
+    function getEditToken(jobId) { return jobId ? (localStorage.getItem(`tbc_token_${jobId}`) || '') : ''; }
+    function setEditToken(jobId, token) { if (jobId && token) localStorage.setItem(`tbc_token_${jobId}`, token); }
+    function getEditHeaders(jobId) { const t = getEditToken(jobId); return t ? { 'X-Edit-Token': t } : {}; }
 
-    const savedFields = ['center_name', 'primary_color', 'class_name', 'period', 'teacher_name', 'next_course_name', 'early_bird_note'];
-
-    // --- PHÁT HIỆN CHIA SẺ MOBILE & QUẢN LÝ TRẠNG THÁI ĐÃ GỬI ---
     function isMobileShareSupported() {
       const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       return isMobile && typeof navigator.share === 'function' && typeof navigator.canShare === 'function';
@@ -953,18 +804,11 @@
 
     function getSentMap(jobId) {
       if (!jobId) return {};
-      try {
-        return JSON.parse(localStorage.getItem(`tbc_sent_${jobId}`) || '{}') || {};
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(`tbc_sent_${jobId}`) || '{}') || {}; } catch (e) { return {}; }
     }
-
     function saveSentMap(jobId, map) {
       if (!jobId) return;
-      try {
-        localStorage.setItem(`tbc_sent_${jobId}`, JSON.stringify(map));
-      } catch (e) {}
+      try { localStorage.setItem(`tbc_sent_${jobId}`, JSON.stringify(map)); } catch (e) {}
     }
 
     function updateSentProgressBadge() {
@@ -975,7 +819,6 @@
       const totalReady = unlocked.length;
       const el = document.getElementById('sentProgressBadge');
       if (!el) return;
-
       if (totalReady > 0 && sentCount === totalReady) {
         el.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
         el.textContent = `✓ Đã gửi đủ ${sentCount}/${totalReady} phụ huynh`;
@@ -985,57 +828,108 @@
       }
     }
 
-    function markSentStatus(studentId, sentVal) {
-      if (!currentJob) return;
-      const map = getSentMap(currentJob.job_id);
-      if (sentVal) map[studentId] = true;
-      else delete map[studentId];
-      saveSentMap(currentJob.job_id, map);
-      renderResults(false, false);
-    }
-
     function toggleSentStatus(event, studentId) {
       event.stopPropagation();
       if (!currentJob) return;
       const map = getSentMap(currentJob.job_id);
       const nextVal = !map[studentId];
-      markSentStatus(studentId, nextVal);
+      if (nextVal) map[studentId] = true; else delete map[studentId];
+      saveSentMap(currentJob.job_id, map);
+      renderResults(false, false);
       const st = currentJob.students.find(s => s.id === studentId);
-      if (nextVal && st) {
-        showToast(`✓ Đã đánh dấu gửi Zalo cho phụ huynh bé ${st.name}`);
+      if (nextVal && st) showToast(`✓ Đã đánh dấu gửi cho phụ huynh bé ${st.name}`);
+    }
+
+    function saveDraftStudents() { try { localStorage.setItem('tbc_draft_students', JSON.stringify(studentsData)); } catch (e) {} }
+    function loadDraftStudents() {
+      try {
+        const raw = localStorage.getItem('tbc_draft_students');
+        if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) studentsData = parsed; }
+      } catch (e) {}
+    }
+
+    function pushUndoSnapshot() {
+      undoSnapshot = JSON.parse(JSON.stringify(studentsData));
+      document.getElementById('undoTableBtn').classList.remove('hidden');
+    }
+    function undoTableChange() {
+      if (!undoSnapshot) return;
+      studentsData = undoSnapshot;
+      undoSnapshot = null;
+      document.getElementById('undoTableBtn').classList.add('hidden');
+      saveDraftStudents();
+      renderStudentTable();
+      showToast('↩ Đã hoàn tác lại danh sách bảng!');
+    }
+
+    // --- QUẢN LÝ 10 NHÓM LĨNH VỰC NEX EDU ---
+    function initDomainDropdowns() {
+      const groupSel = document.getElementById('domain_group');
+      groupSel.innerHTML = NEX_DOMAINS.map(g => `<option value="${g.id}">${escapeHtml(g.label)}</option>`).join('');
+
+      let savedGroup = localStorage.getItem('tbc_domain_group') || 'tutoring';
+      if (!NEX_DOMAINS.some(g => g.id === savedGroup)) savedGroup = 'tutoring';
+      groupSel.value = savedGroup;
+
+      populateSubFields(savedGroup, localStorage.getItem('tbc_sub_field'));
+    }
+
+    function populateSubFields(groupId, preferSub) {
+      const group = NEX_DOMAINS.find(g => g.id === groupId) || NEX_DOMAINS[2];
+      const subSel = document.getElementById('sub_field');
+      subSel.innerHTML = group.items.map(item => `<option value="${escapeAttr(item)}">${escapeHtml(item)}</option>`).join('');
+      if (preferSub && group.items.includes(preferSub)) {
+        subSel.value = preferSub;
       }
+      updateSampleExcelLink();
+      renderTableHeader();
+    }
+
+    function getActiveDomainGroup() {
+      const id = document.getElementById('domain_group').value;
+      return NEX_DOMAINS.find(g => g.id === id) || NEX_DOMAINS[2];
+    }
+
+    function getActiveShortCols() {
+      const grp = getActiveDomainGroup();
+      const sub = document.getElementById('sub_field').value || '';
+      if (grp.id === 'tutoring' && sub.includes('STEM')) return ['Logic', 'Lắp ráp', 'GQVĐ', 'Thuyết trình'];
+      return grp.shortCols;
+    }
+
+    function handleDomainGroupChange() {
+      const id = document.getElementById('domain_group').value;
+      localStorage.setItem('tbc_domain_group', id);
+      populateSubFields(id, '');
+      localStorage.setItem('tbc_sub_field', document.getElementById('sub_field').value);
+    }
+
+    function handleSubFieldChange() {
+      localStorage.setItem('tbc_sub_field', document.getElementById('sub_field').value);
+      updateSampleExcelLink();
+      renderTableHeader();
+    }
+
+    function updateSampleExcelLink() {
+      const grp = getActiveDomainGroup();
+      const sub = document.getElementById('sub_field').value || '';
+      const q = grp.id === 'language' ? `&sub_language=${encodeURIComponent(sub.split(' (')[0])}` : '';
+      document.getElementById('inlineSampleExcelLink').href = `/api/sample-excel?domain=${grp.sampleKey}${q}`;
     }
 
     // --- INIT ---
     window.addEventListener('DOMContentLoaded', async () => {
+      initDomainDropdowns();
       savedFields.forEach(id => {
         const val = localStorage.getItem('tbc_' + id);
         if (val !== null) document.getElementById(id).value = val;
       });
 
-      let savedDomain = localStorage.getItem('tbc_domain');
-      if (savedDomain === 'english') savedDomain = 'language';
-      if (savedDomain && DOMAIN_CONFIG[savedDomain]) {
-        const radio = document.querySelector(`input[name="domain"][value="${savedDomain}"]`);
-        if (radio) radio.checked = true;
-      }
-
-      const savedSubLang = localStorage.getItem('tbc_sub_language');
-      if (savedSubLang) document.getElementById('sub_language').value = savedSubLang;
-
       const savedReportType = localStorage.getItem('tbc_report_type') || 'monthly';
-      document.getElementById('report_type').value = savedReportType;
-      updatePeriodPresetButtons(savedReportType);
+      selectPeriodType(savedReportType);
 
-      const renewalSaved = localStorage.getItem('tbc_renewal_enabled');
-      if (renewalSaved === 'true') {
-        document.getElementById('renewalToggle').checked = true;
-        document.getElementById('renewalFieldsWrap').classList.remove('hidden');
-      }
-
-      toggleSubLanguageBox(getActiveDomain());
-      updateSampleExcelLink();
       syncColorUI(document.getElementById('primary_color').value);
+      loadDraftStudents();
       renderTableHeader();
       renderStudentTable();
 
@@ -1043,7 +937,7 @@
       const jobId = params.get('job');
       if (jobId) {
         try {
-          const res = await fetch(`/api/jobs/${jobId}`);
+          const res = await fetch(`/api/jobs/${jobId}`, { headers: getEditHeaders(jobId) });
           if (res.ok) {
             currentJob = await res.json();
             renderResults(false, true);
@@ -1054,20 +948,44 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeZoom();
-        closeShowcaseModal();
-        closeEditModal();
-        closePaymentModal();
-      }
+      if (e.key === 'Escape') { closeZoom(); closeShowcaseModal(); closeEditModal(); closePaymentModal(); closePolicyModal(); }
     });
 
-    // --- SHOWCASE GALLERY MODAL ---
+    function openPolicyModal(type) {
+      const titleEl = document.getElementById('policyTitle');
+      const bodyEl = document.getElementById('policyBody');
+      if (type === 'privacy') {
+        titleEl.textContent = 'Chính sách bảo mật dữ liệu học viên';
+        bodyEl.innerHTML = `
+          <p><strong>1. Mục đích xử lý:</strong> Dữ liệu tên, chuyên cần và điểm số học viên chỉ được dùng để tạo thẻ báo cáo tiến độ theo yêu cầu của giáo viên/trung tâm.</p>
+          <p><strong>2. Thời hạn lưu trữ:</strong> Dữ liệu lớp học tự động hết hạn và bị khóa truy cập sau <strong>7 ngày</strong>. Bạn có thể bấm <strong>Xóa dữ liệu</strong> ngay sau khi tải xong.</p>
+          <p><strong>3. Phân quyền:</strong> Chỉ trình duyệt tạo lớp (có mã xác thực phiên) mới có quyền chỉnh sửa hoặc xóa dữ liệu.</p>
+          <p><strong>4. Dữ liệu trẻ em:</strong> Trung tâm/giáo viên chịu trách nhiệm đảm bảo đã có sự đồng ý của phụ huynh khi lập và gửi báo cáo học tập.</p>`;
+      } else if (type === 'refund') {
+        titleEl.textContent = 'Điều khoản thanh toán & hoàn tiền';
+        bodyEl.innerHTML = `
+          <p><strong>1. Minh bạch trước khi trả tiền:</strong> Xem trước miễn phí 3 học viên đầu tiên và 6 mẫu thẻ theo ngành trước khi thanh toán.</p>
+          <p><strong>2. Giá mở khóa lẻ:</strong> 99.000đ/lớp (tối đa 35 học viên). Nếu báo cáo từ 2 lớp/tháng, gói Lớp nhỏ của Nex Edu (1.990.000đ/năm cho 50 học sinh) sẽ tiết kiệm hơn.</p>
+          <p><strong>3. Hoàn tiền 100%:</strong> Hoàn lại 100% nếu đã chuyển khoản đúng nội dung nhưng hệ thống gặp sự cố kỹ thuật không xuất được bộ ảnh trong vòng 1 giờ.</p>`;
+      } else {
+        titleEl.textContent = 'Liên hệ hỗ trợ TheBaoCao';
+        bodyEl.innerHTML = `
+          <p><strong>Đơn vị vận hành:</strong> Nex Ecosystem (Đà Nẵng, Việt Nam)</p>
+          <p><strong>Website:</strong> <a href="https://nex.edu.vn" target="_blank" class="text-teal-700 font-bold hover:underline">nex.edu.vn</a> · <a href="https://nexecosystem.com" target="_blank" class="text-teal-700 font-bold hover:underline">nexecosystem.com</a></p>
+          <p><strong>Email hỗ trợ:</strong> <a href="mailto:support@nexecosystem.com" class="text-teal-700 font-bold hover:underline">support@nexecosystem.com</a></p>`;
+      }
+      document.getElementById('policyModal').classList.remove('hidden');
+      document.getElementById('policyModal').classList.add('flex');
+    }
+    function closePolicyModal() {
+      document.getElementById('policyModal').classList.add('hidden');
+      document.getElementById('policyModal').classList.remove('flex');
+    }
+
     async function openShowcaseModal(preferKey) {
       const modal = document.getElementById('showcaseModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-
       if (showcaseList.length === 0) {
         try {
           const res = await fetch('/api/showcase');
@@ -1078,307 +996,211 @@
           return;
         }
       }
-
-      const currentDomain = getActiveDomain();
-      const targetKey = preferKey || (showcaseList.some(x => x.key === currentDomain) ? currentDomain : showcaseList[0].key);
+      const grp = getActiveDomainGroup();
+      const targetKey = preferKey || (showcaseList.some(x => x.key === grp.sampleKey) ? grp.sampleKey : showcaseList[0].key);
       selectShowcaseTab(targetKey);
     }
-
     function closeShowcaseModal() {
-      const modal = document.getElementById('showcaseModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('showcaseModal').classList.add('hidden');
+      document.getElementById('showcaseModal').classList.remove('flex');
     }
-
     function selectShowcaseTab(key) {
       activeShowcaseKey = key;
       const item = showcaseList.find(x => x.key === key) || showcaseList[0];
       if (!item) return;
-
       document.getElementById('showcaseTabs').innerHTML = showcaseList.map(x => {
         const isActive = x.key === item.key;
-        return `
-          <button type="button" onclick="selectShowcaseTab('${x.key}')"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
-              isActive
-                ? 'bg-teal-700 text-white border-teal-700 shadow-xs'
-                : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400 hover:text-teal-800'
-            }">
-            ${escapeHtml(x.tab_label)}
-          </button>`;
+        return `<button type="button" onclick="selectShowcaseTab('${x.key}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${isActive ? 'bg-teal-700 text-white border-teal-700 shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-teal-400 hover:text-teal-800'}">${escapeHtml(x.tab_label)}</button>`;
       }).join('');
-
       document.getElementById('showcasePeriodBadge').textContent = `${item.period} · ${item.class_name}`;
       document.getElementById('showcaseStudentName').textContent = `${item.student_name} — ${item.badge_title}`;
       document.getElementById('showcaseMeta').textContent = `${item.center_name} · GV: ${item.teacher_name}`;
       document.getElementById('showcaseTagline').textContent = item.tagline;
       document.getElementById('showcaseZaloText').textContent = item.zalo_message;
-
       const img = document.getElementById('showcaseImg');
       const skel = document.getElementById('showcaseImgSkeleton');
       img.classList.add('hidden');
       skel.classList.remove('hidden');
-
-      img.onload = () => {
-        skel.classList.add('hidden');
-        img.classList.remove('hidden');
-      };
+      img.onload = () => { skel.classList.add('hidden'); img.classList.remove('hidden'); };
       img.src = item.image_url;
     }
-
     function applyShowcaseToForm() {
       const item = showcaseList.find(x => x.key === activeShowcaseKey);
       closeShowcaseModal();
       if (item) {
-        const radio = document.querySelector(`input[name="domain"][value="${item.domain}"]`);
-        if (radio) {
-          radio.checked = true;
-          handleDomainChange(item.domain);
+        const targetGroup = item.domain === 'stem' ? 'tutoring' : item.domain;
+        if (NEX_DOMAINS.some(g => g.id === targetGroup)) {
+          document.getElementById('domain_group').value = targetGroup;
+          populateSubFields(targetGroup, item.domain === 'stem' ? 'Giáo dục STEM (STEM)' : '');
         }
-        if (item.domain === 'language' && item.sub_language) {
-          document.getElementById('sub_language').value = item.sub_language;
-          handleSubLanguageChange();
-        }
-        if (item.report_type) {
-          selectPeriodType(item.report_type);
-        }
+        if (item.report_type) selectPeriodType(item.report_type);
       }
       if (studentsData.length === 0) addEmptyRow();
       document.getElementById('reportForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
       showToast('✅ Đã chọn sẵn lĩnh vực — Hãy nhập danh sách lớp của bạn!');
     }
 
-    function getActiveDomain() {
-      return document.querySelector('input[name="domain"]:checked')?.value || 'stem';
-    }
-
-    function getActiveSubLanguage() {
-      return getActiveDomain() === 'language' ? document.getElementById('sub_language').value : '';
-    }
-
-    function toggleSubLanguageBox(domain) {
-      document.getElementById('sub_language_wrap').classList.toggle('hidden', domain !== 'language');
-    }
-
-    function updateSampleExcelLink() {
-      const domain = getActiveDomain();
-      const sub = getActiveSubLanguage();
-      const q = sub ? `&sub_language=${encodeURIComponent(sub)}` : '';
-      document.getElementById('inlineSampleExcelLink').href = `/api/sample-excel?domain=${domain}${q}`;
-    }
-
-    function handleDomainChange(domain) {
-      localStorage.setItem('tbc_domain', domain);
-      toggleSubLanguageBox(domain);
-      updateSampleExcelLink();
-      renderTableHeader();
-
-      const cfg = DOMAIN_CONFIG[domain];
-      const centerEl = document.getElementById('center_name');
-      const classEl = document.getElementById('class_name');
-      const nextEl = document.getElementById('next_course_name');
-
-      if (ALL_DEFAULT_CENTERS.includes(centerEl.value.trim()) || centerEl.value.includes('SMART KIDS')) {
-        centerEl.value = domain === 'language' ? `TRUNG TÂM ${getActiveSubLanguage().toUpperCase()} SMART KIDS` : cfg.center;
-      }
-      if (ALL_DEFAULT_CLASSES.includes(classEl.value.trim()) || /Giao Tiếp K4/i.test(classEl.value.trim())) {
-        classEl.value = domain === 'language' ? `${getActiveSubLanguage()} Giao Tiếp K4` : cfg.className;
-      }
-      if (ALL_DEFAULT_NEXT.includes(nextEl.value.trim())) {
-        nextEl.value = cfg.nextCourse;
-      }
-    }
-
-    function handleSubLanguageChange() {
-      const lang = document.getElementById('sub_language').value;
-      localStorage.setItem('tbc_sub_language', lang);
-      updateSampleExcelLink();
-
-      const centerEl = document.getElementById('center_name');
-      const classEl = document.getElementById('class_name');
-      if (centerEl.value.includes('SMART KIDS')) {
-        centerEl.value = `TRUNG TÂM ${lang.toUpperCase()} SMART KIDS`;
-      }
-      if (classEl.value.includes('Giao Tiếp') || classEl.value.includes('Flyers')) {
-        classEl.value = `${lang} Giao Tiếp K4`;
-      }
-    }
-
-    // --- KỲ BÁO CÁO ---
     function getDefaultAttendanceForType(type) {
       if (type === 'trial' || type === 'daily') return '1/1';
       if (type === 'weekly') return '2/2';
       return '8/8';
     }
-
     function selectPeriodType(type) {
       document.getElementById('report_type').value = type;
       localStorage.setItem('tbc_report_type', type);
-      updatePeriodPresetButtons(type);
-
+      document.querySelectorAll('.period-preset-btn').forEach(btn => {
+        const isActive = btn.dataset.type === type;
+        btn.className = isActive
+          ? 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-teal-600 bg-teal-50 text-teal-800 transition'
+          : 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-500 hover:text-slate-800 hover:border-slate-300 transition';
+      });
       const now = new Date();
       const dd = String(now.getDate()).padStart(2, '0');
       const mm = String(now.getMonth() + 1).padStart(2, '0');
       const yyyy = now.getFullYear();
       const weekOfMonth = Math.min(5, Math.ceil(now.getDate() / 7));
-
       const periodEl = document.getElementById('period');
       if (type === 'trial') periodEl.value = `Buổi học thử (${dd}/${mm}/${yyyy})`;
       else if (type === 'daily') periodEl.value = `Ngày ${dd}/${mm}/${yyyy}`;
       else if (type === 'weekly') periodEl.value = `Tuần ${weekOfMonth} · Tháng ${mm}/${yyyy}`;
       else periodEl.value = `Tháng ${mm}/${yyyy}`;
     }
-
-    function updatePeriodPresetButtons(activeType) {
-      document.querySelectorAll('.period-preset-btn').forEach(btn => {
-        const isActive = btn.dataset.type === activeType;
-        btn.className = isActive
-          ? 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-bold border border-teal-600 bg-teal-50 text-teal-800 transition'
-          : 'period-preset-btn px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-200 bg-white text-slate-500 hover:text-slate-800 hover:border-slate-300 transition';
-      });
-    }
-
     function toggleRenewalFields() {
-      const checked = document.getElementById('renewalToggle').checked;
-      document.getElementById('renewalFieldsWrap').classList.toggle('hidden', !checked);
-      localStorage.setItem('tbc_renewal_enabled', checked ? 'true' : 'false');
+      document.getElementById('renewalFieldsWrap').classList.toggle('hidden', !document.getElementById('renewalToggle').checked);
     }
 
-    // --- BẢNG DỮ LIỆU MINI-SPREADSHEET ---
+    function isScoreValid(val) {
+      const s = String(val ?? '').trim();
+      if (s === '') return false;
+      const num = Number(s.replace(',', '.'));
+      return !Number.isNaN(num) && Number.isFinite(num) && num >= 0 && num <= 10;
+    }
+
+    function validateAllStudents() {
+      const validRows = getValidStudents();
+      const cols = getActiveShortCols();
+      const errors = [];
+      validRows.forEach((st, idx) => {
+        if (!String(st.attendance || '').trim()) errors.push({ idx, msg: `Học viên "${st.name}" thiếu chuyên cần.` });
+        st.scores.forEach((sc, si) => {
+          if (!isScoreValid(sc)) errors.push({ idx, msg: `Học viên "${st.name}" sai hoặc thiếu điểm cột "${cols[si]}" (chỉ nhập 0–10).` });
+        });
+      });
+      return errors;
+    }
+
     function renderTableHeader() {
-      const domain = getActiveDomain();
-      const cols = DOMAIN_CONFIG[domain].shortCols;
+      const cols = getActiveShortCols();
       document.getElementById('studentTableHead').innerHTML = `
         <th class="py-2.5 pl-3 pr-1 w-8 text-center text-slate-400">#</th>
         <th class="py-2.5 px-2 min-w-[135px]">Tên học viên</th>
-        <th class="py-2.5 px-1.5 w-[62px] text-center" title="Chuyên cần">C.Cần</th>
+        <th class="py-2.5 px-1.5 w-[62px] text-center">C.Cần</th>
         <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[0]}</th>
         <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[1]}</th>
         <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[2]}</th>
         <th class="py-2.5 px-1 w-[58px] text-center text-teal-800">${cols[3]}</th>
         <th class="py-2.5 px-2 min-w-[175px]">Ghi chú nhanh</th>
-        <th class="py-2.5 pr-2 w-8"></th>
-      `;
+        <th class="py-2.5 pr-2 w-8"></th>`;
     }
 
     function renderStudentTable() {
       const tbody = document.getElementById('studentTableBody');
       const empty = document.getElementById('emptyTableState');
-
       if (studentsData.length === 0) {
         tbody.innerHTML = '';
         empty.classList.remove('hidden');
         updateLiveParserBar();
         return;
       }
-
       empty.classList.add('hidden');
-      tbody.innerHTML = studentsData.map((st, idx) => `
+      tbody.innerHTML = studentsData.map((st, idx) => {
+        const hasName = Boolean((st.name || '').trim());
+        const attErr = hasName && !String(st.attendance || '').trim();
+        return `
         <tr class="hover:bg-slate-50/70 transition group">
           <td class="py-1.5 pl-3 pr-1 text-center text-[11px] font-mono text-slate-400">${idx + 1}</td>
-          <td class="py-1 px-1">
-            <input type="text" value="${escapeAttr(st.name)}" placeholder="Họ tên bé..."
-              oninput="updateCell(${idx}, 'name', this.value)" onpaste="handleTablePaste(event, ${idx})"
-              class="tbl-input font-semibold" />
-          </td>
-          <td class="py-1 px-1">
-            <input type="text" value="${escapeAttr(st.attendance)}" placeholder="8/8"
-              oninput="updateCell(${idx}, 'attendance', this.value)" onpaste="handleTablePaste(event, ${idx})"
-              class="tbl-input text-center font-mono text-slate-600" />
-          </td>
-          ${[0, 1, 2, 3].map(si => `
-            <td class="py-1 px-0.5">
-              <input type="text" inputmode="decimal" value="${escapeAttr(st.scores[si])}" placeholder="8.5"
-                oninput="updateScoreCell(${idx}, ${si}, this.value)" onpaste="handleTablePaste(event, ${idx})"
-                class="tbl-input text-center font-bold text-teal-800" />
-            </td>
-          `).join('')}
-          <td class="py-1 px-1">
-            <input type="text" value="${escapeAttr(st.note)}" placeholder="Điểm mạnh / cần kèm thêm..."
-              oninput="updateCell(${idx}, 'note', this.value)" onpaste="handleTablePaste(event, ${idx})"
-              class="tbl-input text-slate-700" />
-          </td>
-          <td class="py-1 pr-2 text-center">
-            <button type="button" onclick="removeRow(${idx})" title="Xóa dòng"
-              class="w-6 h-6 rounded-md text-slate-300 hover:text-rose-600 hover:bg-rose-50 font-bold text-sm transition">×</button>
-          </td>
-        </tr>
-      `).join('');
-
+          <td class="py-1 px-1"><input type="text" value="${escapeAttr(st.name)}" placeholder="Họ tên..." oninput="updateCell(${idx}, 'name', this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input font-semibold" /></td>
+          <td class="py-1 px-1"><input type="text" value="${escapeAttr(st.attendance)}" placeholder="8/8" oninput="updateCell(${idx}, 'attendance', this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-center font-mono text-slate-600 ${attErr ? 'tbl-input-err' : ''}" /></td>
+          ${[0, 1, 2, 3].map(si => {
+            const scErr = hasName && !isScoreValid(st.scores[si]);
+            return `<td class="py-1 px-0.5"><input type="text" inputmode="decimal" value="${escapeAttr(st.scores[si])}" placeholder="0-10" oninput="updateScoreCell(${idx}, ${si}, this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-center font-bold text-teal-800 ${scErr ? 'tbl-input-err' : ''}" /></td>`;
+          }).join('')}
+          <td class="py-1 px-1"><input type="text" value="${escapeAttr(st.note)}" placeholder="Điểm mạnh / cần kèm thêm..." oninput="updateCell(${idx}, 'note', this.value, this)" onpaste="handleTablePaste(event, ${idx})" class="tbl-input text-slate-700" /></td>
+          <td class="py-1 pr-2 text-center"><button type="button" onclick="removeRow(${idx})" title="Xóa dòng" class="w-6 h-6 rounded-md text-slate-300 hover:text-rose-600 hover:bg-rose-50 font-bold text-sm transition">×</button></td>
+        </tr>`;
+      }).join('');
       updateLiveParserBar();
     }
 
-    function updateCell(idx, field, value) {
+    function updateCell(idx, field, value, el) {
       if (!studentsData[idx]) return;
       studentsData[idx][field] = value;
+      if (field === 'attendance' && el) el.classList.toggle('tbl-input-err', Boolean((studentsData[idx].name || '').trim()) && !String(value || '').trim());
+      saveDraftStudents();
       updateLiveParserBar();
     }
-
-    function updateScoreCell(idx, scoreIdx, value) {
+    function updateScoreCell(idx, scoreIdx, value, el) {
       if (!studentsData[idx]) return;
       studentsData[idx].scores[scoreIdx] = value;
+      if (el) el.classList.toggle('tbl-input-err', Boolean((studentsData[idx].name || '').trim()) && !isScoreValid(value));
+      saveDraftStudents();
+      updateLiveParserBar();
     }
-
     function addEmptyRow() {
-      if (studentsData.length >= 35) {
-        showToast('⚠️ Tối đa 35 học sinh mỗi lớp.', true);
-        return;
-      }
-      const att = getDefaultAttendanceForType(document.getElementById('report_type').value);
-      studentsData.push({ name: '', attendance: att, scores: ['8.0', '8.0', '8.0', '8.0'], note: '' });
+      studentsData.push({ name: '', attendance: getDefaultAttendanceForType(document.getElementById('report_type').value), scores: ['', '', '', ''], note: '' });
+      saveDraftStudents();
       renderStudentTable();
       const inputs = document.querySelectorAll('#studentTableBody tr:last-child input');
       if (inputs.length > 0) inputs[0].focus();
     }
-
-    function removeRow(idx) {
-      studentsData.splice(idx, 1);
-      renderStudentTable();
-    }
-
+    function removeRow(idx) { pushUndoSnapshot(); studentsData.splice(idx, 1); saveDraftStudents(); renderStudentTable(); }
     function clearStudentTable() {
-      studentsData = [];
-      renderStudentTable();
+      if (studentsData.length === 0) return;
+      pushUndoSnapshot(); studentsData = []; saveDraftStudents(); renderStudentTable();
+      showToast('Đã xóa bảng — bấm "↩ Hoàn tác" nếu bạn muốn khôi phục.');
     }
 
     function parseBulkRows(rawText) {
       const lines = (rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      const defaultAtt = getDefaultAttendanceForType(document.getElementById('report_type').value);
+      if (lines.length === 0) return { rows: [], strippedStt: false };
+      const splitRows = lines.map(l => l.includes('\t') ? l.split('\t') : l.split('|'));
+      let hasStt = false;
+      let startIdx = 0;
+      const first = splitRows[0];
+      const f0 = (first[0] || '').trim().toLowerCase();
+      if (['stt', '#', 'no', 'no.', 'tt', 'số tt', 'so tt'].includes(f0)) { hasStt = true; startIdx = 1; }
+      else if (/^(tên|họ\s*tên|học\s*sinh|học\s*viên|name)/i.test(f0)) { startIdx = 1; }
+      else if (first.length >= 8 && /^\d+$/.test((first[0] || '').trim()) && !/^\d+$/.test((first[1] || '').trim())) { hasStt = true; }
 
-      for (let i = 0; i < lines.length; i++) {
-        const cols = lines[i].includes('\t') ? lines[i].split('\t') : lines[i].split('|');
+      const parsed = [];
+      for (let i = startIdx; i < splitRows.length; i++) {
+        const cols = hasStt ? splitRows[i].slice(1) : splitRows[i];
         if (cols.length < 2) continue;
         const name = (cols[0] || '').trim();
         if (!name) continue;
-        if (i === 0 && /^(tên|họ\s*tên|học\s*sinh|học\s*viên|student|stt)/i.test(name)) continue;
         parsed.push({
           name,
-          attendance: (cols[1] || '').trim() || defaultAtt,
-          scores: [
-            (cols[2] || '8.0').trim(),
-            (cols[3] || '8.0').trim(),
-            (cols[4] || '8.0').trim(),
-            (cols[5] || '8.0').trim(),
-          ],
+          attendance: (cols[1] || '').trim(),
+          scores: [(cols[2] ?? '').trim(), (cols[3] ?? '').trim(), (cols[4] ?? '').trim(), (cols[5] ?? '').trim()],
           note: (cols[6] || '').trim(),
         });
       }
-      return parsed;
+      return { rows: parsed, strippedStt: hasStt };
     }
 
     function handleTablePaste(event, rowIdx) {
       const pasted = (event.clipboardData || window.clipboardData).getData('text');
       if (!pasted || (!pasted.includes('\t') && !pasted.includes('\n'))) return;
-      const rows = parseBulkRows(pasted);
+      const { rows, strippedStt } = parseBulkRows(pasted);
       if (rows.length > 0) {
         event.preventDefault();
+        pushUndoSnapshot();
         const isCurrentEmpty = studentsData[rowIdx] && !studentsData[rowIdx].name.trim();
         if (isCurrentEmpty) studentsData.splice(rowIdx, 1, ...rows);
         else studentsData = studentsData.concat(rows);
-        studentsData = studentsData.slice(0, 35);
+        saveDraftStudents();
         renderStudentTable();
-        showToast(`✅ Đã dán ${rows.length} học viên vào bảng!`);
+        showToast(`✅ Đã dán ${rows.length} học viên${strippedStt ? ' (đã tự bỏ cột STT)' : ''}!`);
       }
     }
 
@@ -1388,107 +1210,84 @@
       el.classList.toggle('hidden', !shouldShow);
       if (shouldShow) document.getElementById('quickPasteInput').focus();
     }
-
     function applyQuickPaste() {
-      const txt = document.getElementById('quickPasteInput').value;
-      const rows = parseBulkRows(txt);
-      if (rows.length === 0) {
-        showToast('⚠️ Không nhận diện được dòng học sinh nào (hãy copy đủ cột từ Sheets/Excel).', true);
-        return;
-      }
-      studentsData = rows.slice(0, 35);
+      const { rows, strippedStt } = parseBulkRows(document.getElementById('quickPasteInput').value);
+      if (rows.length === 0) { showToast('⚠️ Không nhận diện được dòng học sinh nào.', true); return; }
+      pushUndoSnapshot();
+      studentsData = rows;
       document.getElementById('quickPasteInput').value = '';
       toggleQuickPasteDrawer(false);
+      saveDraftStudents();
       renderStudentTable();
-      showToast(`✅ Đã nạp ${studentsData.length} học viên vào bảng!`);
+      showToast(`✅ Đã nạp ${rows.length} học viên${strippedStt ? ' (tự bỏ cột STT)' : ''}!`);
     }
 
-    function getValidStudents() {
-      return studentsData.filter(s => (s.name || '').trim().length > 0);
-    }
+    function getValidStudents() { return studentsData.filter(s => (s.name || '').trim().length > 0); }
 
     function updateLiveParserBar() {
       const bar = document.getElementById('liveParserBar');
       const valid = getValidStudents();
-      if (studentsData.length === 0) {
-        bar.classList.add('hidden');
-        return;
-      }
+      if (studentsData.length === 0) { bar.classList.add('hidden'); return; }
       bar.classList.remove('hidden');
       if (valid.length === 0) {
         bar.className = 'rounded-xl px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 border bg-amber-50 border-amber-200 text-amber-800 shrink-0';
-        bar.innerHTML = `<span>⚠️ Vui lòng nhập tên ít nhất 1 học sinh trong bảng.</span>`;
+        bar.innerHTML = `<span>⚠️ Vui lòng nhập tên ít nhất 1 học viên trong bảng.</span>`;
+        return;
+      }
+      if (valid.length > 35) {
+        bar.className = 'rounded-xl px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 border bg-rose-50 border-rose-200 text-rose-700 shrink-0';
+        bar.innerHTML = `<span>⚠️ Đang có ${valid.length} học viên (vượt 35 bé, dư ${valid.length - 35} bé). Vui lòng chia thành 2 lớp.</span>`;
+        return;
+      }
+      const errs = validateAllStudents();
+      if (errs.length > 0) {
+        bar.className = 'rounded-xl px-3.5 py-2 text-xs font-semibold flex items-center justify-between gap-2 border bg-rose-50 border-rose-200 text-rose-700 shrink-0';
+        bar.innerHTML = `<span>⚠️ Có ${errs.length} ô điểm/chuyên cần bị trống hoặc sai (tô đỏ). Vui lòng sửa trước khi tạo thẻ.</span>`;
         return;
       }
       const previewCount = Math.min(3, valid.length);
       const lockedCount = Math.max(0, valid.length - 3);
       bar.className = 'rounded-xl px-3.5 py-2 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 border bg-emerald-50/80 border-emerald-200 text-emerald-900 shrink-0';
       bar.innerHTML = `
-        <span class="flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          Đã có <strong>${valid.length} học viên</strong> sẵn sàng xuất thẻ
-        </span>
-        <span class="text-emerald-700 font-medium">
-          Xem trước ${previewCount} bé miễn phí${lockedCount > 0 ? ` · ${lockedCount} bé mở khóa sau` : ''}
-        </span>`;
+        <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đã có <strong>${valid.length} học viên</strong> hợp lệ</span>
+        <span class="text-emerald-700 font-medium">Xem trước ${previewCount} bé miễn phí${lockedCount > 0 ? ` · Mở khóa trọn lớp 99.000đ` : ''}</span>`;
     }
 
     function serializeTableToTSV() {
-      const defaultAtt = getDefaultAttendanceForType(document.getElementById('report_type').value);
       return getValidStudents().map(st => [
-        st.name.trim(),
-        (st.attendance || defaultAtt).trim(),
-        (st.scores[0] || '8.0').toString().trim(),
-        (st.scores[1] || '8.0').toString().trim(),
-        (st.scores[2] || '8.0').toString().trim(),
-        (st.scores[3] || '8.0').toString().trim(),
+        st.name.trim(), String(st.attendance || '').trim(),
+        String(st.scores[0] ?? '').trim(), String(st.scores[1] ?? '').trim(),
+        String(st.scores[2] ?? '').trim(), String(st.scores[3] ?? '').trim(),
         (st.note || '').replace(/\r?\n|\t/g, ' ').trim(),
       ].join('\t')).join('\n');
     }
 
-    // --- COLOR PICKER ---
-    function setColor(hex) {
-      document.getElementById('primary_color').value = hex;
-      syncColorUI(hex);
-    }
-
+    function setColor(hex) { document.getElementById('primary_color').value = hex; syncColorUI(hex); }
     function syncColorUI(hex) {
       const upper = (hex || '#0F766E').toUpperCase();
       document.getElementById('colorHexLabel').textContent = upper;
       let matchedPreset = false;
-
       document.querySelectorAll('.color-swatch').forEach(btn => {
         const isMatch = btn.dataset.hex.toUpperCase() === upper;
         if (isMatch) {
           matchedPreset = true;
           btn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800', 'scale-105');
           btn.innerHTML = `<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
-        } else {
-          btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'scale-105');
-          btn.innerHTML = '';
-        }
+        } else { btn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'scale-105'); btn.innerHTML = ''; }
       });
-
       const customBtn = document.getElementById('customColorBtn');
       if (!matchedPreset) {
-        customBtn.style.backgroundColor = upper;
-        customBtn.style.borderStyle = 'solid';
-        customBtn.style.borderColor = 'transparent';
+        customBtn.style.backgroundColor = upper; customBtn.style.borderStyle = 'solid'; customBtn.style.borderColor = 'transparent';
         customBtn.classList.add('ring-2', 'ring-offset-2', 'ring-slate-800', 'text-white');
         customBtn.innerHTML = `<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
       } else {
-        customBtn.style.backgroundColor = '';
-        customBtn.style.borderStyle = 'dashed';
-        customBtn.style.borderColor = '';
-        customBtn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'text-white');
-        customBtn.textContent = '+';
+        customBtn.style.backgroundColor = ''; customBtn.style.borderStyle = 'dashed'; customBtn.style.borderColor = '';
+        customBtn.classList.remove('ring-2', 'ring-offset-2', 'ring-slate-800', 'text-white'); customBtn.textContent = '+';
       }
     }
 
-    // --- CUSTOM LOGO & EXCEL UPLOAD ---
     function handleLogoSelect(input) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         document.getElementById('logoThumb').src = e.target.result;
@@ -1499,19 +1298,14 @@
       };
       reader.readAsDataURL(file);
     }
-
     function clearLogo(e) {
       e.stopPropagation();
-      document.getElementById('logo_file').value = '';
-      document.getElementById('logoThumb').src = '';
+      document.getElementById('logo_file').value = ''; document.getElementById('logoThumb').src = '';
       document.getElementById('logoPlaceholder').classList.remove('hidden');
-      document.getElementById('logoPreviewWrap').classList.add('hidden');
-      document.getElementById('logoPreviewWrap').classList.remove('flex');
+      document.getElementById('logoPreviewWrap').classList.add('hidden'); document.getElementById('logoPreviewWrap').classList.remove('flex');
     }
-
     function handleExcelSelect(input) {
-      const file = input.files[0];
-      if (!file) return;
+      const file = input.files[0]; if (!file) return;
       document.getElementById('excelDropTitle').textContent = `✓ Đã chọn: ${file.name}`;
       document.getElementById('excelDropSub').textContent = `${(file.size / 1024).toFixed(1)} KB · Bấm lại để đổi file khác`;
       document.getElementById('excelDropZone').classList.add('border-teal-500', 'bg-teal-50/40');
@@ -1519,62 +1313,55 @@
 
     function saveLocalSettings() {
       savedFields.forEach(id => localStorage.setItem('tbc_' + id, document.getElementById(id).value));
-      localStorage.setItem('tbc_domain', getActiveDomain());
-      localStorage.setItem('tbc_sub_language', document.getElementById('sub_language').value);
+      localStorage.setItem('tbc_domain_group', document.getElementById('domain_group').value);
+      localStorage.setItem('tbc_sub_field', document.getElementById('sub_field').value);
       localStorage.setItem('tbc_report_type', document.getElementById('report_type').value);
-      localStorage.setItem('tbc_renewal_enabled', document.getElementById('renewalToggle').checked ? 'true' : 'false');
     }
-
     function formatVnd(n) { return Number(n || 0).toLocaleString('vi-VN') + 'đ'; }
 
     function switchInputTab(tab) {
       currentTab = tab;
       document.getElementById('panePaste').classList.toggle('hidden', tab !== 'paste');
       document.getElementById('paneExcel').classList.toggle('hidden', tab !== 'excel');
-      document.getElementById('tabPasteBtn').className = tab === 'paste'
-        ? 'flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition'
-        : 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
-      document.getElementById('tabExcelBtn').className = tab === 'excel'
-        ? 'flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition'
-        : 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('tabPasteBtn').className = tab === 'paste' ? 'flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition' : 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('tabExcelBtn').className = tab === 'excel' ? 'flex-1 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-xs transition' : 'flex-1 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
     }
 
     function fillSampleData() {
+      if (getValidStudents().length > 0) {
+        if (!confirm('Bảng đang có dữ liệu học viên. Bạn có muốn thay thế bằng 5 học viên mẫu không?')) return;
+      }
       switchInputTab('paste');
-      const domain = getActiveDomain();
-      const lang = getActiveSubLanguage() || 'Tiếng Anh';
+      pushUndoSnapshot();
+      const grp = getActiveDomainGroup();
+      const sub = (document.getElementById('sub_field').value || '').split(' (')[0];
       const reportType = document.getElementById('report_type').value;
-      const cfg = DOMAIN_CONFIG[domain];
+      const bankKey = (grp.id === 'tutoring' && sub.includes('STEM')) ? 'stem' : grp.sampleKey;
+      const baseRows = SAMPLE_DATA_BANK[bankKey] || SAMPLE_DATA_BANK.tutoring;
 
-      const rows = cfg.sample(lang).map(item => ({
+      studentsData = baseRows.map(item => ({
         ...item,
         scores: [...item.scores],
         attendance: (reportType === 'trial' || reportType === 'daily') ? '1/1' : (reportType === 'weekly' ? '2/2' : item.attendance)
       }));
 
-      studentsData = rows;
-      document.getElementById('center_name').value = domain === 'language' ? `TRUNG TÂM ${lang.toUpperCase()} SMART KIDS` : cfg.center;
-      document.getElementById('class_name').value = domain === 'language' ? `${lang} Giao Tiếp K4` : cfg.className;
-      document.getElementById('next_course_name').value = cfg.nextCourse;
+      if (!document.getElementById('center_name').value.trim()) document.getElementById('center_name').value = `TRUNG TÂM ĐÀO TẠO ${sub.toUpperCase()}`;
+      if (!document.getElementById('class_name').value.trim()) document.getElementById('class_name').value = `Lớp ${sub} K2`;
+      if (!document.getElementById('teacher_name').value.trim()) document.getElementById('teacher_name').value = 'Cô Minh Thư';
 
-      document.getElementById('renewalToggle').checked = true;
-      document.getElementById('renewalFieldsWrap').classList.remove('hidden');
-
+      saveDraftStudents();
       renderTableHeader();
       renderStudentTable();
-      showToast('⚡ Đã điền 5 học sinh mẫu vào bảng — Bấm nút xanh để thử xuất thẻ!');
+      showToast('⚡ Đã điền 5 học viên mẫu vào bảng!');
     }
 
     function setStatus(text, isError = false) {
       const el = document.getElementById('statusMsg');
       el.textContent = text;
-      el.className = `mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-center border ${
-        isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-teal-50 border-teal-200 text-teal-800'
-      }`;
+      el.className = `mt-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-center border ${isError ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-teal-50 border-teal-200 text-teal-800'}`;
       el.classList.remove('hidden');
     }
 
-    // --- LIVE RENDER PIPELINE ---
     const ICON_WAIT = `<span class="w-4 h-4 rounded-full border border-slate-600 inline-block"></span>`;
     const ICON_SPIN = `<span class="w-4 h-4 rounded-full border-2 border-emerald-400 border-t-transparent inline-block spin-fast"></span>`;
     const ICON_DONE = `<span class="w-4 h-4 rounded-full bg-emerald-500 text-slate-950 inline-flex items-center justify-center"><svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>`;
@@ -1583,154 +1370,86 @@
       const el = document.getElementById(`pStep${stepNum}`);
       const iconWrap = el.querySelector('.step-icon');
       if (descText) document.getElementById(`pStep${stepNum}Desc`).textContent = descText;
-
-      if (state === 'wait') {
-        el.className = 'rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-55';
-        iconWrap.innerHTML = ICON_WAIT;
-      } else if (state === 'active') {
-        el.className = 'rounded-xl border border-emerald-500/60 bg-emerald-950/35 p-3.5 flex items-start gap-3 transition shadow-sm shadow-emerald-500/10';
-        iconWrap.innerHTML = ICON_SPIN;
-      } else if (state === 'done') {
-        el.className = 'rounded-xl border border-slate-700/80 bg-slate-900/80 p-3.5 flex items-start gap-3 transition';
-        iconWrap.innerHTML = ICON_DONE;
-      }
+      if (state === 'wait') { el.className = 'rounded-xl border border-slate-800 bg-slate-900/40 p-3.5 flex items-start gap-3 transition opacity-55'; iconWrap.innerHTML = ICON_WAIT; }
+      else if (state === 'active') { el.className = 'rounded-xl border border-emerald-500/60 bg-emerald-950/35 p-3.5 flex items-start gap-3 transition'; iconWrap.innerHTML = ICON_SPIN; }
+      else { el.className = 'rounded-xl border border-slate-700/80 bg-slate-900/80 p-3.5 flex items-start gap-3 transition'; iconWrap.innerHTML = ICON_DONE; }
     }
 
     function startPipelineUI(meta) {
       document.getElementById('resultSection').classList.add('hidden');
       const sec = document.getElementById('pipelineSection');
       sec.classList.remove('hidden');
-
-      const previewNamesStr = meta.names.length > 0
-        ? meta.names.slice(0, 3).join(', ')
-        : '3 học sinh đầu tiên trong file Excel';
-      const countStr = meta.names.length > 0
-        ? `${meta.names.length} học viên · Lớp ${meta.className}`
-        : `File ${meta.excelName || 'Excel'} · Lớp ${meta.className}`;
-
       document.getElementById('pipelineHeadline').textContent = `Đang xử lý lớp ${meta.className}...`;
       document.getElementById('pipelineProgressBar').style.width = '8%';
       document.getElementById('pipelinePercent').textContent = '8%';
-      document.getElementById('pipelineTimer').textContent = '00.0s';
-
-      setPipelineStep(1, 'active', `Đọc dữ liệu: ${countStr}`);
-      setPipelineStep(2, 'wait', meta.hasRenewal ? 'Phân tích điểm mạnh + lồng ghép ưu đãi khóa mới...' : 'Phân tích điểm mạnh & viết lời nhắn Zalo...');
-      setPipelineStep(3, 'wait', `Chuẩn bị dựng thẻ HD 2x cho ${previewNamesStr}...`);
-      setPipelineStep(4, 'wait', 'Tối ưu copy ảnh trực tiếp & nút gửi Zalo...');
-
+      setPipelineStep(1, 'active', `Kiểm tra dữ liệu lớp ${meta.className}`);
+      setPipelineStep(2, 'wait', 'Phân tích điểm mạnh & viết lời nhắn Zalo...');
+      setPipelineStep(3, 'wait', 'Chuẩn bị dựng thẻ HD 2x...');
+      setPipelineStep(4, 'wait', 'Hoàn thiện bộ xem trước...');
       sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       pipelineStartTime = performance.now();
       if (pipelineInterval) clearInterval(pipelineInterval);
-
       pipelineInterval = setInterval(() => {
         const elapsed = (performance.now() - pipelineStartTime) / 1000;
         document.getElementById('pipelineTimer').textContent = `${elapsed.toFixed(1).padStart(4, '0')}s`;
-
         const pct = Math.min(94, Math.round(10 + 84 * (1 - Math.exp(-elapsed / 5.5))));
         document.getElementById('pipelineProgressBar').style.width = `${pct}%`;
         document.getElementById('pipelinePercent').textContent = `${pct}%`;
-
-        if (elapsed > 1.1 && elapsed <= 5.2) {
-          setPipelineStep(1, 'done', `Đã chuẩn hóa ${countStr}`);
-          setPipelineStep(2, 'active', meta.hasRenewal
-            ? 'Đang soạn nhận xét sư phạm & chèn lời mời gia hạn...'
-            : 'Đang soạn nhận xét cá nhân hóa cho từng bé...');
-          document.getElementById('pipelineHeadline').textContent = 'Đang phân tích điểm số & viết lời nhắn Zalo...';
-        } else if (elapsed > 5.2 && elapsed <= 10.5) {
-          setPipelineStep(1, 'done');
-          setPipelineStep(2, 'done', 'Đã hoàn tất nhận xét & tin nhắn Zalo');
-          setPipelineStep(3, 'active', `Đang kết xuất thẻ PNG 2x: ${previewNamesStr}`);
-          document.getElementById('pipelineHeadline').textContent = 'Đang vẽ đồ họa 3 thẻ báo cáo chuẩn Zalo HD...';
-        } else if (elapsed > 10.5) {
-          setPipelineStep(1, 'done');
-          setPipelineStep(2, 'done');
-          setPipelineStep(3, 'done', 'Đã dựng xong ảnh thẻ chuẩn màu thương hiệu');
-          setPipelineStep(4, 'active', 'Đang hoàn thiện & đóng gói bộ thẻ xem trước...');
-          document.getElementById('pipelineHeadline').textContent = 'Sắp hoàn tất — đang nạp bộ thẻ kết quả...';
-        }
+        if (elapsed > 1.0 && elapsed <= 5.0) { setPipelineStep(1, 'done'); setPipelineStep(2, 'active', 'Đang soạn nhận xét cá nhân hóa...'); }
+        else if (elapsed > 5.0 && elapsed <= 10.0) { setPipelineStep(1, 'done'); setPipelineStep(2, 'done'); setPipelineStep(3, 'active', 'Đang vẽ 3 thẻ PNG chuẩn Zalo...'); }
+        else if (elapsed > 10.0) { setPipelineStep(1, 'done'); setPipelineStep(2, 'done'); setPipelineStep(3, 'done'); setPipelineStep(4, 'active', 'Đang nạp kết quả...'); }
       }, 120);
     }
 
     function finishPipelineUI(success) {
-      if (pipelineInterval) {
-        clearInterval(pipelineInterval);
-        pipelineInterval = null;
-      }
-      if (!success) {
-        document.getElementById('pipelineSection').classList.add('hidden');
-        return Promise.resolve();
-      }
+      if (pipelineInterval) { clearInterval(pipelineInterval); pipelineInterval = null; }
+      if (!success) { document.getElementById('pipelineSection').classList.add('hidden'); return Promise.resolve(); }
       document.getElementById('pipelineProgressBar').style.width = '100%';
       document.getElementById('pipelinePercent').textContent = '100%';
-      document.getElementById('pipelineHeadline').textContent = '✓ Hoàn tất! Đang hiển thị bộ thẻ báo cáo...';
-      setPipelineStep(1, 'done');
-      setPipelineStep(2, 'done', 'Hoàn tất nhận xét & tin nhắn Zalo');
-      setPipelineStep(3, 'done', 'Đã kết xuất đủ thẻ báo cáo HD 2x');
-      setPipelineStep(4, 'done', 'Sẵn sàng copy dán thẳng Zalo');
-
-      return new Promise(resolve => {
-        setTimeout(() => {
-          document.getElementById('pipelineSection').classList.add('hidden');
-          resolve();
-        }, 420);
-      });
+      [1, 2, 3, 4].forEach(n => setPipelineStep(n, 'done'));
+      return new Promise(resolve => setTimeout(() => { document.getElementById('pipelineSection').classList.add('hidden'); resolve(); }, 350));
     }
 
-    // --- SUBMIT FORM ---
     document.getElementById('reportForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!document.getElementById('privacyConsent').checked) {
+        setStatus('Vui lòng tích xác nhận quyền sử dụng dữ liệu học viên trước khi tạo thẻ.', true);
+        return;
+      }
       saveLocalSettings();
 
       const btn = document.getElementById('submitBtn');
       const fd = new FormData();
-      const domain = getActiveDomain();
-      const subLanguage = getActiveSubLanguage();
-      const reportType = document.getElementById('report_type').value;
       const renewalOn = document.getElementById('renewalToggle').checked;
 
-      fd.append('domain', domain);
-      fd.append('sub_language', subLanguage);
-      fd.append('report_type', reportType);
-      ['center_name', 'primary_color', 'class_name', 'period', 'teacher_name'].forEach(id => {
-        fd.append(id, document.getElementById(id).value);
-      });
+      fd.append('domain', document.getElementById('domain_group').value);
+      fd.append('sub_field', document.getElementById('sub_field').value);
+      fd.append('report_type', document.getElementById('report_type').value);
+      ['center_name', 'primary_color', 'class_name', 'period', 'teacher_name'].forEach(id => fd.append(id, document.getElementById(id).value));
       fd.append('next_course_name', renewalOn ? document.getElementById('next_course_name').value : '');
       fd.append('early_bird_note', renewalOn ? document.getElementById('early_bird_note').value : '');
 
       const logoInput = document.getElementById('logo_file');
       if (logoInput.files.length > 0) fd.append('logo_file', logoInput.files[0]);
 
-      let parsedNames = [];
-      let excelName = '';
       if (currentTab === 'excel') {
         const excelInput = document.getElementById('excel_file');
-        if (excelInput.files.length === 0) {
-          setStatus('Vui lòng chọn file Excel (.xlsx) trước khi tạo thẻ.', true);
-          return;
-        }
-        excelName = excelInput.files[0].name;
+        if (excelInput.files.length === 0) { setStatus('Vui lòng chọn file Excel (.xlsx) trước khi tạo thẻ.', true); return; }
         fd.append('excel_file', excelInput.files[0]);
       } else {
         const valid = getValidStudents();
-        if (valid.length === 0) {
-          setStatus('Vui lòng thêm học sinh vào bảng hoặc bấm "👁️ Xem mẫu thẻ báo cáo" ở góc trên.', true);
-          return;
-        }
-        parsedNames = valid.map(v => v.name.trim());
+        if (valid.length === 0) { setStatus('Vui lòng thêm học viên vào bảng hoặc bấm "Điền nhanh 5 học sinh mẫu".', true); return; }
+        if (valid.length > 35) { setStatus(`Danh sách có ${valid.length} học viên (vượt tối đa 35/lớp). Vui lòng chia thành 2 lớp.`, true); return; }
+        const errs = validateAllStudents();
+        if (errs.length > 0) { renderStudentTable(); setStatus(errs[0].msg, true); return; }
         fd.append('pasted_text', serializeTableToTSV());
       }
 
       document.getElementById('statusMsg').classList.add('hidden');
       btn.disabled = true;
       btn.innerHTML = `<span class="w-4 h-4 border-2 border-white border-t-transparent rounded-full spin-fast"></span><span>Đang xuất 3 thẻ xem trước...</span>`;
-
-      startPipelineUI({
-        className: document.getElementById('class_name').value.trim() || 'Lớp học',
-        names: parsedNames,
-        excelName,
-        hasRenewal: renewalOn && Boolean(document.getElementById('next_course_name').value.trim())
-      });
+      startPipelineUI({ className: document.getElementById('class_name').value.trim() || 'Lớp học' });
 
       try {
         const res = await fetch('/api/jobs', { method: 'POST', body: fd });
@@ -1738,6 +1457,9 @@
         if (!res.ok) throw new Error(data.detail || 'Có lỗi xảy ra khi tạo báo cáo.');
 
         currentJob = data;
+        if (data.edit_token) setEditToken(data.job_id, data.edit_token);
+        isCheckoutActive = false;
+        document.getElementById('bgPaymentBanner').classList.add('hidden');
         window.history.replaceState({}, '', `/?job=${currentJob.job_id}`);
         await finishPipelineUI(true);
         renderResults(true, true);
@@ -1752,7 +1474,6 @@
       }
     });
 
-    // --- RENDER RESULTS ---
     function renderResults(animate = false, bustCache = false) {
       if (bustCache) cardImgTs = Date.now();
       const ts = cardImgTs;
@@ -1765,43 +1486,38 @@
       const lockedStudents = currentJob.students.filter(s => s.locked);
       const sentMap = getSentMap(currentJob.job_id);
       const useMobileShare = isMobileShareSupported();
+      const canEdit = Boolean(currentJob.can_edit);
 
       const badge = document.getElementById('resultStatusBadge');
       if (currentJob.unlocked) {
         badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200';
         badge.innerHTML = '✓ Trọn bộ lớp đã mở khóa';
-        document.getElementById('resultSummary').textContent = useMobileShare
-          ? `Đã xuất đủ ${currentJob.total_students} bé. Bấm "Gửi Zalo" trên từng thẻ để gửi nhanh ảnh kèm lời nhắn.`
-          : `Đã xuất đủ ${currentJob.total_students} bé. Bấm "Copy ảnh" dán thẳng vào Zalo PC (Ctrl+V / Cmd+V), xong tích "Đã gửi" để khỏi nhầm.`;
+        document.getElementById('resultSummary').textContent = `Đã xuất đủ ${currentJob.total_students} học viên. Bấm "Copy ảnh" dán thẳng Zalo (Ctrl+V / Cmd+V), xong tích "Đã gửi".`;
       } else {
         badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200';
         badge.innerHTML = `Bản xem trước miễn phí (${unlockedStudents.length}/${currentJob.total_students})`;
-        document.getElementById('resultSummary').textContent = useMobileShare
-          ? 'Bấm ảnh để phóng to, hoặc bấm "Gửi Zalo" để gửi trực tiếp qua điện thoại.'
-          : 'Bấm "Copy ảnh" dán thẳng vào Zalo PC mà không cần tải từng ảnh lẻ, hoặc bấm ảnh để phóng to.';
+        document.getElementById('resultSummary').textContent = 'Bấm "Copy ảnh" dán thẳng Zalo PC, hoặc bấm ảnh để phóng to kiểm tra độ sắc nét.';
       }
 
       updateSentProgressBadge();
 
+      const saveToNexBtn = `<a href="https://nex.edu.vn/?utm_source=thebaocao&utm_medium=save_class_btn" target="_blank" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-xs transition">💾 Lưu lớp sang Nex Edu</a>`;
+      const deleteBtnHtml = canEdit
+        ? `<button type="button" onclick="deleteCurrentJob()" title="Xóa toàn bộ dữ liệu lớp này khỏi máy chủ" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 font-bold text-xs transition">🗑️ Xóa dữ liệu</button>`
+        : '';
+
       const topActions = document.getElementById('topActions');
       if (currentJob.unlocked) {
         topActions.innerHTML = `
-          <a href="/api/jobs/${currentJob.job_id}/zip"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md shadow-teal-700/20 transition flex items-center gap-2">
-            <span>↓ Tải trọn bộ ${currentJob.total_students} ảnh + Tin nhắn Zalo (.zip)</span>
-          </a>`;
-        document.getElementById('nexBanner').classList.remove('hidden');
+          <a href="/api/jobs/${currentJob.job_id}/zip" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-700 to-emerald-700 hover:from-teal-800 hover:to-emerald-800 text-white font-bold text-sm shadow-md transition">↓ Tải trọn bộ ${currentJob.total_students} ảnh (.zip)</a>
+          ${saveToNexBtn}
+          ${deleteBtnHtml}`;
       } else {
         topActions.innerHTML = `
-          <a href="/api/jobs/${currentJob.job_id}/zip"
-            class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-            ↓ Tải thử ${unlockedStudents.length} thẻ (.zip)
-          </a>
-          <button type="button" onclick="openPaymentModal()"
-            class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">
-            💳 Mở khóa trọn lớp (${formatVnd(currentJob.amount_vnd)})
-          </button>`;
-        document.getElementById('nexBanner').classList.add('hidden');
+          <a href="/api/jobs/${currentJob.job_id}/zip" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">↓ Tải thử ${unlockedStudents.length} thẻ (.zip)</a>
+          <button type="button" onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-sm transition">💳 Mở khóa (${formatVnd(currentJob.amount_vnd)})</button>
+          ${saveToNexBtn}
+          ${deleteBtnHtml}`;
       }
 
       const brandColor = document.getElementById('primary_color').value || '#0F766E';
@@ -1810,40 +1526,22 @@
         const isSent = Boolean(sentMap[st.id]);
         const imgWithTs = `${st.image_url}?t=${ts}`;
         const primaryActionBtn = useMobileShare
-          ? `<button type="button" onclick="shareCardToZalo('${st.id}', '${imgWithTs}', this)"
-               class="col-span-5 py-2.5 px-2.5 rounded-xl bg-[#0068FF] hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition flex items-center justify-center gap-1">
-               <span>📤 Gửi Zalo</span>
-             </button>`
-          : `<button type="button" onclick="copyCardImage('${st.id}', '${imgWithTs}', '${escapeAttr(st.name)}', this)"
-               class="col-span-5 py-2.5 px-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition flex items-center justify-center gap-1">
-               <span>🖼️ Copy ảnh</span>
-             </button>`;
+          ? `<button type="button" onclick="shareCardToZalo('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-[#0068FF] hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition">📤 Chia sẻ ảnh</button>`
+          : `<button type="button" onclick="copyCardImageById('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-xs transition">🖼️ Copy ảnh</button>`;
+
+        const editBtnHtml = canEdit
+          ? `<button type="button" onclick="openEditModal('${st.id}')" title="Sửa nhanh câu chữ" class="col-span-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center">✏️</button>`
+          : '';
 
         return `
-        <div class="rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition flex flex-col ${
-          isSent ? 'bg-emerald-50/25 border-emerald-300/90' : 'bg-white border-slate-200/90'
-        } ${animate ? 'card-stagger' : ''}"
-          style="${animate ? `animation-delay: ${idx * 110}ms` : ''}">
-          <div class="relative bg-slate-100/90 p-3.5 flex justify-center cursor-zoom-in group" onclick="openZoom('${imgWithTs}', '${escapeAttr(st.name)}', '${st.image_url}?download=1')">
-            <img src="${imgWithTs}" alt="${escapeHtml(st.name)}"
-              class="h-80 w-auto rounded-lg shadow-sm border border-slate-200/80 object-contain group-hover:scale-[1.015] transition duration-200 ${isSent ? 'opacity-80' : ''}" />
-
-            <!-- Nút tích Đã gửi / Chưa gửi -->
-            <button type="button" onclick="toggleSentStatus(event, '${st.id}')"
-              title="Đánh dấu đã gửi cho phụ huynh"
-              class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-xs border transition flex items-center gap-1 ${
-                isSent
-                  ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
-                  : 'bg-white/95 text-slate-600 border-slate-200/90 hover:border-teal-400 hover:text-teal-800'
-              }">
-              <span>${isSent ? '✓ Đã gửi' : '○ Chưa gửi'}</span>
+        <div class="rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition flex flex-col ${isSent ? 'bg-emerald-50/25 border-emerald-300/90' : 'bg-white border-slate-200/90'} ${animate ? 'card-stagger' : ''}" style="${animate ? `animation-delay: ${idx * 110}ms` : ''}">
+          <div class="relative bg-slate-100/90 p-3.5 flex justify-center cursor-zoom-in group" onclick="openZoomById('${st.id}')">
+            <img src="${imgWithTs}" alt="${escapeHtml(st.name)}" class="h-80 w-auto rounded-lg shadow-sm border border-slate-200/80 object-contain group-hover:scale-[1.015] transition duration-200 ${isSent ? 'opacity-80' : ''}" />
+            <button type="button" onclick="toggleSentStatus(event, '${st.id}')" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold shadow-xs border transition ${isSent ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700' : 'bg-white/95 text-slate-600 border-slate-200/90 hover:border-teal-400 hover:text-teal-800'}">
+              ${isSent ? '✓ Đã gửi' : '○ Chưa gửi'}
             </button>
-
-            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition backdrop-blur-xs">
-              🔍 Phóng to
-            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition backdrop-blur-xs">🔍 Phóng to</span>
           </div>
-
           <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between gap-2">
@@ -1855,18 +1553,10 @@
                 <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(st.zalo_message)}</p>
               </div>
             </div>
-
-            <!-- 1 HÀNG NÚT GỌN GÀNG (ĐÃ BỎ TẢI LẺ TỪNG ẢNH) -->
             <div class="grid grid-cols-12 gap-2 pt-1">
               ${primaryActionBtn}
-              <button type="button" onclick="copyZalo('${st.id}', this)"
-                class="col-span-5 py-2.5 px-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs transition flex items-center justify-center gap-1">
-                <span>📋 Copy tin</span>
-              </button>
-              <button type="button" onclick="openEditModal('${st.id}')" title="Sửa nhanh câu chữ"
-                class="col-span-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center">
-                ✏️
-              </button>
+              <button type="button" onclick="copyZalo('${st.id}', this)" class="${canEdit ? 'col-span-5' : 'col-span-6'} py-2.5 px-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs transition">📋 Copy tin</button>
+              ${editBtnHtml}
             </div>
           </div>
         </div>`;
@@ -1876,61 +1566,23 @@
       if (!currentJob.unlocked && lockedStudents.length > 0) {
         const visibleLocked = lockedStudents.slice(0, 3);
         const hiddenRemaining = lockedStudents.length - visibleLocked.length;
-
         lockedCardsHtml = visibleLocked.map((st, idx) => `
-          <div onclick="openPaymentModal()"
-            class="relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col group ${animate ? 'card-stagger' : ''}"
-            style="${animate ? `animation-delay: ${(unlockedStudents.length + idx) * 110}ms` : ''}">
+          <div onclick="openPaymentModal()" class="relative bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:border-teal-400 hover:shadow-md transition cursor-pointer flex flex-col group ${animate ? 'card-stagger' : ''}" style="${animate ? `animation-delay: ${(unlockedStudents.length + idx) * 110}ms` : ''}">
             <div class="p-4 flex-1 flex flex-col gap-3 select-none blur-[4px] opacity-60 pointer-events-none">
-              <div class="h-14 rounded-xl p-3 flex items-center justify-between text-white" style="background:${brandColor}">
-                <div class="space-y-1.5 w-2/3">
-                  <div class="h-2.5 bg-white/70 rounded w-1/2"></div>
-                  <div class="h-3 bg-white/90 rounded w-3/4"></div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-white/25"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div class="h-14 rounded-lg bg-slate-100"></div>
-                <div class="h-14 rounded-lg bg-slate-100"></div>
-              </div>
-              <div class="space-y-2 pt-2">
-                <div class="h-3 bg-slate-200 rounded w-full"></div>
-                <div class="h-3 bg-slate-200 rounded w-5/6"></div>
-                <div class="h-3 bg-slate-100 rounded w-4/6"></div>
-              </div>
+              <div class="h-14 rounded-xl p-3 flex items-center justify-between text-white" style="background:${brandColor}"><div class="space-y-1.5 w-2/3"><div class="h-2.5 bg-white/70 rounded w-1/2"></div><div class="h-3 bg-white/90 rounded w-3/4"></div></div><div class="w-8 h-8 rounded-full bg-white/25"></div></div>
+              <div class="grid grid-cols-2 gap-2"><div class="h-14 rounded-lg bg-slate-100"></div><div class="h-14 rounded-lg bg-slate-100"></div></div>
               <div class="mt-auto h-24 rounded-xl bg-sky-50 border border-sky-100"></div>
             </div>
-
             <div class="absolute inset-0 bg-white/65 backdrop-blur-[3px] flex flex-col items-center justify-center p-6 text-center">
-              <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-              </div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
-                Đang chờ xuất thẻ
-              </span>
+              <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-lg mb-3 group-hover:scale-110 transition">🔒</div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">Đang chờ xuất thẻ</span>
               <h4 class="text-lg font-extrabold text-slate-900 mt-2">${escapeHtml(st.name)}</h4>
-              <p class="text-xs text-slate-600 mt-1 max-w-[220px]">
-                Thẻ báo cáo HD + Lời nhắn Zalo cá nhân hóa sẽ tự xuất ngay sau khi mở khóa lớp.
-              </p>
-              <span class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
-                💳 Mở khóa ngay
-              </span>
+              <p class="text-xs text-slate-600 mt-1 max-w-[220px]">Thẻ báo cáo HD + Lời nhắn Zalo sẽ tự xuất ngay sau khi mở khóa lớp.</p>
+              <span class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-teal-700 group-hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">💳 Mở khóa ngay</span>
             </div>
-          </div>
-        `).join('');
-
+          </div>`).join('');
         if (hiddenRemaining > 0) {
-          lockedCardsHtml += `
-            <div onclick="openPaymentModal()"
-              class="rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50/80 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition min-h-[260px]">
-              <span class="text-3xl font-extrabold text-teal-700">+${hiddenRemaining}</span>
-              <p class="text-sm font-bold text-slate-800 mt-1">học sinh khác đang chờ</p>
-              <p class="text-xs text-slate-500 mt-1 max-w-[210px]">Quét VietQR 1 lần duy nhất để xuất đủ cả ${currentJob.total_students} học sinh.</p>
-              <span class="mt-4 px-4 py-2 rounded-xl bg-white border border-teal-300 text-teal-800 text-xs font-bold shadow-2xs">
-                Mở khóa trọn lớp →
-              </span>
-            </div>
-          `;
+          lockedCardsHtml += `<div onclick="openPaymentModal()" class="rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50/80 p-6 flex flex-col items-center justify-center text-center cursor-pointer transition min-h-[260px]"><span class="text-3xl font-extrabold text-teal-700">+${hiddenRemaining}</span><p class="text-sm font-bold text-slate-800 mt-1">học viên khác đang chờ</p><span class="mt-4 px-4 py-2 rounded-xl bg-white border border-teal-300 text-teal-800 text-xs font-bold">Mở khóa trọn lớp →</span></div>`;
         }
       }
 
@@ -1940,266 +1592,191 @@
       if (!currentJob.unlocked) {
         lockedBox.classList.remove('hidden');
         document.getElementById('lockedTitle').textContent = lockedStudents.length > 0
-          ? `Mở khóa nốt ${lockedStudents.length} học sinh còn lại & gỡ watermark`
+          ? `Mở khóa nốt ${lockedStudents.length} học viên còn lại & gỡ watermark`
           : 'Mở khóa lớp để xóa dòng chân trang trên toàn bộ thẻ';
-        document.getElementById('lockedNamesList').innerHTML = lockedStudents.map(st => `
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200/70">
-            🔒 ${escapeHtml(st.name)}
-          </span>
-        `).join('');
+        document.getElementById('lockedNamesList').innerHTML = lockedStudents.map(st => `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200/70">🔒 ${escapeHtml(st.name)}</span>`).join('');
       } else {
         lockedBox.classList.add('hidden');
       }
     }
 
-    // --- COPY ẢNH PNG TRỰC TIẾP & CHIA SẺ MOBILE ZALO ---
-    async function writePngUrlToClipboard(imageUrl) {
-      if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) {
-        throw new Error('UNSUPPORTED');
-      }
-      const blobPromise = fetch(imageUrl, { cache: 'no-store' }).then(res => {
-        if (!res.ok) throw new Error('Không tải được ảnh thẻ.');
-        return res.blob();
-      });
-
+    async function deleteCurrentJob() {
+      if (!currentJob) return;
+      if (!confirm('Xóa toàn bộ thông tin học viên và ảnh thẻ của lớp này khỏi máy chủ? (Hành động không thể hoàn tác)')) return;
       try {
-        // Chuẩn Safari & Chrome mới (giữ nguyên ngữ cảnh user gesture)
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]);
-      } catch (e1) {
-        // Dự phòng cho trình duyệt yêu cầu Blob đã resolve
-        const blob = await blobPromise;
-        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      }
+        const res = await fetch(`/api/jobs/${currentJob.job_id}`, { method: 'DELETE', headers: getEditHeaders(currentJob.job_id) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Không xóa được dữ liệu.');
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        isCheckoutActive = false; currentJob = null;
+        document.getElementById('resultSection').classList.add('hidden');
+        window.history.replaceState({}, '', '/');
+        showToast('🗑️ Đã xóa sạch dữ liệu lớp học khỏi máy chủ.');
+      } catch (err) { showToast('❌ ' + err.message, true); }
     }
 
-    async function copyCardImage(studentId, imageUrl, studentName, btn) {
-      const oldHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Đang copy...';
+    async function writePngUrlToClipboard(imageUrl) {
+      if (!window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) throw new Error('UNSUPPORTED');
+      const blobPromise = fetch(imageUrl, { cache: 'no-store' }).then(res => { if (!res.ok) throw new Error('Không tải được ảnh thẻ.'); return res.blob(); });
+      try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blobPromise })]); }
+      catch (e1) { const blob = await blobPromise; await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); }
+    }
+    async function copyCardImageById(studentId, btn) {
+      const st = currentJob?.students.find(s => s.id === studentId);
+      if (!st) return;
+      await copyCardImageUrl(`${st.image_url}?t=${cardImgTs}`, st.name, btn);
+    }
+    async function copyCardImageUrl(imageUrl, studentName, btn) {
+      const oldHtml = btn.innerHTML; btn.disabled = true; btn.textContent = 'Đang copy...';
       try {
         await writePngUrlToClipboard(imageUrl);
         btn.textContent = '✅ Đã copy ảnh!';
-        showToast(`🖼️ Đã copy ảnh bé ${studentName} — Qua Zalo nhấn Ctrl+V / Cmd+V dán ngay!`);
-        setTimeout(() => {
-          btn.innerHTML = oldHtml;
-          btn.disabled = false;
-        }, 1600);
+        showToast(`🖼️ Đã copy ảnh ${studentName} — Qua Zalo nhấn Ctrl+V / Cmd+V dán ngay!`);
+        setTimeout(() => { btn.innerHTML = oldHtml; btn.disabled = false; }, 1600);
       } catch (err) {
-        // Dự phòng tự động tải nếu trình duyệt không hỗ trợ copy ảnh
-        const a = document.createElement('a');
-        a.href = imageUrl.split('?')[0] + '?download=1';
-        a.download = '';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const a = document.createElement('a'); a.href = imageUrl.split('?')[0] + '?download=1'; a.download = '';
+        document.body.appendChild(a); a.click(); a.remove();
         showToast('Trình duyệt không hỗ trợ copy ảnh — đã tự động tải ảnh PNG về máy.');
-        btn.innerHTML = oldHtml;
-        btn.disabled = false;
+        btn.innerHTML = oldHtml; btn.disabled = false;
       }
     }
+    async function copyZoomImage(btn) { if (zoomCurrentUrl) await copyCardImageUrl(zoomCurrentUrl, zoomCurrentName || 'học viên', btn); }
 
-    async function copyZoomImage(btn) {
-      if (!zoomCurrentUrl) return;
-      await copyCardImage('', zoomCurrentUrl, zoomCurrentName || 'học viên', btn);
-    }
-
-    async function shareCardToZalo(studentId, imageUrl, btn) {
-      const st = currentJob.students.find(s => s.id === studentId);
-      if (!st) return;
-      const oldHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Đang mở...';
-
+    async function shareCardToZalo(studentId, btn) {
+      const st = currentJob?.students.find(s => s.id === studentId); if (!st) return;
+      const imageUrl = `${st.image_url}?t=${cardImgTs}`;
+      const oldHtml = btn.innerHTML; btn.disabled = true; btn.textContent = 'Đang mở...';
       try {
-        // Tự copy sẵn lời nhắn Zalo trước để dán vào phần chú thích ảnh
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try { await navigator.clipboard.writeText(st.zalo_message); } catch (e) {}
-        }
-
-        const res = await fetch(imageUrl, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Không lấy được ảnh.');
+        if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(st.zalo_message); } catch (e) {} }
+        const res = await fetch(imageUrl, { cache: 'no-store' }); if (!res.ok) throw new Error('Không lấy được ảnh.');
         const blob = await res.blob();
         const safeName = (st.name || 'HocVien').replace(/[^a-zA-Z0-9\u00C0-\u024F\u1E00-\u1EFF]+/g, '_') + '.png';
         const file = new File([blob], safeName, { type: 'image/png' });
-
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          showToast('📋 Đã copy sẵn tin nhắn — Chọn Zalo rồi dán vào chú thích ảnh!');
-          await navigator.share({
-            files: [file],
-            title: `Thẻ báo cáo — ${st.name}`,
-            text: st.zalo_message,
-          });
-          markSentStatus(studentId, true);
-        } else {
-          await copyCardImage(studentId, imageUrl, st.name, btn);
-          return;
-        }
+          await navigator.share({ files: [file], title: `Thẻ báo cáo — ${st.name}`, text: st.zalo_message });
+          showToast('Đã mở bảng chia sẻ — Bấm "○ Chưa gửi" trên thẻ sau khi gửi xong trên Zalo nhé!');
+        } else { await copyCardImageUrl(imageUrl, st.name, btn); return; }
       } catch (err) {
-        if (err && err.name !== 'AbortError') {
-          showToast('Không mở được bảng chia sẻ — thử bấm Copy tin hoặc mở ảnh phóng to để lưu.', true);
-        }
-      } finally {
-        btn.innerHTML = oldHtml;
-        btn.disabled = false;
-      }
+        if (err && err.name !== 'AbortError') showToast('Không mở được bảng chia sẻ — hãy mở phóng to ảnh để lưu.', true);
+      } finally { btn.innerHTML = oldHtml; btn.disabled = false; }
     }
 
-    // --- THANH TOÁN VIETQR & POLLING ---
     function openPaymentModal() {
-      document.getElementById('payEmailStep').classList.remove('hidden');
-      document.getElementById('payQrStep').classList.add('hidden');
-      document.getElementById('checkout_email').value = localStorage.getItem('tbc_email') || '';
-      document.getElementById('payModal').classList.remove('hidden');
-      document.getElementById('payModal').classList.add('flex');
+      if (isCheckoutActive) { document.getElementById('payEmailStep').classList.add('hidden'); document.getElementById('payQrStep').classList.remove('hidden'); }
+      else { document.getElementById('payEmailStep').classList.remove('hidden'); document.getElementById('payQrStep').classList.add('hidden'); document.getElementById('checkout_email').value = localStorage.getItem('tbc_email') || ''; }
+      document.getElementById('payModal').classList.remove('hidden'); document.getElementById('payModal').classList.add('flex');
     }
-
     function closePaymentModal() {
-      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-      document.getElementById('payModal').classList.add('hidden');
-      document.getElementById('payModal').classList.remove('flex');
+      document.getElementById('payModal').classList.add('hidden'); document.getElementById('payModal').classList.remove('flex');
+      if (isCheckoutActive && currentJob && !currentJob.unlocked) document.getElementById('bgPaymentBanner').classList.remove('hidden');
     }
 
     async function startVietQRCheckout() {
       const email = document.getElementById('checkout_email').value.trim();
       if (email) localStorage.setItem('tbc_email', email);
-
-      const btn = document.getElementById('genQrBtn');
-      btn.disabled = true;
-      btn.textContent = 'Đang tạo mã QR...';
-
+      const btn = document.getElementById('genQrBtn'); btn.disabled = true; btn.textContent = 'Đang tạo mã QR...';
       try {
         const res = await fetch(`/api/jobs/${currentJob.job_id}/checkout`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ customer_email: email }),
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ customer_email: email }),
         });
-        const info = await res.json();
-        if (!res.ok) throw new Error(info.detail || 'Không tạo được mã thanh toán.');
-
+        const info = await res.json(); if (!res.ok) throw new Error(info.detail || 'Không tạo được mã thanh toán.');
         document.getElementById('payBank').textContent = info.bank_code || '—';
         document.getElementById('payAcc').textContent = info.account_number || 'Chưa cấu hình';
         document.getElementById('payAmount').textContent = formatVnd(info.amount_vnd);
         document.getElementById('payCode').textContent = info.order_code;
-
         if (info.sepay_configured && info.qr_url) {
           document.getElementById('vietqrImg').src = info.qr_url;
-          document.getElementById('qrImageWrap').classList.remove('hidden');
-          document.getElementById('qrMissingNotice').classList.add('hidden');
-        } else {
-          document.getElementById('qrImageWrap').classList.add('hidden');
-          document.getElementById('qrMissingNotice').classList.remove('hidden');
-        }
-
+          document.getElementById('qrImageWrap').classList.remove('hidden'); document.getElementById('qrMissingNotice').classList.add('hidden');
+        } else { document.getElementById('qrImageWrap').classList.add('hidden'); document.getElementById('qrMissingNotice').classList.remove('hidden'); }
         document.getElementById('demoUnlockBtn').classList.toggle('hidden', !info.allow_demo_unlock);
-        document.getElementById('payEmailStep').classList.add('hidden');
-        document.getElementById('payQrStep').classList.remove('hidden');
+        document.getElementById('payEmailStep').classList.add('hidden'); document.getElementById('payQrStep').classList.remove('hidden');
+        isCheckoutActive = true; startPollingJobStatus();
+      } catch (err) { showToast('❌ ' + err.message, true); }
+      finally { btn.disabled = false; btn.textContent = 'Hiện mã VietQR thanh toán →'; }
+    }
 
-        startPollingJobStatus();
-      } catch (err) {
-        showToast('❌ ' + err.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Hiện mã VietQR thanh toán →';
+    async function checkJobPaymentOnce() {
+      if (!currentJob) return null;
+      const res = await fetch(`/api/jobs/${currentJob.job_id}`, { headers: getEditHeaders(currentJob.job_id) });
+      if (!res.ok) return null;
+      const job = await res.json();
+      const statusBox = document.getElementById('payPollStatus');
+      if (job.status === 'processing') {
+        statusBox.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full spin-fast shrink-0"></span><span>🎉 Đã nhận chuyển khoản! Đang xuất nốt cả lớp (~15s)...</span>`;
+      } else if (job.status === 'unlocked') {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        isCheckoutActive = false; currentJob = job;
+        document.getElementById('bgPaymentBanner').classList.add('hidden');
+        closePaymentModal(); renderResults(true, true);
+        showToast('🎉 Thanh toán thành công! Đã mở khóa trọn bộ cả lớp.');
+      } else if (job.status === 'failed') {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        isCheckoutActive = false;
+        statusBox.className = 'rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs font-semibold text-rose-700';
+        statusBox.textContent = 'Có lỗi xử lý sau thanh toán: ' + (job.error_msg || 'Vui lòng liên hệ hỗ trợ.');
       }
+      return job;
     }
-
-    function startPollingJobStatus() {
-      if (pollTimer) clearInterval(pollTimer);
-      const statusBox = document.getElementById('payPollStatus');
-
-      pollTimer = setInterval(async () => {
-        try {
-          const res = await fetch(`/api/jobs/${currentJob.job_id}`);
-          if (!res.ok) return;
-          const job = await res.json();
-          if (job.status === 'processing') {
-            statusBox.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-emerald-600 border-t-transparent rounded-full spin-fast shrink-0"></span><span>🎉 Đã nhận chuyển khoản! Đang xuất nốt cả lớp (~15s)...</span>`;
-          } else if (job.status === 'unlocked') {
-            clearInterval(pollTimer);
-            pollTimer = null;
-            currentJob = job;
-            closePaymentModal();
-            renderResults(true, true);
-            showToast('🎉 Thanh toán thành công! Đã mở khóa trọn bộ cả lớp.');
-          } else if (job.status === 'failed') {
-            clearInterval(pollTimer);
-            pollTimer = null;
-            statusBox.className = 'rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs font-semibold text-rose-700';
-            statusBox.textContent = 'Có lỗi xử lý sau thanh toán: ' + (job.error_msg || 'Vui lòng liên hệ hỗ trợ.');
-          }
-        } catch (e) {}
-      }, 3000);
+    function startPollingJobStatus() { if (pollTimer) clearInterval(pollTimer); pollTimer = setInterval(() => { checkJobPaymentOnce().catch(() => {}); }, 3000); }
+    async function manualCheckPayment(btn) {
+      const old = btn.textContent; btn.disabled = true; btn.textContent = 'Đang kiểm tra...';
+      try {
+        const job = await checkJobPaymentOnce();
+        if (job && job.status === 'preview') showToast('Hệ thống chưa thấy giao dịch về (thường mất 5–15 giây). Vui lòng đợi thêm chút nhé!');
+      } finally { btn.disabled = false; btn.textContent = old; }
     }
-
     async function triggerDemoUnlock() {
-      const btn = document.getElementById('demoUnlockBtn');
-      const statusBox = document.getElementById('payPollStatus');
+      const btn = document.getElementById('demoUnlockBtn'); const statusBox = document.getElementById('payPollStatus');
       btn.disabled = true;
       statusBox.innerHTML = `<span class="w-3.5 h-3.5 border-2 border-teal-600 border-t-transparent rounded-full spin-fast shrink-0"></span><span>Đang mở khóa thử nghiệm & vẽ nốt cả lớp (~15s)...</span>`;
       try {
-        const res = await fetch(`/api/jobs/${currentJob.job_id}/unlock-demo`, { method: 'POST' });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || 'Lỗi mở khóa.');
-        currentJob = data;
-        closePaymentModal();
-        renderResults(true, true);
+        const res = await fetch(`/api/jobs/${currentJob.job_id}/unlock-demo`, { method: 'POST', headers: getEditHeaders(currentJob.job_id) });
+        const data = await res.json(); if (!res.ok) throw new Error(data.detail || 'Lỗi mở khóa.');
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        isCheckoutActive = false; currentJob = data;
+        document.getElementById('bgPaymentBanner').classList.add('hidden');
+        closePaymentModal(); renderResults(true, true);
         showToast('🎉 Đã mở khóa thử nghiệm trọn bộ cả lớp!');
-      } catch (err) {
-        showToast('❌ ' + err.message, true);
-        btn.disabled = false;
-      }
+      } catch (err) { showToast('❌ ' + err.message, true); btn.disabled = false; }
     }
 
-    // --- UTILITIES ---
     function showToast(message, isError = false) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs font-bold border flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ${
-        isError ? 'bg-rose-950 text-rose-100 border-rose-800' : 'bg-slate-900 text-white border-slate-700'
-      }`;
-      toast.textContent = message;
-      container.appendChild(toast);
-
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-xs font-bold border flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ${isError ? 'bg-rose-950 text-rose-100 border-rose-800' : 'bg-slate-900 text-white border-slate-700'}`;
+      toast.textContent = message; container.appendChild(toast);
       requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-      setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 2600);
+      setTimeout(() => { toast.classList.add('translate-y-2', 'opacity-0'); setTimeout(() => toast.remove(), 300); }, 2800);
+    }
+    async function copyText(text, toastMsg = 'Đã copy vào bộ nhớ tạm!') {
+      try { await navigator.clipboard.writeText(text); showToast('✅ ' + toastMsg); }
+      catch (e) { showToast('❌ Trình duyệt từ chối quyền copy. Vui lòng copy thủ công.', true); }
+    }
+    async function copyZalo(studentId, btn) {
+      const st = currentJob?.students.find(s => s.id === studentId); if (!st) return;
+      try {
+        await navigator.clipboard.writeText(st.zalo_message);
+        const oldHtml = btn.innerHTML; btn.textContent = '✅ Đã copy!';
+        showToast(`✅ Đã copy tin Zalo của ${st.name} — Dán thẳng vào Zalo!`);
+        setTimeout(() => { btn.innerHTML = oldHtml; }, 1600);
+      } catch (e) { showToast('❌ Trình duyệt chặn copy tự động. Bạn hãy bôi đen copy thủ công nhé.', true); }
     }
 
-    function copyText(text, toastMsg = 'Đã copy vào bộ nhớ tạm!') {
-      navigator.clipboard.writeText(text);
-      showToast('✅ ' + toastMsg);
+    function openZoomById(studentId) {
+      const st = currentJob?.students.find(s => s.id === studentId); if (!st) return;
+      openZoom(`${st.image_url}?t=${cardImgTs}`, st.name, `${st.image_url}?download=1`);
     }
-
-    function copyZalo(studentId, btn) {
-      const st = currentJob.students.find(s => s.id === studentId);
-      if (!st) return;
-      navigator.clipboard.writeText(st.zalo_message);
-      const oldHtml = btn.innerHTML;
-      btn.textContent = '✅ Đã copy!';
-      showToast(`✅ Đã copy tin Zalo của bé ${st.name} — Dán thẳng vào Zalo!`);
-      setTimeout(() => { btn.innerHTML = oldHtml; }, 1600);
-    }
-
     function openZoom(url, name, downloadUrl) {
-      zoomCurrentUrl = url;
-      zoomCurrentName = name || '';
+      zoomCurrentUrl = url; zoomCurrentName = name || '';
       document.getElementById('zoomImg').src = url;
       document.getElementById('zoomCaption').textContent = name ? `Thẻ báo cáo — ${name}` : 'Xem phóng to thẻ báo cáo';
       document.getElementById('zoomDownloadBtn').href = downloadUrl || url;
-      document.getElementById('zoomModal').classList.remove('hidden');
-      document.getElementById('zoomModal').classList.add('flex');
+      document.getElementById('zoomModal').classList.remove('hidden'); document.getElementById('zoomModal').classList.add('flex');
     }
-
-    function closeZoom() {
-      document.getElementById('zoomModal').classList.add('hidden');
-      document.getElementById('zoomModal').classList.remove('flex');
-    }
+    function closeZoom() { document.getElementById('zoomModal').classList.add('hidden'); document.getElementById('zoomModal').classList.remove('flex'); }
 
     function openEditModal(studentId) {
-      const st = currentJob.students.find(s => s.id === studentId);
-      if (!st) return;
+      const st = currentJob?.students.find(s => s.id === studentId); if (!st) return;
       document.getElementById('edit_student_id').value = st.id;
       document.getElementById('editModalTitle').textContent = `Sửa nhanh: ${st.name}`;
       document.getElementById('edit_badge_title').value = st.badge_title;
@@ -2208,20 +1785,13 @@
       document.getElementById('edit_parent_action').value = st.parent_action;
       document.getElementById('edit_roadmap_pitch').value = st.roadmap_pitch;
       document.getElementById('edit_zalo_message').value = st.zalo_message;
-      document.getElementById('editModal').classList.remove('hidden');
-      document.getElementById('editModal').classList.add('flex');
+      document.getElementById('editModal').classList.remove('hidden'); document.getElementById('editModal').classList.add('flex');
     }
-
-    function closeEditModal() {
-      document.getElementById('editModal').classList.add('hidden');
-      document.getElementById('editModal').classList.remove('flex');
-    }
+    function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); document.getElementById('editModal').classList.remove('flex'); }
 
     async function saveStudentEdit() {
       const stId = document.getElementById('edit_student_id').value;
-      const btn = document.getElementById('saveEditBtn');
-      btn.disabled = true;
-      btn.textContent = 'Đang vẽ lại...';
+      const btn = document.getElementById('saveEditBtn'); btn.disabled = true; btn.textContent = 'Đang vẽ lại...';
       const payload = {
         badge_title: document.getElementById('edit_badge_title').value,
         highlight: document.getElementById('edit_highlight').value,
@@ -2232,31 +1802,19 @@
       };
       try {
         const res = await fetch(`/api/jobs/${currentJob.job_id}/students/${stId}/update`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          method: 'POST', headers: { 'Content-Type': 'application/json', ...getEditHeaders(currentJob.job_id) }, body: JSON.stringify(payload),
         });
-        const updated = await res.json();
-        if (!res.ok) throw new Error(updated.detail || 'Không lưu được chỉnh sửa.');
+        const updated = await res.json(); if (!res.ok) throw new Error(updated.detail || 'Không lưu được chỉnh sửa.');
         const idx = currentJob.students.findIndex(s => s.id === stId);
         if (idx !== -1) currentJob.students[idx] = { ...currentJob.students[idx], ...updated };
-        renderResults(false, true);
-        closeEditModal();
+        renderResults(false, true); closeEditModal();
         showToast('✅ Đã lưu chỉnh sửa và vẽ lại thẻ thành công!');
-      } catch (err) {
-        showToast('❌ ' + err.message, true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Lưu & Vẽ lại thẻ';
-      }
+      } catch (err) { showToast('❌ ' + err.message, true); }
+      finally { btn.disabled = false; btn.textContent = 'Lưu & Vẽ lại thẻ'; }
     }
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
-    }
-    function escapeAttr(str) {
-      return escapeHtml(str).replace(/'/g, '&#39;');
-    }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m])); }
+    function escapeAttr(str) { return escapeHtml(str).replace(/'/g, '&#39;'); }
   </script>
 </body>
 </html>
